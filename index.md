@@ -1,6 +1,6 @@
 ---
 layout: opencs
-title: Index
+title: Home
 permalink: /
 ---
 
