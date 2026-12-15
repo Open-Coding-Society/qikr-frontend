@@ -1,0 +1,105 @@
+# Qikr AI home page content (index.md). Words and links are Qikr AI's own, from https://www.qikr.ai/.
+# A new file, so a Business sync from pages leaves it alone.
+
+links:
+  get_started: https://chat.prod.qikr.ai/
+  contact: https://go.qikr.ai/contact
+  privacy_profile: https://ikeepsafe.org/content/uploads/2026/06/QikrAI-Product-Profile.pdf
+
+hero:
+  badge: AI is already in your classrooms
+  title: Make AI in the classroom safe, guided, and built for learning.
+  lead: >-
+    Qikr AI provides guided, course-aligned support for every learner — with time-saving tools for
+    teachers and district-wide visibility for leaders, all inside Canvas and your LMS.
+  image: /images/qikr/qikr-network.jpg
+  image_alt: The Qikr AI logo over a network of connected points
+  button: Get Started
+
+roles:
+  title: One Platform. Every Role.
+  subtitle: One course-grounded platform — purpose-built for how each role actually works.
+  items:
+    - kicker: Student AI Tutor
+      title: Guides thinking, not shortcuts
+      text: A 24/7 tutor that helps students learn — grounded in their actual course materials.
+      points:
+        - Socratic, step-by-step guidance instead of just answers
+        - Stays inside approved course content
+        - Provides citations back to the source material
+    - kicker: Teacher Co-Pilot
+      title: Practical support for instructors
+      text: Help teachers create and assess faster, using their own course materials.
+      points:
+        - Draft lesson plans, quizzes, and rubrics
+        - Speed up grading and student feedback
+        - See where students are struggling
+    - kicker: Admin Co-Pilot
+      title: Visibility for academic leaders
+      text: Understand and guide AI adoption across courses and programs.
+      points:
+        - See how AI is used across courses
+        - Set guardrails and institutional policy
+        - Spot where students need more support
+
+how:
+  title: How Qikr AI Works
+  subtitle: Powerful AI capabilities, designed for classroom use
+  steps:
+    - title: Knowledge Base Creation
+      text: >-
+        Upload lessons, slides, and rubrics to build a knowledge base. Qikr AI grounds every answer in
+        your materials and cites them using Retrieval-Augmented Generation (RAG) — so responses stay
+        accurate and on-curriculum.
+    - title: Customizable AI Assistants
+      text: >-
+        Personalize assistants with configurable prompts, role-based access, and system settings
+        (embedding models, retrieval, guardrails, etc.) to achieve precise outputs.
+    - title: Integrated Tools & API Access
+      text: >-
+        Extend functionality with web search, specialized tools, and robust API integrations to connect
+        seamlessly with existing workflows and applications.
+    - title: Analytics & Agentic Workflows
+      text: >-
+        Gain insights from built-in analytics while enabling assistants to autonomously break down tasks,
+        invoke tools, and adapt workflows for smarter execution.
+
+privacy:
+  title: Trust & Student Privacy
+  stat: 0%
+  stat_label: of your data to train public AI models
+  heading: Certified student privacy protection for education.
+  text: >-
+    Qikr AI is designed to protect student data and support school compliance requirements. We do not
+    use student data, uploaded course materials, messages, or assistant responses to train public AI
+    models.
+  note: Built for FERPA, COPPA, and the data privacy expectations of educational institutions.
+
+testimonials:
+  title: Testimonials
+  items:
+    - quote: >-
+        I appreciate how having a Qikr assistant gives my students instant help on course assignments
+        and the syllabus. The integration with Canvas and my ability to place guardrails on the accuracy
+        and response style of the assistant helps me feel better about connecting Gen AI to my class.
+      name: Greg Beyrer
+      role: Professor, Cosumnes River College
+    - quote: >-
+        Qikr AI has been a collaborative and responsive partner. Their team listened closely to our needs
+        and aligned Qikr Pulse with our district’s observation framework, grounded in the California
+        Standards for the Teaching Profession. Qikr Pulse has become a valuable tool for our leadership
+        team as we work to strengthen instructional feedback.
+      name: Ricardo Jurado
+      role: Director of Technology & Innovation, Lynwood Unified School District
+    - quote: >-
+        Qikr helped me so much in brainstorming possibilities and developing the bots. I particularly
+        appreciated the partnership on gamifying a mythology final assignment with an eye toward
+        scaffolded work, student agency, and fun!
+      name: Julie Gamberg
+      role: Professor, Glendale Community College
+
+contact:
+  kicker: Connect with Our Team
+  title: Ready to make classroom AI safe, guided, and built for learning?
+  text: Let’s talk about how Qikr AI can support your students, teachers, and academic leaders.
+  button: Schedule a Demo

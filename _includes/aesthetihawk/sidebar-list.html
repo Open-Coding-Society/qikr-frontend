@@ -1,4 +1,10 @@
 {% assign excluded_ids = include.exclude | default: "" | split: "," %}
+{%- comment -%}
+  A site built with only some projects (a Business or Website kit) leaves out pages the shared
+  sidebar data names, such as /dashboard; their links are skipped instead of leading to a 404.
+{%- endcomment -%}
+{%- assign document_urls = site.documents | map: "url" -%}
+{%- assign built_urls = site.pages | map: "url" | concat: document_urls -%}
 <ul class="flex flex-col py-4 space-y-1">
   {% for section in include.data %}
     {% if section.section and section.section != "" %}
@@ -12,7 +18,10 @@
     {% assign current = page.active_tab | default: "" | strip %}
     {% for item in section.items %}
       {% assign item_id = item.id | strip %}
-      {% unless excluded_ids contains item_id %}
+      {%- assign item_page = item.url | append: "/" -%}
+      {%- assign item_html = item.url | append: ".html" -%}
+      {%- if built_urls contains item.url or built_urls contains item_page or built_urls contains item_html -%}{%- assign item_built = true -%}{%- else -%}{%- assign item_built = false -%}{%- endif -%}
+      {% unless excluded_ids contains item_id or item_built == false %}
       <li>
         <a id="{{ include.id_prefix }}sidebar-{{ include.prefix }}{{ item_id }}" href="{{ site.baseurl }}{{ item.url }}"
            class="nav-item relative flex flex-row items-center h-11 focus:outline-none pr-6 border-l-4

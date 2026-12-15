@@ -4,7 +4,7 @@
             {%- assign page_paths = site.minima.nav_pages | default: default_paths -%}
             {%- assign titles_size = site.pages | map: 'title' | join: '' | size -%}
             <a class="site-title" rel="author" href="{{ '/' | relative_url }}" data-value="{{ site.title | escape }}">
-                <img id="site-logo" src="{{ site.baseurl }}/images/logo.png" alt="Logo">
+                <img id="site-logo" src="{{ site.logo | default: '/images/logo.png' | relative_url }}" alt="{{ site.title | escape }}">
             </a>
 
             {%- if titles_size > 0 -%}

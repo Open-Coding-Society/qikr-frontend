@@ -1,6 +1,19 @@
 ---
-title: Open Coding
-description: Class of 2026
+title: Qikr AI
+description: Qikr AI builds domain-specific Generative AI solutions for K-12 and higher
+  education — empowering educators, students, and institutions with secure, customizable
+  AI assistants.
+logo: /images/qikr/qikr-logo.png
+# The site's default theme (assets/js/user-preferences.js): visitors without a saved theme get it,
+# and it is the "Site Default" preset in Preferences. Page and text colors are qikr.ai's;
+# the accent is a softer violet at the lightest shade that still reads at 4.5:1; the font is a value
+# from the Preferences font list.
+site_theme:
+  bg: "#f4f4fa"
+  text: "#1a1d21"
+  accent: "#6749ca"
+  font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial"
+  size: 14
 owner_name: Open Coding Society
 github_username: open-coding-society
 github_repo: business

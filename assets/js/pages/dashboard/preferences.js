@@ -26,7 +26,8 @@
 // CONFIGURATION: Shared constants
 // ============================================
 export class PreferencesConfig {
-    static SITE_DEFAULT = {
+    // The site's default (its _config.yml site_theme, when it has one) from user-preferences.js.
+    static SITE_DEFAULT = window.SitePreferences?.PRESETS?.['Site Default'] || {
         bg: '#121212',
         text: '#F0F0F0',
         font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
