@@ -14,6 +14,7 @@ hero:
     teachers and district-wide visibility for leaders, all inside Canvas and your LMS.
   image: /images/qikr/qikr-network.jpg
   image_alt: The Qikr AI logo over a network of connected points
+  button: Get Started
 
 roles:
   title: One Platform. Every Role.
@@ -45,24 +46,20 @@ how:
   title: How Qikr AI Works
   subtitle: Powerful AI capabilities, designed for classroom use
   steps:
-    - kicker: Upload
-      title: Knowledge Base Creation
+    - title: Knowledge Base Creation
       text: >-
         Upload lessons, slides, and rubrics to build a knowledge base. Qikr AI grounds every answer in
         your materials and cites them using Retrieval-Augmented Generation (RAG) — so responses stay
         accurate and on-curriculum.
-    - kicker: Customize
-      title: Customizable AI Assistants
+    - title: Customizable AI Assistants
       text: >-
         Personalize assistants with configurable prompts, role-based access, and system settings
         (embedding models, retrieval, guardrails, etc.) to achieve precise outputs.
-    - kicker: Connect
-      title: Integrated Tools & API Access
+    - title: Integrated Tools & API Access
       text: >-
         Extend functionality with web search, specialized tools, and robust API integrations to connect
         seamlessly with existing workflows and applications.
-    - kicker: Analyze
-      title: Analytics & Agentic Workflows
+    - title: Analytics & Agentic Workflows
       text: >-
         Gain insights from built-in analytics while enabling assistants to autonomously break down tasks,
         invoke tools, and adapt workflows for smarter execution.
