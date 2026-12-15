@@ -94,8 +94,10 @@ $game-btn-close: var(--pref-accent-color, #e74c3c);      // Close button
   justify-content: space-between;
   align-items: center;
   flex-wrap: nowrap;
-  width: 100vw;
-  max-width: 100vw;
+  // 100%, not 100vw: 100vw counts the scrollbar, so on any page that scrolls the footer was
+  // wider than the page and the whole page scrolled sideways.
+  width: 100%;
+  max-width: 100%;
   box-sizing: border-box;
   overflow-x: auto;
   
