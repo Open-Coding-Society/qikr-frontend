@@ -1,0 +1,23 @@
+---
+# The web app manifest _includes/head-custom.html links to: the same fields as Open Coding Society's
+# pages manifest.json, with this site's name, base path and site_theme colors. A new file, so a
+# Business sync leaves it alone.
+---
+{
+  "name": {{ site.title | jsonify }},
+  "short_name": "Qikr",
+  "start_url": {{ '/dm' | relative_url | jsonify }},
+  "display": "standalone",
+  "background_color": {{ site.site_theme.bg | jsonify }},
+  "theme_color": {{ site.site_theme.accent | jsonify }},
+  "orientation": "portrait-primary",
+  "scope": {{ '/' | relative_url | jsonify }},
+  "icons": [
+    {
+      "src": {{ '/apple-touch-icon.png' | relative_url | jsonify }},
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
