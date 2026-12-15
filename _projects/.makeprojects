@@ -1,0 +1,13 @@
+# Business trial projects
+games/gamify:website,business
+systems/calendar:business
+systems/profile:dev,business
+systems/login:dev,website,business
+systems/microblog:dev,website,business
+systems/topics:dev,website,business
+systems/events:dev,business
+systems/gamebuilder:dev,website,business
+systems/scraper:business
+systems/messages:dev,business
+systems/calls:dev,business
+systems/ui-builder:website,business

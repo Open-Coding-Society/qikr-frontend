@@ -1,0 +1,478 @@
+// Shared capstone document primitives.
+// Project pages keep a scoped root class for composition and content-specific states.
+
+.ocs__capstone-nav {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+// Every card here is a surface (mixins/_panel.scss) and adds only its own layout.
+.ocs__card {
+  @include surface(1rem, 1.5rem 1.75rem);
+  margin-bottom: 1.5rem;
+}
+
+// A title/action row inside a card -- extracted from 5 pages that had
+// reimplemented this identically (Profile, Dashboard, Analytics
+// Dashboard, Bathroom Pass, Calendar).
+.ocs__card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+// A section title in the row sits level with the row's action.
+.ocs__card-header > .ocs__section-title {
+  margin: 0;
+}
+
+.ocs__capstone-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.ocs__section-title {
+  @include kicker(0.875rem, 0.06em);
+  margin: 0 0 1rem;
+  color: var(--pref-text-color);
+}
+
+// Outrank generic page typography for compact capstone section headings.
+.ocs__card > h2.ocs__section-title,
+.ocs__card > h3.ocs__section-title,
+.ocs__container > h2.ocs__section-title {
+  font-size: 0.875rem;
+}
+
+.ocs__badge {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--pref-accent-color);
+  border-radius: $radius-pill;
+  background: color-mix(in srgb, var(--pref-accent-color) 12%, var(--panel));
+  color: var(--pref-text-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ocs__description {
+  max-width: 680px;
+  margin: 0 auto;
+  color: var(--text-muted);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.ocs__text {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.ocs__lead {
+  font-size: 1.08rem;
+  line-height: 1.75;
+  max-width: 70ch;
+}
+
+.ocs__callout {
+  margin-top: 1rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--pref-text-color) 5%, var(--panel));
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.ocs__callout a { color: var(--pref-accent-color); }
+
+.ocs__status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.65rem;
+  border: 1px solid var(--pref-accent-color);
+  border-radius: $radius-pill;
+  background: color-mix(in srgb, var(--pref-accent-color) 12%, var(--panel));
+  color: var(--pref-text-color);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.ocs__team {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.ocs__team-label {
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ocs__team-name {
+  color: var(--pref-text-color);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ocs__split,
+.ocs__facts {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+  align-items: stretch;
+}
+
+.ocs__split {
+  grid-template-columns: 1fr 1fr;
+}
+
+// A narrow list beside a wide pane, like Messages' conversations beside the open chat.
+// Declared before the 768px rule below, so it becomes one column on phones too.
+.ocs__split--aside {
+  grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+}
+
+// The narrow column on the right instead, for a sidebar beside the main content.
+// It comes second in the markup, so phones stack it under the main content.
+// Like --aside, it stays above the 768px rule.
+.ocs__split--aside-end {
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem);
+}
+
+.ocs__facts {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.ocs__split .ocs__visual,
+.ocs__facts .ocs__visual {
+  width: 100%;
+  height: 100%;
+}
+
+.ocs__visual {
+  padding: 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--pref-text-color) 5%, var(--panel));
+  color: var(--pref-text-color);
+}
+
+.ocs__keypoints {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.ocs__keypoint {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.ocs__check {
+  flex-shrink: 0;
+  color: var(--pref-accent-color);
+  font-weight: 700;
+}
+
+.ocs__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.85rem;
+  margin: 1.25rem 0 0;
+}
+
+.ocs__stat {
+  padding: 1rem 0.75rem;
+  text-align: center;
+  border: 1px solid var(--ui-border);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--pref-text-color) 5%, var(--panel));
+}
+
+.ocs__stat-value {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.ocs__stat-label {
+  @include kicker(0.72rem);
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--text-muted);
+}
+
+.ocs__diagram {
+  margin: 1rem 0 1.25rem;
+  padding: 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--ui-border);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--pref-text-color) 5%, var(--panel));
+}
+
+.ocs__diagram .mermaid {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+}
+
+.ocs__entity-list {
+  display: grid;
+  // min() lets a column shrink below 220px on a phone instead of widening the card.
+  grid-template-columns: repeat(auto-fit, minmax(unquote("min(220px, 100%)"), 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ocs__entity-list li {
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--pref-text-color) 5%, var(--panel));
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.ocs__card-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(320px, 1.3fr) minmax(320px, 1.7fr);
+  gap: 2rem;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.ocs__card-grid > * {
+  min-width: 0;
+}
+
+.ocs__nav-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0 0 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.ocs__nav-grid--in-card {
+  margin: 1rem 0 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.ocs__nav-card {
+  @include surface($radius-md, $spacing-md);
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.35rem;
+  text-decoration: none;
+  transition: background $transition-base ease, border-color $transition-base ease, color $transition-base ease, transform $transition-base ease;
+}
+
+.ocs__nav-card:visited {
+  color: var(--pref-text-color);
+}
+
+.ocs__nav-card:hover,
+.ocs__nav-card.is-active {
+  @include accent-tint(10%);
+}
+
+.ocs__nav-card:hover {
+  transform: translateY(-1px);
+}
+
+.ocs__nav-card-kicker {
+  @include kicker(0.75rem);
+}
+
+html.user-theme-active .ocs__nav-card-kicker {
+   color: var(--text-muted) !important;
+}
+
+
+.ocs__nav-card-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+html.user-theme-active .ocs__nav-card-title {
+  color: var(--pref-accent-color) !important;
+}
+
+.ocs__nav-card .ocs__status {
+  font-size: 0.75rem;
+}
+
+.ocs__nav-card .ocs__text {
+  flex-basis: 100%;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.ocs__nav-card-cta {
+  @include kicker(0.68rem, 0.06em);
+  margin-left: auto;
+  color: var(--pref-accent-color);
+}
+
+// A link previewed inside a stream, like a GitHub issue in a chat: a tighter card with an
+// accent edge, at a width a line reads well at. Its kicker says where the link points and
+// can hold status pills; a long name breaks anywhere rather than widening the card.
+.ocs__nav-card--compact {
+  gap: 2px;
+  max-width: 34rem;
+  padding: $spacing-xxxs $spacing-xs;
+  border-left: 3px solid var(--pref-accent-color);
+  border-radius: $radius-sm;
+  overflow-wrap: anywhere;
+}
+
+
+@import "ocs-kit";
+
+.ocs__entity-list strong { color: var(--pref-text-color); }
+
+.ocs__hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.ocs__hub-card {
+  @include surface(1rem, 1.5rem, $color: inherit);
+  display: block;
+  text-decoration: none;
+  transition: background $transition-base ease, border-color $transition-base ease, transform $transition-base ease;
+}
+
+.ocs__hub-card:hover {
+  @include accent-tint(8%);
+  transform: translateY(-2px);
+}
+
+// A hub card can also be one choice in a picker: a <button> that fills its grid
+// cell. The current choice adds --selected and aria-pressed="true". The doubled
+// class outranks the preset themes' plain `button` background.
+button.ocs__hub-card {
+  // A column, so the content starts at the top: a button centers it otherwise.
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border: 1px solid var(--ui-border);
+  background: var(--panel);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ocs__hub-card.ocs__hub-card--selected {
+  @include accent-tint(12%);
+}
+
+.ocs__hub-card-title {
+  display: block;
+  margin: 0.25rem 0 0.5rem;
+  color: var(--pref-text-color);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+// Keep navigation-card labels below the generic infograph hero-title scale.
+.ocs__hub-card > .ocs__hub-card-title {
+  font-size: 1.2rem;
+}
+
+.ocs__hub-card p { margin: 0; color: var(--text-muted); }
+
+.ocs__phase-crumb {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ocs__phase-crumb:hover { color: var(--pref-accent-color); text-decoration: underline; }
+
+.ocs__pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.ocs__pager-link {
+  @include surface(0.75rem, 1rem 1.25rem, $color: var(--text-muted));
+  display: block;
+  text-decoration: none;
+}
+
+.ocs__pager-link:hover { border-color: var(--pref-accent-color); color: var(--pref-text-color); }
+.ocs__pager-link.next { text-align: right; }
+
+@media (max-width: 900px) {
+  .ocs__facts {
+    grid-template-columns: 1fr;
+  }
+
+  .ocs__card-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ocs__nav-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ocs__hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  .ocs__card-grid,
+  .ocs__split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .ocs__stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .ocs__hub-grid,
+  .ocs__pager { grid-template-columns: 1fr; }
+}

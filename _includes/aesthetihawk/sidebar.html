@@ -1,0 +1,44 @@
+{% if page.sidebar_project == "grades" and page.sidebar == "grades_sidebar" %}
+  {% include projects/grades/navigation.html id_prefix=include.id_prefix %}
+{% else %}
+{% comment %}
+  A page picks its sidebar with `sidebar: <data file>` and optional
+  `sidebar_project: <project>`; without them, the Profile sidebar shows.
+{% endcomment %}
+{% assign sidebar_name = page.sidebar %}
+{% if page.sidebar_project and sidebar_name %}
+  {% assign sidebar_data = site.data.projects[page.sidebar_project][sidebar_name] %}
+{% elsif sidebar_name %}
+  {% assign sidebar_data = site.data[sidebar_name] %}
+{% else %}
+  {% assign sidebar_data = site.data.projects.profile.profile_sidebar %}
+{% endif %}
+<!-- Two sidebars are pre-rendered; JS in _layouts/opencsplus.html toggles which
+     one is visible based on the live ROLE_MENTOR check. The mentor one is the
+     student menu minus the student-only items (grades, analytics, submissions,
+     bathroom pass -- mirrors the same student-only sections hidden on the
+     mentor's /profile page), plus mentor extras; everyone else sees the normal
+     OCS sidebar. The layout includes this file twice (side column and phone Menu),
+     so the two sidebars are marked with data-sidebar-role, not ids. -->
+<div data-sidebar-role="default">
+  {% include aesthetihawk/sidebar-list.html data=sidebar_data id_prefix=include.id_prefix %}
+</div>
+<div data-sidebar-role="mentor" hidden>
+  {% include aesthetihawk/sidebar-list.html data=sidebar_data id_prefix=include.id_prefix prefix="mentor-" exclude="bathroom_pass,analytics,grades,submissions" %}
+  {% include aesthetihawk/sidebar-list.html data=site.data.projects.profile.mentor_sidebar id_prefix=include.id_prefix prefix="mentor-" %}
+</div>
+<script>
+  // Apply the last-known role synchronously, before first paint, so navigating
+  // between pages doesn't flash the default sidebar for a moment on every click
+  // while the real /api/person/get check (in the layout, below) re-verifies it.
+  try {
+    if (localStorage.getItem('ocsMentorSidebar') === 'mentor') {
+      // Every copy parsed so far, so the phone Menu's copy switches too.
+      document.querySelectorAll('[data-sidebar-role]').forEach((sidebar) => {
+        sidebar.hidden = sidebar.dataset.sidebarRole !== 'mentor';
+      });
+    }
+  } catch (e) { /* localStorage unavailable; default sidebar stays visible */ }
+</script>
+
+{% endif %}

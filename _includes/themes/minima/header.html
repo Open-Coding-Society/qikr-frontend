@@ -1,0 +1,72 @@
+    <header class="site-header">
+        <div class="wrapper">
+            {%- assign default_paths = site.pages | map: "path" -%}
+            {%- assign page_paths = site.minima.nav_pages | default: default_paths -%}
+            {%- assign titles_size = site.pages | map: 'title' | join: '' | size -%}
+            <a class="site-title" rel="author" href="{{ '/' | relative_url }}" data-value="{{ site.title | escape }}">
+                <img id="site-logo" src="{{ site.baseurl }}/images/logo.png" alt="Logo">
+            </a>
+
+            {%- if titles_size > 0 -%}
+            <nav class="site-nav">
+                <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+                <label for="nav-trigger">
+                    <span class="menu-icon">
+                        <svg viewBox="0 0 18 15" width="18px" height="15px">
+                            <path
+                                d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z" />
+                        </svg>
+                    </span>
+                </label>
+
+                <div class="trigger">
+                    {%- for path in site.minima.nav_pages -%}
+                    {%- if path == 'navigation/projects/courses/course.md' -%}
+                    <a class="page-link" data-course-entry data-default-course="{{ site.default_course | default: 'csse' | escape }}" href="{{ site.baseurl }}/navigation/courses/{{ site.default_course | default: 'csse' }}/">{{ site.default_course | default: 'csse' | upcase | escape }}</a>
+                    {%- else -%}
+                    {%- assign my_page = site.pages | where: "path", path | first -%}
+                    {%- if my_page.title -%}
+                    {%- comment -%} The Capstone tab carries the microblog notification badge. {%- endcomment -%}
+                    <a class="page-link" href="{{ my_page.url | relative_url }}"{% if path == 'navigation/capstone.md' %} data-microblog-unread-link data-microblog-label="{{ my_page.title | escape }}"{% endif %}>
+                        {%- if my_page.course -%}
+                            {{ my_page.course | upcase | escape }}
+                        {%- else -%}
+                            {{ my_page.title | escape }}
+                        {%- endif -%}
+                    </a>
+                    {%- endif -%}
+                    {%- endif -%}
+                    {%- endfor -%}
+                    <a id="loginArea" class="page-link" href="{{ site.baseurl }}/login">Login</a>
+                </div>
+
+                {% if site.messages_enabled != false %}<a id="dmBell" class="dm-bell" href="{{ site.baseurl }}/dm" title="Messages" aria-label="Messages" hidden>
+                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                        <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM7 9h10v2H7V9zm7 5H7v-2h7v2zm3-6H7V6h10v2z"/>
+                    </svg>
+                    <span id="dmBellBadge" class="dm-bell-badge" aria-hidden="true" hidden></span>
+                </a>{% endif %}
+            </nav>
+            {%- endif -%}
+        </div>
+    </header>
+
+    <script type="module">
+        import { baseurl, pythonURI, javaURI, fetchOptions, springEnabled } from '{{ site.baseurl }}/assets/js/api/config.js';
+        import { addLoginReturn } from '{{ site.baseurl }}/assets/js/api/login-return.js';
+        {% if site.courses_enabled != false %}import { savedCourse, selectEntryCourse, courseEntryUrl } from '{{ site.baseurl }}/assets/js/course-entry.js';{% endif %}
+        import { FormatConverter } from '{{ site.baseurl }}/assets/js/pages/dashboard/preferences.js';
+        import { createBackends } from '{{ site.baseurl }}/assets/js/login/backend.js';
+        import { createSession } from '{{ site.baseurl }}/assets/js/login/session.js';
+        import { startNavbarLogin } from '{{ site.baseurl }}/assets/js/login/navbar-login.js';
+
+        const backends = createBackends({ pythonURI, javaURI, fetchOptions, springEnabled });
+        startNavbarLogin({
+            session: createSession(backends), spring: backends.spring,
+            baseurl, pythonURI, fetchOptions, addLoginReturn, FormatConverter,
+            courseEntry: {% if site.courses_enabled != false %}{ savedCourse, selectEntryCourse, courseEntryUrl }{% else %}null{% endif %},
+            profileEnabled: {% if site.profile_enabled == false %}false{% else %}true{% endif %},
+        });
+    </script>
+    {% if site.messages_enabled != false %}<script type="module" src="{{ site.baseurl }}/assets/js/api/dm-notifications.js"></script>{% endif %}
+    <script type="module" src="{{ site.baseurl }}/assets/js/projects/microblog/microblog-notifications.js"></script>

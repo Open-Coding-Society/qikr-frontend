@@ -1,0 +1,7 @@
+{
+  "standard": true,
+  "files": [
+    { "source": "index.md", "destination": "navigation/projects/profile/index.md" },
+    { "source": "js", "destination": "assets/js/profile" }
+  ]
+}

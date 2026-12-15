@@ -1,0 +1,132 @@
+---
+title: Open Coding
+description: Class of 2026
+owner_name: Open Coding Society
+github_username: open-coding-society
+github_repo: business
+baseurl: "/business"
+future: true
+default_course: csse
+google_client_id: 65827797404-ccjleg7jg4g2an8ddpmhnlca4ii2gk8q.apps.googleusercontent.com
+spring: true
+ocs_ai_url: https://ai.opencodingsociety.com
+events:
+  timezone: America/Los_Angeles
+  join_url: "/signup"
+  page_size: 6
+  features:
+    microblog: true
+    registration: false
+    attendance: false
+    gallery: false
+calendar_ticker:
+  school_days_ahead: 5
+  days_ahead: 7
+  alert_limit_days: 30
+calls:
+  enabled: false
+incremental: true
+encoding: utf-8
+remote_theme: jekyll/minima
+plugins:
+- jekyll-remote-theme
+- jekyll-include-cache
+minima:
+  skin: dark
+  social_links:
+  - platform: github
+    user_url: https://github.com/open-coding-society
+  - platform: x
+    user_url: https://x.com/Open_Coding
+  - platform: youtube
+    user_url: https://www.youtube.com/@OpenCodingSociety
+  nav_pages:
+  - index.md
+  - navigation/projects/topics/topics.md
+  - navigation/projects/events/index.md
+  - navigation/projects/calendar/index.md
+  - navigation/projects/messages/dm.md
+landing:
+  cards:
+  - title: Onboarding
+    page: navigation/projects/onboarding/index.md
+    icon: fa-compass
+    description: Start here. Set up your identity, discover your tools, and get ready
+      to learn through playful challenges.
+    action: Get started
+  - title: Courses
+    page: navigation/projects/courses/course.md
+    icon: fa-graduation-cap
+    description: Follow CSSE, CSP, CSA, or CSH through announcements, weekly lessons,
+      and project milestones.
+    action: Find your course
+  - title: Topics
+    page: navigation/projects/topics/topics.md
+    icon: fa-magnifying-glass
+    description: Follow your curiosity. Search lessons and coding references by subject,
+      beyond a single course.
+    action: Explore topics
+  - title: Capstone
+    page: navigation/projects/capstone/capstone.md
+    icon: fa-lightbulb
+    description: See what students create. Explore team projects, play their games,
+      and find inspiration for your own work.
+    action: Discover projects
+  - title: Grades
+    page: navigation/projects/grades/index.md
+    icon: fa-chart-line
+    description: Submit your work, read feedback, and reflect on your progress. Teachers
+      can manage lessons and submissions.
+    action: Review your progress
+  - title: Calendar
+    page: navigation/projects/calendar/index.md
+    icon: fa-calendar-days
+    description: Keep track of your events, assignments, and course activities.
+    action: Open calendar
+  - title: Events
+    page: navigation/projects/events/index.md
+    icon: fa-calendar
+    description: Discover community events, showcases, and opportunities to share
+      what you have built.
+    action: See events
+  - title: Messages
+    page: navigation/projects/messages/dm.md
+    icon: fa-comments
+    description: Connect with classmates and project teams. Share ideas, code, and
+      files in one conversation.
+    action: Join the conversation
+  - title: Profile
+    page: navigation/projects/profile/index.md
+    icon: fa-user
+    description: Make this space yours. Manage your account, choose your courses,
+      and reflect on your skills.
+    action: Set up your profile
+  - title: Game Builder
+    page: navigation/projects/gamebuilder/index.md
+    icon: fa-gamepad
+    description: Turn an idea into a playable game. Experiment with code, characters,
+      and your own game worlds.
+    action: Build a game
+  - title: UI Builder
+    page: navigation/projects/ui-builder/editor.md
+    icon: fa-window-maximize
+    description: Design a page with reusable blocks, preview the result, and explore
+      the code behind your interface.
+    action: Build a page
+  - title: Help Desk
+    page: navigation/projects/help-desk/help-desk.md
+    icon: fa-circle-question
+    description: Find guidance when you are stuck and take the next step in your coding
+      journey.
+    action: Find help
+exclude:
+- vendor
+- Makefile
+- _notebooks
+- _docx
+- _projects
+- venv
+- blueprints_capstone
+courses_enabled: false
+messages_enabled: true
+profile_enabled: true
