@@ -16,6 +16,10 @@ hero:
   image_alt: The Qikr AI logo over a network of connected points
   button: Get Started
 
+workspace:
+  # The original home page's own line, above its eight links.
+  title: Build, communicate, and organize your work.
+
 roles:
   title: One Platform. Every Role.
   subtitle: One course-grounded platform — purpose-built for how each role actually works.
