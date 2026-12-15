@@ -8,8 +8,10 @@
   "short_name": "Qikr",
   "start_url": {{ '/dm' | relative_url | jsonify }},
   "display": "standalone",
+{%- if site.site_theme %}
   "background_color": {{ site.site_theme.bg | jsonify }},
   "theme_color": {{ site.site_theme.accent | jsonify }},
+{%- endif %}
   "orientation": "portrait-primary",
   "scope": {{ '/' | relative_url | jsonify }},
   "icons": [
