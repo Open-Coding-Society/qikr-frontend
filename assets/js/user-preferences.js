@@ -78,19 +78,22 @@
   // hands it over as window.SITE_THEME before this script runs. Without one, nothing changes.
   const SITE_THEME = (typeof window !== 'undefined' && window.SITE_THEME) || null;
 
-  const SITE_DEFAULT = SITE_THEME ? {
-    bg: SITE_THEME.bg,
-    text: SITE_THEME.text,
-    font: SITE_THEME.font,
-    size: Number(SITE_THEME.size) || 14,
-    accent: SITE_THEME.accent,
-  } : {
+  const BUILT_IN_DEFAULT = {
     bg: '#121212',
     text: '#F0F0F0',
     font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
     size: 14,
     accent: '#4CAFEF',
   };
+
+  // A site_theme that names only some colors keeps the built-in values for the rest.
+  const SITE_DEFAULT = SITE_THEME ? {
+    bg: SITE_THEME.bg || BUILT_IN_DEFAULT.bg,
+    text: SITE_THEME.text || BUILT_IN_DEFAULT.text,
+    font: SITE_THEME.font || BUILT_IN_DEFAULT.font,
+    size: Number(SITE_THEME.size) || BUILT_IN_DEFAULT.size,
+    accent: SITE_THEME.accent || BUILT_IN_DEFAULT.accent,
+  } : BUILT_IN_DEFAULT;
 
   // Every preset keeps 4.5:1 (WCAG AA) for its text and its accent on the page and on --panel,
   // and for page-colored text on an accent fill. tests/theme_contrast.test.mjs checks it.
@@ -564,6 +567,9 @@
       ];
       props.forEach(name => root.style.removeProperty(name));
       ThemeDecorLayer.render(null);
+      // A site with its own theme returns to it, not to the built-in colors (Reset, or a new
+      // student signing in on a shared computer with no saved theme).
+      if (SITE_THEME) ThemePreferencesEngine.apply(SITE_DEFAULT, false);
     }
   }
 
