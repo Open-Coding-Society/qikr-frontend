@@ -74,7 +74,17 @@
     'fa': { name: 'Persian (Farsi)', code: 'fa' },
   };
 
-  const SITE_DEFAULT = {
+  // A site can name its own default theme in _config.yml (site_theme); _includes/head-custom.html
+  // hands it over as window.SITE_THEME before this script runs. Without one, nothing changes.
+  const SITE_THEME = (typeof window !== 'undefined' && window.SITE_THEME) || null;
+
+  const SITE_DEFAULT = SITE_THEME ? {
+    bg: SITE_THEME.bg,
+    text: SITE_THEME.text,
+    font: SITE_THEME.font,
+    size: Number(SITE_THEME.size) || 14,
+    accent: SITE_THEME.accent,
+  } : {
     bg: '#121212',
     text: '#F0F0F0',
     font: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
@@ -1183,6 +1193,7 @@ class GlobalNodCursor {
     // (3) Restore the user's saved theme (background, text color, font, accent,
     //     selection color, button shape, language, emoji wallpaper, etc.).
     //     No-op for guests with none.
+    //     A site theme (SITE_THEME) is already on for guests with none: see the bootstrap below.
     if (wasReset) return;
     const prefs = LocalStoragePreferencesStore.get();
     if (prefs) ThemePreferencesEngine.apply(prefs);
@@ -1249,6 +1260,13 @@ class GlobalNodCursor {
   // so saved themes don't visibly "flash" in the default colors. Otherwise we
   // wait for `DOMContentLoaded` so element queries inside init/Engine work.
   // ----------------------------------------------------------------------------
+  // The site's own theme goes on at once, before the page is drawn, for visitors without a saved
+  // theme (and after Reset, which returns to the site's defaults). It only sets variables on <html>
+  // and one <style> in <head>, so it needs no body; the language is left alone.
+  if (SITE_THEME && (window.localStorage.getItem('preferencesReset') === 'true' || !LocalStoragePreferencesStore.get())) {
+    ThemePreferencesEngine.apply(SITE_DEFAULT, false);
+  }
+
   if (document.readyState === 'complete' || document.readyState === 'interactive') {
     init();
   } else {

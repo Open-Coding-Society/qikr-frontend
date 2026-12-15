@@ -88,6 +88,9 @@
   imports _sass/open-coding/user-preferences.scss via open-coding/_main.scss.
 {%- endcomment -%}
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+{%- if site.site_theme %}
+<script>window.SITE_THEME = {{ site.site_theme | jsonify }};</script>
+{%- endif %}
 <script src="{{ site.baseurl }}/assets/js/user-preferences.js"></script>
 <!-- Set up javaURI globally for OCS Analytics Tracker -->
 <script>
