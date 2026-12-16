@@ -1,0 +1,107 @@
+---
+---
+// The admin page (navigation/admin.html links this file). A new file, so a Business sync from pages leaves it alone.
+// Only what the OCS grammar can't express on this page (README: "project CSS only for an exceptional visual"), with
+// theme tokens only: the theme sheet's button rule (user-preferences.js) gives every button the same border and
+// background with !important, which hid the selected tab, so the grammar's own tab look is put back here.
+@import "open-coding/mixins/variables";
+@import "open-coding/mixins/panel";
+
+$qikr-admin-width: 1100px;
+
+// minima's .wrapper caps pages at 800px; only this page widens it, as the home page and the GameBuilder workbench do.
+.page-content:has(.qikr-admin) > .wrapper {
+  max-width: $qikr-admin-width + 60px;
+}
+
+.qikr-admin.ocs__container {
+  max-width: $qikr-admin-width;
+}
+
+// The calendar project hides every h1 site-wide; this page shows its own title.
+.qikr-admin h1 {
+  display: block;
+  margin: 0;
+  color: var(--pref-text-color);
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 600;
+  text-shadow: none; // documentation.scss gives every h1 a green glow
+}
+
+// The underline tabs of elements/tabs, over the theme sheet's button rule.
+.qikr-admin .ocs__tabs-btn,
+html.user-theme-active .qikr-admin .ocs__tabs-btn {
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+}
+
+.qikr-admin .ocs__tabs-btn:hover,
+html.user-theme-active .qikr-admin .ocs__tabs-btn:hover {
+  border-bottom-color: color-mix(in srgb, var(--pref-text-color) 24%, transparent) !important;
+  color: var(--pref-text-color) !important;
+}
+
+.qikr-admin .ocs__tabs-btn[aria-selected="true"],
+html.user-theme-active .qikr-admin .ocs__tabs-btn[aria-selected="true"] {
+  border-bottom-color: var(--pref-accent-color) !important;
+  color: var(--pref-accent-color) !important;
+  font-weight: 600;
+}
+
+.qikr-admin .ocs__tabs-btn:focus-visible {
+  outline: 2px solid var(--pref-accent-color);
+  outline-offset: -2px;
+}
+
+// A message the page shows for a problem: the bad tone of ocs__status-pill (a red ring and tint, words in the
+// text color), as a block. Empty, it takes no room.
+.qikr-admin [data-problem="true"]:not(:empty) {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--priority-p0, var(--red));
+  border-radius: $radius-sm;
+  background: color-mix(in srgb, var(--priority-p0, var(--red)) 10%, var(--panel));
+}
+
+.qikr-admin [aria-invalid="true"] {
+  border-color: var(--priority-p0, var(--red)) !important;
+}
+
+// Site text: one group of boxes per part of the home page.
+.qikr-admin__group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    @include kicker(0.8rem, 0.06em);
+    margin-bottom: 0.75rem;
+    padding: 0;
+    color: var(--text-muted);
+  }
+}
+
+// Row actions: Delete always last, set apart from the safe actions.
+.qikr-admin__actions {
+  flex-wrap: wrap;
+  gap: 0.4rem;
+
+  .alert-red {
+    margin-inline-start: 0.6rem;
+  }
+}
+
+// A long form in a dialog scrolls, so its buttons and messages stay reachable on a short screen.
+.qikr-admin dialog > form {
+  max-height: calc(100dvh - 6rem);
+  overflow-y: auto;
+}
+
+// On a phone the tables need the room the card's padding takes; they scroll sideways inside ocs__table-wrap.
+@media (max-width: $breakpoint-mobile) {
+  .qikr-admin .ocs__tabs-panel.ocs__card {
+    padding: 1rem 0.75rem;
+  }
+}
