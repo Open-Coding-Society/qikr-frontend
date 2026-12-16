@@ -83,6 +83,7 @@ body:has(.qikr-home) #masterFooter {
 
 .qikr-home__display {
   max-width: 20ch;
+  text-shadow: none; // documentation.scss gives every h1 a green glow
   font-size: clamp(2.25rem, 5vw, 3rem);
   font-weight: 500;
   line-height: 1.2;
