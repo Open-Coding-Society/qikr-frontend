@@ -381,7 +381,7 @@ function startCalendar(root, backends, confirm) {
               say(message, `Deleted “${entry.title}”.`);
               await load();
             } catch (error) {
-              say(message, api.problemOf(error), true);
+              say(message, api.calendarProblem(error), true);
             }
           }
         }, 'alert-red', `Delete ${entry.title} on ${entry.date}`))))));
@@ -406,7 +406,7 @@ function startCalendar(root, backends, confirm) {
       say(message, `Saved “${values.title.trim()}”.`);
       await load();
     } catch (error) {
-      say(problems, api.problemOf(error), true);
+      say(problems, api.calendarProblem(error), true);
     }
   });
   load();

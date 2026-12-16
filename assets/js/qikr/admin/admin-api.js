@@ -4,8 +4,8 @@
 //   Site text  Flask  GET/PUT /api/site-content                        (PUT: Admin)
 //   Events     Flask  GET /api/event?mine=true, POST/PUT/DELETE /api/event, PUT /api/event/status
 //                                                                       (staff; delete only a draft nobody joined)
-//   Calendar   Spring GET /api/calendar/events, POST add_event, PUT edit/{id}, DELETE delete/{id}
-//                                                                       (any signed-in member, as on /calendar)
+//   Calendar   Spring GET /api/calendar/events, POST /api/calendar/admin/events,
+//                     PUT/DELETE /api/calendar/admin/events/{id}         (writes: ROLE_ADMIN; shared entries only)
 //   Users      Flask  GET /api/user?page, POST /api/user/admin-create, POST /api/user/{uid}/role,
 //                     POST /api/user/{uid}/verify, POST /api/user/{uid}/deactivate, PUT /api/user,
 //                     DELETE /api/user                                  (staff; delete Admin only; the last
@@ -138,10 +138,16 @@ export function checkCalendarEntry(form) {
   return problems;
 }
 
-// Spring's add_event updates an entry with the same title and date instead of adding one, so the page asks first.
+// Spring refuses a second shared entry with the same title and date (409); the page says so before sending.
 export function sameCalendarEntry(entries, form) {
   const title = form.title.trim().toLowerCase();
   return entries.find((entry) => !entry.individual && entry.date === form.date && String(entry.title || '').trim().toLowerCase() === title) || null;
+}
+
+// Spring keeps its own roles: an Admin made on this page is not an Admin there until Spring's role page says so.
+export function calendarProblem(error) {
+  if (error && error.status === 403) return 'Only an account with the Admin role on the Spring backend can change shared calendar entries.';
+  return problemOf(error);
 }
 
 export async function listCalendar({ spring }) {
@@ -150,23 +156,22 @@ export async function listCalendar({ spring }) {
 }
 
 export function createCalendarEntry({ spring }, form) {
-  return spring.request('/api/calendar/add_event', {
+  // the admin routes always make a shared entry (one every signed-in account sees)
+  return spring.request('/api/calendar/admin/events', {
     method: 'POST',
-    // individual '' makes it an entry for everyone, as the calendar page's own events are; without it Spring files
-    // the entry under the signed-in Admin, where nobody else sees it.
-    body: { title: form.title.trim(), description: form.description.trim(), date: form.date, type: 'event', period: form.period.trim(), individual: '' },
+    body: { title: form.title.trim(), description: form.description.trim(), date: form.date, period: form.period.trim() },
   });
 }
 
 export function updateCalendarEntry({ spring }, id, form) {
-  return spring.request(`/api/calendar/edit/${encodeURIComponent(id)}`, {
+  return spring.request(`/api/calendar/admin/events/${encodeURIComponent(id)}`, {
     method: 'PUT',
     body: { newTitle: form.title.trim(), description: form.description.trim(), date: form.date, period: form.period.trim() },
   });
 }
 
 export function deleteCalendarEntry({ spring }, id) {
-  return spring.request(`/api/calendar/delete/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  return spring.request(`/api/calendar/admin/events/${encodeURIComponent(id)}`, { method: 'DELETE' });
 }
 
 /* ---------- Users (Flask) ---------- */

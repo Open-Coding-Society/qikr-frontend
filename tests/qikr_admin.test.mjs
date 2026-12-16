@@ -143,15 +143,18 @@ test('checkCalendarEntry needs a title, a date, a description and a period', () 
   assert.equal(api.checkCalendarEntry({ title: '', date: '', period: ' ', description: '' }).length, 4);
 });
 
-test('calendar entries go to Spring with the shapes add_event and edit/{id} read', async () => {
+test('calendar entries go to Spring\'s admin routes, which make shared entries', async () => {
   const spring = fakeBackend({ 'GET /api/calendar/events': [{ id: 3 }] });
   assert.deepEqual(await api.listCalendar({ spring }), [{ id: 3 }]);
   await api.createCalendarEntry({ spring }, calendarForm);
   await api.updateCalendarEntry({ spring }, 3, calendarForm);
   await api.deleteCalendarEntry({ spring }, '3/../x');
-  assert.deepEqual(spring.calls[1], { method: 'POST', path: '/api/calendar/add_event', body: { title: 'Exam', description: 'Unit 3', date: '2027-01-10', type: 'event', period: 'Personal', individual: '' } }, 'individual "" makes it an entry for everyone, not the Admin\'s own');
-  assert.deepEqual(spring.calls[2], { method: 'PUT', path: '/api/calendar/edit/3', body: { newTitle: 'Exam', description: 'Unit 3', date: '2027-01-10', period: 'Personal' } });
-  assert.equal(spring.calls[3].path, '/api/calendar/delete/3%2F..%2Fx', 'an id is encoded into the path');
+  assert.deepEqual(spring.calls[1], { method: 'POST', path: '/api/calendar/admin/events', body: { title: 'Exam', description: 'Unit 3', date: '2027-01-10', period: 'Personal' } });
+  assert.deepEqual(spring.calls[2], { method: 'PUT', path: '/api/calendar/admin/events/3', body: { newTitle: 'Exam', description: 'Unit 3', date: '2027-01-10', period: 'Personal' } });
+  assert.equal(spring.calls[3].path, '/api/calendar/admin/events/3%2F..%2Fx', 'an id is encoded into the path');
+  assert.equal(spring.calls[3].method, 'DELETE');
+  assert.match(api.calendarProblem({ status: 403, body: { error: 'Forbidden' } }), /Admin role on the Spring backend/);
+  assert.equal(api.calendarProblem({ status: 409, body: { message: 'There is already a shared entry with this title on this date.' } }), 'There is already a shared entry with this title on this date.');
 });
 
 test('sameCalendarEntry finds an entry for everyone with the same title and date, which add_event would overwrite', () => {
