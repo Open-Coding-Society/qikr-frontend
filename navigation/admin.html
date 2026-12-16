@@ -1,0 +1,218 @@
+---
+layout: opencs
+title: Admin
+permalink: /admin
+---
+
+{% comment %}
+  The admin page: an Admin changes the site text, events, calendar entries and users. A hand-written HTML page outside
+  navigation/projects/, so a Business sync from pages leaves it alone. Every request is checked on the server
+  (see assets/js/qikr/admin/admin-api.js for which route and which role); this page only decides what it shows.
+  Built from OCS grammar only: tabs, tables, fields, buttons, status pills and native <dialog> modal cards.
+{% endcomment %}
+
+<div class="ocs__container ocs__stack ocs__stack--wide" id="qikr-admin">
+  <header class="ocs__stack">
+    <h2>Admin</h2>
+    <p class="ocs__text">Change the site text, events, calendar entries and user accounts.</p>
+  </header>
+
+  <p class="ocs__callout" id="qikr-admin-status" role="status">Checking your account…</p>
+
+  <div id="qikr-admin-app" hidden>
+    <div class="ocs__tabs">
+      <ul class="ocs__tabs-list" role="tablist" aria-label="Admin areas">
+        <li role="presentation"><button class="ocs__tabs-btn active" type="button" role="tab" id="qikr-tab-content" aria-controls="qikr-panel-content" aria-selected="true">Site text</button></li>
+        <li role="presentation"><button class="ocs__tabs-btn" type="button" role="tab" id="qikr-tab-events" aria-controls="qikr-panel-events" aria-selected="false" tabindex="-1">Events</button></li>
+        <li role="presentation"><button class="ocs__tabs-btn" type="button" role="tab" id="qikr-tab-calendar" aria-controls="qikr-panel-calendar" aria-selected="false" tabindex="-1">Calendar</button></li>
+        <li role="presentation"><button class="ocs__tabs-btn" type="button" role="tab" id="qikr-tab-users" aria-controls="qikr-panel-users" aria-selected="false" tabindex="-1">Users</button></li>
+      </ul>
+    </div>
+
+    <div class="ocs__tabs-panels">
+      <section class="ocs__tabs-panel ocs__card" id="qikr-panel-content" role="tabpanel" aria-labelledby="qikr-tab-content">
+        <div class="ocs__stack">
+          <div class="ocs__card-header">
+            <h3 class="ocs__section-title">Home page text</h3>
+            <div class="ocs__links">
+              <a class="ocs__btn small" href="{{ '/' | relative_url }}">View the home page</a>
+            </div>
+          </div>
+          <p class="ocs__text">Each box starts with the page's own words. Change what you need and save; clear a box to go back to the page's own words.</p>
+          <form class="ocs__stack" id="qikr-content-form" novalidate>
+            <div class="ocs__grid--col2" id="qikr-content-fields"></div>
+            <p class="ocs__text" id="qikr-content-message" role="status" aria-live="polite"></p>
+            <div class="ocs__links">
+              <button class="ocs__btn accent fill" type="submit">Save text</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="ocs__tabs-panel ocs__card" id="qikr-panel-events" role="tabpanel" aria-labelledby="qikr-tab-events" hidden>
+        <div class="ocs__stack">
+          <div class="ocs__card-header">
+            <h3 class="ocs__section-title">Events</h3>
+            <div class="ocs__links">
+              <button class="ocs__btn small accent fill" type="button" id="qikr-event-new">New event</button>
+            </div>
+          </div>
+          <p class="ocs__text" id="qikr-events-message" role="status" aria-live="polite"></p>
+          <div class="ocs__table-wrap">
+            <table class="ocs__table">
+              <caption class="ocs__text">Every event, drafts included. A draft nobody joined can be deleted; any other event is archived instead.</caption>
+              <thead><tr><th scope="col">Title</th><th scope="col">Date</th><th scope="col">Page</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+              <tbody id="qikr-events-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="ocs__tabs-panel ocs__card" id="qikr-panel-calendar" role="tabpanel" aria-labelledby="qikr-tab-calendar" hidden>
+        <div class="ocs__stack">
+          <div class="ocs__card-header">
+            <h3 class="ocs__section-title">Calendar entries</h3>
+            <div class="ocs__links">
+              <button class="ocs__btn small accent fill" type="button" id="qikr-calendar-new">New entry</button>
+            </div>
+          </div>
+          <p class="ocs__text" id="qikr-calendar-message" role="status" aria-live="polite"></p>
+          <div class="ocs__table-wrap">
+            <table class="ocs__table">
+              <thead><tr><th scope="col">Title</th><th scope="col">Date</th><th scope="col">Period or group</th><th scope="col">Actions</th></tr></thead>
+              <tbody id="qikr-calendar-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="ocs__tabs-panel ocs__card" id="qikr-panel-users" role="tabpanel" aria-labelledby="qikr-tab-users" hidden>
+        <div class="ocs__stack">
+          <div class="ocs__card-header">
+            <h3 class="ocs__section-title">Users</h3>
+            <div class="ocs__links">
+              <button class="ocs__btn small accent fill" type="button" id="qikr-user-new">New user</button>
+            </div>
+          </div>
+          <p class="ocs__text" id="qikr-users-message" role="status" aria-live="polite"></p>
+          <div class="ocs__table-wrap">
+            <table class="ocs__table">
+              <caption class="ocs__text">Deactivating keeps the account and its work; it can be activated again. Deleting removes it for good.</caption>
+              <thead><tr><th scope="col">Name</th><th scope="col">User ID</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+              <tbody id="qikr-users-rows"></tbody>
+            </table>
+          </div>
+          <div class="ocs__links" id="qikr-users-pager"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <dialog class="ocs__modal-card ocs__modal-card--wide" id="qikr-event-dialog" aria-labelledby="qikr-event-dialog-title">
+    <form class="ocs__stack" id="qikr-event-form" novalidate>
+      <h3 class="ocs__section-title" id="qikr-event-dialog-title">Event</h3>
+      <div class="ocs__grid--col2">
+        <div class="ocs__field"><label class="ocs__label" for="qikr-event-title">Title</label><input class="ocs__input" id="qikr-event-title" name="title" required maxlength="200"></div>
+        <div class="ocs__field"><label class="ocs__label" for="qikr-event-slug">Page name</label><input class="ocs__input" id="qikr-event-slug" name="slug" required maxlength="80" aria-describedby="qikr-event-slug-help"><small id="qikr-event-slug-help">The event's page is /events/<em>page-name</em>/ and can't change later.</small></div>
+        <div class="ocs__field"><label class="ocs__label" for="qikr-event-date">Date</label><input class="ocs__input" id="qikr-event-date" name="date" type="date" required></div>
+        <div class="ocs__field"><label class="ocs__label" for="qikr-event-location">Location</label><input class="ocs__input" id="qikr-event-location" name="location" maxlength="200"></div>
+        <div class="ocs__field"><label class="ocs__label" for="qikr-event-start">Start time</label><input class="ocs__input" id="qikr-event-start" name="start_time" type="time" required></div>
+        <div class="ocs__field"><label class="ocs__label" for="qikr-event-end">End time</label><input class="ocs__input" id="qikr-event-end" name="end_time" type="time"></div>
+      </div>
+      <div class="ocs__field"><label class="ocs__label" for="qikr-event-description">Description</label><textarea class="ocs__input" id="qikr-event-description" name="description" rows="3" maxlength="2000"></textarea></div>
+      <p class="ocs__text" id="qikr-event-problems" role="alert"></p>
+      <div class="ocs__modal-actions">
+        <button class="ocs__btn" type="button" data-close>Cancel</button>
+        <button class="ocs__btn accent fill" type="submit">Save event</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="ocs__modal-card" id="qikr-calendar-dialog" aria-labelledby="qikr-calendar-dialog-title">
+    <form class="ocs__stack" id="qikr-calendar-form" novalidate>
+      <h3 class="ocs__section-title" id="qikr-calendar-dialog-title">Calendar entry</h3>
+      <div class="ocs__field"><label class="ocs__label" for="qikr-calendar-title">Title</label><input class="ocs__input" id="qikr-calendar-title" name="title" required maxlength="200"></div>
+      <div class="ocs__field"><label class="ocs__label" for="qikr-calendar-date">Date</label><input class="ocs__input" id="qikr-calendar-date" name="date" type="date" required></div>
+      <div class="ocs__field"><label class="ocs__label" for="qikr-calendar-period">Period or group</label><input class="ocs__input" id="qikr-calendar-period" name="period" required maxlength="100"></div>
+      <div class="ocs__field"><label class="ocs__label" for="qikr-calendar-description">Description</label><textarea class="ocs__input" id="qikr-calendar-description" name="description" rows="3" required maxlength="2000"></textarea></div>
+      <p class="ocs__text" id="qikr-calendar-problems" role="alert"></p>
+      <div class="ocs__modal-actions">
+        <button class="ocs__btn" type="button" data-close>Cancel</button>
+        <button class="ocs__btn accent fill" type="submit">Save entry</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="ocs__modal-card" id="qikr-user-dialog" aria-labelledby="qikr-user-dialog-title">
+    <form class="ocs__stack" id="qikr-user-form" novalidate>
+      <h3 class="ocs__section-title" id="qikr-user-dialog-title">User</h3>
+      <div class="ocs__field"><label class="ocs__label" for="qikr-user-name">Name</label><input class="ocs__input" id="qikr-user-name" name="name" required maxlength="100" autocomplete="off"></div>
+      <div class="ocs__field"><label class="ocs__label" for="qikr-user-uid">User ID</label><input class="ocs__input" id="qikr-user-uid" name="uid" required maxlength="40" autocomplete="off" aria-describedby="qikr-user-uid-help"><small id="qikr-user-uid-help">The name they sign in with. It can't change here later.</small></div>
+      <div class="ocs__field"><label class="ocs__label" for="qikr-user-email">Email</label><input class="ocs__input" id="qikr-user-email" name="email" type="email" maxlength="200" autocomplete="off"></div>
+      <div class="ocs__field"><label class="ocs__label" for="qikr-user-role">Role</label>
+        <select class="ocs__input" id="qikr-user-role" name="role">
+          <option value="User">Student (User)</option>
+          <option value="Mentor">Mentor</option>
+          <option value="Teacher">Teacher</option>
+          <option value="Admin">Admin</option>
+        </select>
+      </div>
+      <div id="qikr-user-password-field"><div class="ocs__field"><label class="ocs__label" for="qikr-user-password">Password</label><input class="ocs__input" id="qikr-user-password" name="password" type="password" autocomplete="new-password" aria-describedby="qikr-user-password-help"><small id="qikr-user-password-help">8 or more characters with an uppercase letter, a lowercase letter, a number and one of ` ~ ! @ # $ % ^ &amp; * ( ). Give it to them privately.</small></div></div>
+      <p class="ocs__text" id="qikr-user-problems" role="alert"></p>
+      <div class="ocs__modal-actions">
+        <button class="ocs__btn" type="button" data-close>Cancel</button>
+        <button class="ocs__btn accent fill" type="submit">Save user</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="ocs__modal-card" id="qikr-confirm-dialog" aria-labelledby="qikr-confirm-title" aria-describedby="qikr-confirm-text">
+    <form class="ocs__stack" method="dialog">
+      <h3 class="ocs__section-title" id="qikr-confirm-title">Are you sure?</h3>
+      <p class="ocs__text" id="qikr-confirm-text"></p>
+      <div class="ocs__modal-actions">
+        <button class="ocs__btn" value="cancel" autofocus>Cancel</button>
+        <button class="ocs__btn alert-red fill" value="confirm" id="qikr-confirm-yes">Delete</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+
+{%- comment -%} The home page's own words for each key the Site text tab edits (Flask's site_content.json lists the same keys). {%- endcomment -%}
+{%- assign q = site.data.qikr -%}
+<script type="application/json" id="qikr-content-defaults">
+[
+  {"key": "hero.kicker", "label": "Hero: line above the headline", "text": {{ q.hero.kicker | jsonify }}},
+  {"key": "hero.title.0", "label": "Hero headline, part 1", "text": {{ q.hero.title[0].text | jsonify }}},
+  {"key": "hero.title.1", "label": "Hero headline, part 2 (highlighted)", "text": {{ q.hero.title[1].text | jsonify }}},
+  {"key": "hero.title.2", "label": "Hero headline, part 3", "text": {{ q.hero.title[2].text | jsonify }}},
+  {"key": "hero.title.3", "label": "Hero headline, part 4 (highlighted)", "text": {{ q.hero.title[3].text | jsonify }}},
+  {"key": "hero.title.4", "label": "Hero headline, part 5", "text": {{ q.hero.title[4].text | jsonify }}},
+  {"key": "hero.lead", "label": "Hero: paragraph under the headline", "text": {{ q.hero.lead | jsonify }}},
+  {"key": "hero.button", "label": "Hero: button", "text": {{ q.hero.button | jsonify }}},
+  {"key": "certified.label", "label": "Line above the certification badges", "text": {{ q.certified.label | jsonify }}},
+  {"key": "roles.title", "label": "Roles: section title", "text": {{ q.roles.title | jsonify }}},
+  {"key": "roles.subtitle", "label": "Roles: line under the title", "text": {{ q.roles.subtitle | jsonify }}},
+  {"key": "partners.title", "label": "Partners: section title", "text": {{ q.partners.title | jsonify }}},
+  {"key": "testimonials.title", "label": "Testimonials: section title", "text": {{ q.testimonials.title | jsonify }}},
+  {"key": "learners.title", "label": "Every learner: section title", "text": {{ q.learners.title | jsonify }}},
+  {"key": "use_cases.title", "label": "Use cases: section title", "text": {{ q.use_cases.title | jsonify }}},
+  {"key": "how.title", "label": "How it works: section title", "text": {{ q.how.title | jsonify }}},
+  {"key": "how.subtitle", "label": "How it works: line under the title", "text": {{ q.how.subtitle | jsonify }}},
+  {"key": "privacy.title", "label": "Privacy: section title", "text": {{ q.privacy.title | jsonify }}},
+  {"key": "privacy.heading", "label": "Privacy: card heading", "text": {{ q.privacy.heading | jsonify }}},
+  {"key": "privacy.text", "label": "Privacy: card text", "text": {{ q.privacy.text | jsonify }}},
+  {"key": "privacy.note", "label": "Privacy: closing sentence", "text": {{ q.privacy.note | jsonify }}},
+  {"key": "workspace.title", "label": "Workspace links: section title", "text": {{ q.workspace.title | jsonify }}},
+  {"key": "contact.title", "label": "Contact: title", "text": {{ q.contact.title | jsonify }}},
+  {"key": "contact.lines.0", "label": "Contact: first line", "text": {{ q.contact.lines[0] | jsonify }}},
+  {"key": "contact.lines.1", "label": "Contact: second line", "text": {{ q.contact.lines[1] | jsonify }}},
+  {"key": "contact.button", "label": "Contact: button", "text": {{ q.contact.button | jsonify }}},
+  {"key": "footer.tagline", "label": "Footer: tagline", "text": {{ q.footer.tagline | jsonify }}}
+]
+</script>
+
+<script type="module">
+  import { startAdminPage } from '{{ "/assets/js/qikr/admin/admin-page.js" | relative_url }}';
+  startAdminPage(document.getElementById('qikr-admin'), { home: '{{ "/" | relative_url }}', login: '{{ "/login" | relative_url }}' });
+</script>
