@@ -11,6 +11,8 @@ links:
   privacy_policy: https://www.qikr.ai/legal/privacy-policy
   terms: https://www.qikr.ai/legal/terms-and-conditions
   email: info@qikr.ai
+  # qikr.ai shows info@qikr.ai but its link goes to this address; kept exactly as qikr.ai has it.
+  email_href: mailto:info@qikrai.com?subject=Qikr%20AI%20Inquiry
 
 hero:
   kicker: AI is already in your classrooms
@@ -34,14 +36,22 @@ certified:
   label: Certified AI
   badges:
     - src: /images/qikr/badges/ferpa.png
+      width: 250
+      height: 250
       alt: iKeepSafe FERPA certified
       link: privacy_profile
     - src: /images/qikr/badges/coppa.png
+      width: 250
+      height: 250
       alt: iKeepSafe COPPA certified
       link: privacy_profile
     - src: /images/qikr/badges/cite.png
+      width: 719
+      height: 221
       alt: CITE, California IT in Education
     - src: /images/qikr/badges/wcag-2-1-aa.png
+      width: 368
+      height: 130
       alt: W3C WCAG 2.1 AA
 
 workspace:
@@ -78,22 +88,40 @@ partners:
   title: Partnerships
   logos:
     - src: /images/qikr/partners/glendale.jpg
+      width: 320
+      height: 128
       name: Glendale Community College
     - src: /images/qikr/partners/santa-monica.svg
+      width: 104
+      height: 89
       name: Santa Monica College
     - src: /images/qikr/partners/merritt.jpg
+      width: 320
+      height: 179
       name: Merritt College
     - src: /images/qikr/partners/cosumnes-river.png
+      width: 437
+      height: 115
       name: Cosumnes River College
     - src: /images/qikr/partners/lynwood.jpg
+      width: 320
+      height: 174
       name: Lynwood Unified School District
     - src: /images/qikr/partners/cardiff.png
+      width: 234
+      height: 215
       name: Cardiff Schools
     - src: /images/qikr/partners/ventura.png
+      width: 232
+      height: 132
       name: Ventura College
     - src: /images/qikr/partners/mt-sac.jpg
+      width: 320
+      height: 240
       name: Mt. San Antonio College
     - src: /images/qikr/partners/miracosta.png
+      width: 406
+      height: 246
       name: MiraCosta College
 
 testimonials:
@@ -240,13 +268,13 @@ footer:
   social:
     - name: Facebook
       href: https://www.facebook.com/people/Qikr-AI/61586604092472/
-      icon: /images/qikr/social/facebook.svg
+      icon: facebook
     - name: Instagram
       href: https://www.instagram.com/qikr.ai/
-      icon: /images/qikr/social/instagram.svg
+      icon: instagram
     - name: LinkedIn
       href: https://www.linkedin.com/company/qikr-ai
-      icon: /images/qikr/social/linkedin.svg
+      icon: linkedin
     - name: YouTube
       href: https://www.youtube.com/@Qikr-AI
-      icon: /images/qikr/social/youtube.svg
+      icon: youtube

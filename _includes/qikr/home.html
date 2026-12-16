@@ -11,11 +11,11 @@
 
   <section class="qikr-home__hero" aria-labelledby="qikr-hero-title">
     <p class="qikr-home__eyebrow"><strong>{{ q.hero.kicker | escape }}</strong></p>
-    <h2 class="qikr-home__display" id="qikr-hero-title">
+    <h1 class="qikr-home__display" id="qikr-hero-title">
       {%- for part in q.hero.title -%}
         {%- if part.highlight -%}<b class="qikr-home__highlight">{{ part.text | escape }}</b>{%- else -%}{{ part.text | escape }}{%- endif -%}
       {%- endfor -%}
-    </h2>
+    </h1>
     <p class="ocs__text ocs__lead qikr-home__lead">{{ q.hero.lead | escape }}</p>
     <div class="ocs__links qikr-home__actions">
       <a class="ocs__btn large qikr-home__btn" href="{{ q.links.get_started | escape }}">{{ q.hero.button | escape }}</a>
@@ -25,7 +25,7 @@
       {%- for badge in q.certified.badges %}
       <li>
         {%- if badge.link -%}<a href="{{ q.links[badge.link] | escape }}">{%- endif -%}
-        <img src="{{ badge.src | relative_url }}" alt="{{ badge.alt | escape }}" loading="lazy">
+        <img src="{{ badge.src | relative_url }}" alt="{{ badge.alt | escape }}" width="{{ badge.width }}" height="{{ badge.height }}">
         {%- if badge.link -%}</a>{%- endif -%}
       </li>
       {%- endfor %}
@@ -54,29 +54,13 @@
     </div>
   </section>
 
-  <section class="qikr-home__section" aria-labelledby="qikr-workspace-title">
-    <header class="qikr-home__head">
-      <h2 class="qikr-home__title" id="qikr-workspace-title">{{ q.workspace.title | escape }}</h2>
-    </header>
-    <div class="ocs__hub-grid">
-      <a class="ocs__nav-card" href="{{ '/events/' | relative_url }}"><strong class="ocs__nav-card-title">Events</strong><p>Explore upcoming events.</p></a>
-      <a class="ocs__nav-card" href="{{ '/calendar' | relative_url }}"><strong class="ocs__nav-card-title">Calendar</strong><p>View and manage events.</p></a>
-      <a class="ocs__nav-card" href="{{ '/dm' | relative_url }}"><strong class="ocs__nav-card-title">Messages</strong><p>Chat with your groups.</p></a>
-      <a class="ocs__nav-card" href="{{ '/topics/' | relative_url }}"><strong class="ocs__nav-card-title">Topics</strong><p>Explore shared documents.</p></a>
-      <a class="ocs__nav-card" href="{{ '/gamebuilder/v2/' | relative_url }}"><strong class="ocs__nav-card-title">GameBuilder</strong><p>Build a game.</p></a>
-      <a class="ocs__nav-card" href="{{ '/ui-builder/' | relative_url }}"><strong class="ocs__nav-card-title">UI Builder</strong><p>Design a page.</p></a>
-      <a class="ocs__nav-card" href="{{ '/gamify' | relative_url }}"><strong class="ocs__nav-card-title">Gamify</strong><p>Explore game development.</p></a>
-      <a class="ocs__nav-card" href="{{ '/scraper/' | relative_url }}"><strong class="ocs__nav-card-title">Scraper</strong><p>Collect and explore data.</p></a>
-    </div>
-  </section>
-
   <section class="qikr-home__section" aria-labelledby="qikr-partners-title">
     <header class="qikr-home__head">
       <h2 class="qikr-home__title" id="qikr-partners-title">{{ q.partners.title | escape }}</h2>
     </header>
     <ul class="qikr-home__logos qikr-home__logos--partners">
       {%- for logo in q.partners.logos %}
-      <li><img src="{{ logo.src | relative_url }}" alt="{{ logo.name | escape }}" loading="lazy"></li>
+      <li><img src="{{ logo.src | relative_url }}" alt="{{ logo.name | escape }}" width="{{ logo.width }}" height="{{ logo.height }}" loading="lazy"></li>
       {%- endfor %}
     </ul>
   </section>
@@ -163,19 +147,35 @@
       <h2 class="qikr-home__title" id="qikr-privacy-title">{{ q.privacy.title | escape }}</h2>
     </header>
     <div class="ocs__split ocs__split--aside">
-      <div class="qikr-home__card qikr-home__stat">
+      <div class="qikr-home__card qikr-home__card--tint qikr-home__stat">
         <strong>{{ q.privacy.stat | escape }}</strong>
         <b>{{ q.privacy.stat_label | escape }}</b>
       </div>
-      <article class="qikr-home__card">
+      <article class="qikr-home__card qikr-home__card--tint">
         <ul class="qikr-home__logos qikr-home__logos--start">
           {%- for badge in q.certified.badges limit: 2 %}
-          <li><a href="{{ q.links.privacy_profile | escape }}"><img src="{{ badge.src | relative_url }}" alt="{{ badge.alt | escape }}" loading="lazy"></a></li>
+          <li><a href="{{ q.links.privacy_profile | escape }}"><img src="{{ badge.src | relative_url }}" alt="{{ badge.alt | escape }}" width="{{ badge.width }}" height="{{ badge.height }}" loading="lazy"></a></li>
           {%- endfor %}
         </ul>
         <h3>{{ q.privacy.heading | escape }}</h3>
         <p class="ocs__text">{{ q.privacy.text | escape }} {{ q.privacy.note | escape }}</p>
       </article>
+    </div>
+  </section>
+
+  <section class="qikr-home__section" aria-labelledby="qikr-workspace-title">
+    <header class="qikr-home__head">
+      <h2 class="qikr-home__title" id="qikr-workspace-title">{{ q.workspace.title | escape }}</h2>
+    </header>
+    <div class="ocs__hub-grid">
+      <a class="ocs__nav-card" href="{{ '/events/' | relative_url }}"><strong class="ocs__nav-card-title">Events</strong><p>Explore upcoming events.</p></a>
+      <a class="ocs__nav-card" href="{{ '/calendar' | relative_url }}"><strong class="ocs__nav-card-title">Calendar</strong><p>View and manage events.</p></a>
+      <a class="ocs__nav-card" href="{{ '/dm' | relative_url }}"><strong class="ocs__nav-card-title">Messages</strong><p>Chat with your groups.</p></a>
+      <a class="ocs__nav-card" href="{{ '/topics/' | relative_url }}"><strong class="ocs__nav-card-title">Topics</strong><p>Explore shared documents.</p></a>
+      <a class="ocs__nav-card" href="{{ '/gamebuilder/v2/' | relative_url }}"><strong class="ocs__nav-card-title">GameBuilder</strong><p>Build a game.</p></a>
+      <a class="ocs__nav-card" href="{{ '/ui-builder/' | relative_url }}"><strong class="ocs__nav-card-title">UI Builder</strong><p>Design a page.</p></a>
+      <a class="ocs__nav-card" href="{{ '/gamify' | relative_url }}"><strong class="ocs__nav-card-title">Gamify</strong><p>Explore game development.</p></a>
+      <a class="ocs__nav-card" href="{{ '/scraper/' | relative_url }}"><strong class="ocs__nav-card-title">Scraper</strong><p>Collect and explore data.</p></a>
     </div>
   </section>
 
@@ -189,12 +189,12 @@
     </div>
   </section>
 
-  <footer class="qikr-home__footer qikr-home__dark" aria-label="Qikr AI">
+  <footer class="qikr-home__footer qikr-home__dark">
     <div class="qikr-home__footer-grid">
       <div class="ocs__stack">
         <b class="qikr-home__footer-logo" role="img" aria-label="Qikr AI">
-          <i class="qikr-home__mask" style="--qikr-home-mask: url('{{ '/images/qikr/logo-mark-white.svg' | relative_url }}'); width: 1.5rem; height: 2.35rem;"></i>
-          <i class="qikr-home__mask" style="--qikr-home-mask: url('{{ '/images/qikr/logo-wordmark-white.png' | relative_url }}'); width: 4.75rem; height: 2.35rem;"></i>
+          <i class="qikr-home__mask qikr-home__mask--mark"></i>
+          <i class="qikr-home__mask qikr-home__mask--wordmark"></i>
         </b>
         <p>{{ q.footer.tagline | escape }}</p>
       </div>
@@ -205,14 +205,14 @@
         <a href="{{ q.links.contact | escape }}">{{ q.footer.contact | escape }}</a>
       </nav>
       <div class="ocs__stack">
-        <a href="mailto:{{ q.links.email | escape }}">{{ q.links.email | escape }}</a>
+        <a href="{{ q.links.email_href | escape }}">{{ q.links.email | escape }}</a>
       </div>
     </div>
     <div class="qikr-home__footer-bar">
       <small>{{ q.footer.copyright | escape }}</small>
       <ul class="qikr-home__social">
         {%- for item in q.footer.social %}
-        <li><a href="{{ item.href | escape }}" aria-label="{{ item.name | escape }}"><i class="qikr-home__mask" style="--qikr-home-mask: url('{{ item.icon | relative_url }}'); width: 1.125rem; height: 1.125rem;"></i></a></li>
+        <li><a href="{{ item.href | escape }}" aria-label="{{ item.name | escape }}"><i class="qikr-home__mask qikr-home__mask--{{ item.icon | escape }}"></i></a></li>
         {%- endfor %}
       </ul>
       <small><a href="{{ q.links.privacy_policy | escape }}">{{ q.footer.privacy_policy | escape }}</a> | <a href="{{ q.links.terms | escape }}">{{ q.footer.terms | escape }}</a></small>
