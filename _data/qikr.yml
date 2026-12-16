@@ -29,8 +29,6 @@ hero:
     Qikr AI provides guided, course-aligned support for every learner — with time-saving tools for
     teachers and district-wide visibility for leaders, all inside Canvas and your LMS.
   button: Get Started
-  image: /images/qikr/classroom.png
-  image_alt: A teacher at a Qikr AI screen showing lesson plans, AI assisted grading, weekly student action plans and IEP reports
 
 certified:
   label: Certified AI
@@ -212,29 +210,21 @@ how:
         Upload lessons, slides, and rubrics to build a knowledge base. Qikr AI grounds every answer in
         your materials and cites them using Retrieval-Augmented Generation (RAG) — so responses stay
         accurate and on-curriculum.
-      image: /images/qikr/how/upload.jpg
-      image_alt: Lesson documents rising out of an upload tray
     - kicker: Customize
       title: Customizable AI Assistants
       text: >-
         Personalize assistants with configurable prompts, role-based access, and system settings
         (embedding models, retrieval, guardrails, etc.) to achieve precise outputs.
-      image: /images/qikr/how/customize.jpg
-      image_alt: Assistant settings switches for knowledge base only, safety filters and citations
     - kicker: Connect
       title: Integrated Tools & API Access
       text: >-
         Extend functionality with web search, specialized tools, and robust API integrations to connect
         seamlessly with existing workflows and applications.
-      image: /images/qikr/how/connect.jpg
-      image_alt: A cloud connected to circuit lines
     - kicker: Analyze
       title: Analytics & Agentic Workflows
       text: >-
         Gain insights from built-in analytics while enabling assistants to autonomously break down tasks,
         invoke tools, and adapt workflows for smarter execution.
-      image: /images/qikr/how/analyze.jpg
-      image_alt: A bar chart with a rising arrow
 
 privacy:
   title: Trust & Student Privacy

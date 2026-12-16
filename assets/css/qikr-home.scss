@@ -134,14 +134,6 @@ html.user-theme-active .qikr-home a.qikr-home__btn {
   color: var(--pref-bg-color) !important;
 }
 
-.qikr-home__hero-image {
-  width: 100%;
-  max-width: 560px;
-  height: auto;
-  margin-top: 1.5rem;
-  padding: 0;
-}
-
 // Rows of badge and partner logos, centered.
 .qikr-home__logos {
   display: flex;
@@ -227,7 +219,7 @@ html.user-theme-active .qikr-home a.qikr-home__btn {
   background: color-mix(in srgb, var(--pref-accent-color) 6%, var(--pref-bg-color));
 }
 
-// How Qikr AI Works: centered pill, accent title, illustration at the foot of the card.
+// How Qikr AI Works: centered pill and accent title.
 .qikr-home__step {
   > div {
     text-align: center;
@@ -237,13 +229,6 @@ html.user-theme-active .qikr-home a.qikr-home__btn {
     color: var(--pref-accent-color);
     font-size: 1.25rem;
     letter-spacing: 0;
-  }
-
-  img {
-    width: 100%;
-    height: auto;
-    margin-top: auto;
-    padding: 0;
   }
 }
 

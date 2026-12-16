@@ -30,7 +30,6 @@
       </li>
       {%- endfor %}
     </ul>
-    <img class="ocs__image-frame qikr-home__hero-image" src="{{ q.hero.image | relative_url }}" alt="{{ q.hero.image_alt | escape }}" width="560" height="376">
   </section>
 
   <section class="qikr-home__section" aria-labelledby="qikr-roles-title">
@@ -136,7 +135,6 @@
         <div><strong class="ocs__badge">{{ step.kicker | escape }}</strong></div>
         <h3>{{ step.title | escape }}</h3>
         <p class="ocs__text">{{ step.text | escape }}</p>
-        <img class="ocs__image-frame" src="{{ step.image | relative_url }}" alt="{{ step.image_alt | escape }}" width="1000" height="500" loading="lazy">
       </article>
       {%- endfor %}
     </div>
