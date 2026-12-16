@@ -6,6 +6,10 @@ import { createBackends } from '../../login/backend.js';
 import * as api from './admin-api.js';
 
 const STATUS_TONE = { draft: 'neutral', published: 'good', registration: 'good', active: 'good', completed: 'neutral', archived: 'warn' };
+const STATUS_LABEL = { draft: 'Draft', published: 'Published', registration: 'Registration open', active: 'Happening now', completed: 'Completed', archived: 'Archived' };
+const ROLE_LABEL = { user: 'Student (User)', mentor: 'Mentor', teacher: 'Teacher', admin: 'Admin', guest: 'Guest' };
+// The home page's parts, in page order, for grouping the Site text boxes by the first part of their key.
+const CONTENT_GROUPS = { hero: 'Hero', certified: 'Badges', roles: 'Roles', partners: 'Partners', testimonials: 'Testimonials', learners: 'Every learner', use_cases: 'Use cases', how: 'How it works', privacy: 'Privacy', workspace: 'Workspace links', contact: 'Contact', footer: 'Footer' };
 const ARCHIVE_FROM = new Set(['published', 'registration', 'completed']);
 
 function el(tag, props = {}, ...children) {
@@ -24,8 +28,37 @@ function pill(text, tone) {
   return el('strong', { class: `ocs__status-pill ocs__status-pill--${tone}`, text });
 }
 
-function button(text, onclick, extra = '') {
-  return el('button', { class: `ocs__btn small ${extra}`.trim(), type: 'button', text, onclick });
+// A row action; label names the row for screen readers, such as "Delete Grace Hopper (hop)".
+function button(text, onclick, extra = '', label = undefined) {
+  return el('button', { class: `ocs__btn small ${extra}`.trim(), type: 'button', text, onclick, 'aria-label': label });
+}
+
+function actionsCell(actions) {
+  return actions.children.length ? actions : el('small', { class: 'ocs__text', text: 'No actions' });
+}
+
+function roleLabel(role) {
+  return ROLE_LABEL[String(role || '').toLowerCase()] || role || '';
+}
+
+// Marks the form's boxes that fail their own constraints (required, pattern, type) and moves focus to the first
+// one, or to the problem message when every box is fine on its own.
+function showProblems(form, problems, found) {
+  say(problems, found.join(' '), true);
+  let first = null;
+  [...form.elements].forEach((control) => {
+    if (!control.willValidate) return;
+    const bad = !control.checkValidity();
+    if (bad) control.setAttribute('aria-invalid', 'true');
+    else control.removeAttribute('aria-invalid');
+    if (bad && !first) first = control;
+  });
+  (first || problems).focus();
+}
+
+function clearProblems(form, problems) {
+  say(problems, '');
+  form.querySelectorAll('[aria-invalid]').forEach((control) => control.removeAttribute('aria-invalid'));
 }
 
 function say(node, text, isProblem = false) {
@@ -63,6 +96,7 @@ export async function startAdminPage(root, links) {
     return;
   }
   status.textContent = `Signed in as ${me.name || me.uid} (Admin).`;
+  status.className = 'ocs__text';
   app.hidden = false;
 
   const confirm = makeConfirm(root);
@@ -118,9 +152,11 @@ function makeConfirm(root) {
   const dialog = root.querySelector('#qikr-confirm-dialog');
   const text = root.querySelector('#qikr-confirm-text');
   const yes = root.querySelector('#qikr-confirm-yes');
+  // Red only for a delete; archiving and deactivating can be undone or kept, so they use the accent.
   return (question, action = 'Delete') => new Promise((resolve) => {
     text.textContent = question;
     yes.textContent = action;
+    yes.className = action === 'Delete' ? 'ocs__btn alert-red fill' : 'ocs__btn accent fill';
     dialog.returnValue = 'cancel';
     dialog.addEventListener('close', () => resolve(dialog.returnValue === 'confirm'), { once: true });
     dialog.showModal();
@@ -142,15 +178,22 @@ async function startContent(root, backends) {
     say(message, `The saved text could not be loaded: ${api.problemOf(error)}`, true);
     return;
   }
+  function box(field) {
+    const id = `qikr-content-${field.key.replace(/\./g, '-')}`;
+    const long = limits[field.key] > 200;
+    const control = el(long ? 'textarea' : 'input', { class: 'ocs__input', id, name: field.key, maxlength: String(limits[field.key]), rows: long ? '4' : undefined });
+    control.value = saved[field.key] || field.text;
+    const changed = saved[field.key] ? el('small', { text: 'Changed from the page’s own words.' }) : null;
+    return el('div', { class: 'ocs__field' }, el('label', { class: 'ocs__label', for: id, text: field.label }), control, changed);
+  }
+
   function render() {
-    holder.replaceChildren(...defaults.filter((field) => limits[field.key]).map((field) => {
-      const id = `qikr-content-${field.key.replace(/\./g, '-')}`;
-      const long = limits[field.key] > 200;
-      const control = el(long ? 'textarea' : 'input', { class: 'ocs__input', id, name: field.key, maxlength: String(limits[field.key]), rows: long ? '3' : undefined });
-      control.value = saved[field.key] || field.text;
-      const changed = saved[field.key] ? el('small', { text: 'Changed from the page’s own words.' }) : null;
-      return el('div', { class: 'ocs__field' }, el('label', { class: 'ocs__label', for: id, text: field.label }), control, changed);
-    }));
+    const shown = defaults.filter((field) => limits[field.key]);
+    holder.replaceChildren(...Object.entries(CONTENT_GROUPS).map(([group, name]) => {
+      const fields = shown.filter((field) => field.key.split('.')[0] === group);
+      if (!fields.length) return null;
+      return el('fieldset', { class: 'qikr-admin__group' }, el('legend', { text: name }), el('div', { class: 'ocs__grid--col2' }, fields.map(box)));
+    }).filter(Boolean));
   }
   render();
   form.addEventListener('submit', async (event) => {
@@ -196,7 +239,7 @@ function startEvents(root, backends, confirm) {
   function open(event) {
     editing = event;
     form.reset();
-    say(problems, '');
+    clearProblems(form, problems);
     root.querySelector('#qikr-event-dialog-title').textContent = event ? 'Edit event' : 'New event';
     const slug = form.elements.slug;
     slug.readOnly = Boolean(event);
@@ -226,29 +269,32 @@ function startEvents(root, backends, confirm) {
       return;
     }
     rows.replaceChildren(...events.map((event) => {
-      const actions = el('div', { class: 'ocs__links' });
-      if (event.status !== 'archived') actions.append(button('Edit', () => open(event)));
+      const actions = el('div', { class: 'ocs__links qikr-admin__actions' });
+      const name = event.title || event.page_path;
+      if (event.status !== 'archived') actions.append(button('Edit', () => open(event), '', `Edit ${name}`));
       if (event.status === 'draft') {
-        actions.append(button('Publish', () => act(() => api.setEventStatus(backends, event.id, 'published'), `Published “${event.title}”.`)));
-        actions.append(button('Delete', async () => {
-          if (await confirm(`Delete the draft “${event.title}”? This can't be undone.`)) {
-            act(() => api.deleteEvent(backends, event.id), `Deleted “${event.title}”.`);
-          }
-        }, 'alert-red'));
+        actions.append(button('Publish', () => act(() => api.setEventStatus(backends, event.id, 'published'), `Published “${event.title}”.`), '', `Publish ${name}`));
       }
       if (ARCHIVE_FROM.has(event.status)) {
         actions.append(button('Archive', async () => {
           if (await confirm(`Archive “${event.title}”? It stays on the site but can't be changed again.`, 'Archive')) {
             act(() => api.setEventStatus(backends, event.id, 'archived'), `Archived “${event.title}”.`);
           }
-        }));
+        }, '', `Archive ${name}`));
+      }
+      if (event.status === 'draft') {
+        actions.append(button('Delete', async () => {
+          if (await confirm(`Delete the draft “${event.title}”? This can't be undone.`)) {
+            act(() => api.deleteEvent(backends, event.id), `Deleted “${event.title}”.`);
+          }
+        }, 'alert-red', `Delete ${name}`));
       }
       return el('tr', {},
         el('td', { text: event.title || '' }),
         el('td', { text: [event.date, event.start_time].filter(Boolean).join(' ') }),
         el('td', { text: event.page_path || '' }),
-        el('td', {}, pill(event.status, STATUS_TONE[event.status] || 'neutral')),
-        el('td', {}, actions));
+        el('td', {}, pill(STATUS_LABEL[event.status] || event.status, STATUS_TONE[event.status] || 'neutral')),
+        el('td', {}, actionsCell(actions)));
     }));
   }
 
@@ -258,9 +304,10 @@ function startEvents(root, backends, confirm) {
     const values = formValues(form);
     const found = api.checkEvent(values);
     if (found.length) {
-      say(problems, found.join(' '), true);
+      showProblems(form, problems, found);
       return;
     }
+    clearProblems(form, problems);
     try {
       if (editing) await api.updateEvent(backends, editing.id, values);
       else await api.createEvent(backends, values);
@@ -293,7 +340,7 @@ function startCalendar(root, backends, confirm) {
   function open(entry) {
     editing = entry;
     form.reset();
-    say(problems, '');
+    clearProblems(form, problems);
     root.querySelector('#qikr-calendar-dialog-title').textContent = entry ? 'Edit calendar entry' : 'New calendar entry';
     if (entry) {
       form.elements.title.value = entry.title || '';
@@ -322,8 +369,8 @@ function startCalendar(root, backends, confirm) {
       el('td', { text: entry.title || '' }),
       el('td', { text: entry.date || '' }),
       el('td', { text: entry.period || '' }),
-      el('td', {}, el('div', { class: 'ocs__links' },
-        button('Edit', () => open(entry)),
+      el('td', {}, el('div', { class: 'ocs__links qikr-admin__actions' },
+        button('Edit', () => open(entry), '', `Edit ${entry.title} on ${entry.date}`),
         button('Delete', async () => {
           if (await confirm(`Delete the calendar entry “${entry.title}” on ${entry.date}? This can't be undone.`)) {
             try {
@@ -334,7 +381,7 @@ function startCalendar(root, backends, confirm) {
               say(message, api.problemOf(error), true);
             }
           }
-        }, 'alert-red'))))));
+        }, 'alert-red', `Delete ${entry.title} on ${entry.date}`))))));
   }
 
   root.querySelector('#qikr-calendar-new').addEventListener('click', () => open(null));
@@ -343,9 +390,10 @@ function startCalendar(root, backends, confirm) {
     const values = formValues(form);
     const found = api.checkCalendarEntry(values);
     if (found.length) {
-      say(problems, found.join(' '), true);
+      showProblems(form, problems, found);
       return;
     }
+    clearProblems(form, problems);
     try {
       if (editing) await api.updateCalendarEntry(backends, editing.id, values);
       else await api.createCalendarEntry(backends, values);
@@ -385,7 +433,7 @@ function startUsers(root, backends, confirm, me) {
   function open(user) {
     editing = user;
     form.reset();
-    say(problems, '');
+    clearProblems(form, problems);
     root.querySelector('#qikr-user-dialog-title').textContent = user ? `Edit ${user.name || user.uid}` : 'New user';
     form.elements.uid.readOnly = Boolean(user);
     passwordField.hidden = Boolean(user);
@@ -414,29 +462,30 @@ function startUsers(root, backends, confirm, me) {
     }
     rows.replaceChildren(...(users.length ? users.map((user) => {
       const self = user.uid === me.uid;
-      const actions = el('div', { class: 'ocs__links' }, button('Edit', () => open(user)));
+      const who = `${user.name || user.uid} (${user.uid})`;
+      const actions = el('div', { class: 'ocs__links qikr-admin__actions' }, button('Edit', () => open(user), '', `Edit ${who}`));
       if (!self) {
         if (user.active) {
           actions.append(button('Deactivate', async () => {
             if (await confirm(`Deactivate ${user.name || user.uid}? They can't sign in until an Admin or Teacher activates them again.`, 'Deactivate')) {
               act(() => api.deactivateUser(backends, user.uid), `Deactivated ${user.uid}.`);
             }
-          }));
+          }, '', `Deactivate ${who}`));
         } else {
-          actions.append(button('Activate', () => act(() => api.activateUser(backends, user.uid), `Activated ${user.uid}.`)));
+          actions.append(button('Activate', () => act(() => api.activateUser(backends, user.uid), `Activated ${user.uid}.`), '', `Activate ${who}`));
         }
         actions.append(button('Delete', async () => {
           if (await confirm(`Delete ${user.name || user.uid} (${user.uid}) and their account for good? This can't be undone. Deactivate instead to keep their work.`)) {
             act(() => api.deleteUser(backends, user.uid), `Deleted ${user.uid}.`);
           }
-        }, 'alert-red'));
+        }, 'alert-red', `Delete ${who}`));
       }
       return el('tr', {},
         el('td', { text: user.name || '' }),
         el('td', { text: user.uid || '' }),
-        el('td', { text: user.role || '' }),
+        el('td', { text: roleLabel(user.role) }),
         el('td', {}, user.active ? pill('Active', 'good') : pill('Inactive', 'warn')),
-        el('td', {}, actions));
+        el('td', {}, actionsCell(actions)));
     }) : [emptyRow(5, 'No users.')]));
     pager.replaceChildren();
     if (pagination && (pagination.has_next || pagination.has_prev)) {
@@ -456,9 +505,10 @@ function startUsers(root, backends, confirm, me) {
     if (!editing) {
       const found = api.checkNewUser(values);
       if (found.length) {
-        say(problems, found.join(' '), true);
+        showProblems(form, problems, found);
         return;
       }
+      clearProblems(form, problems);
       try {
         const { springProblem } = await api.createUser(backends, values);
         form.elements.password.value = '';
@@ -474,13 +524,14 @@ function startUsers(root, backends, confirm, me) {
       return;
     }
     if (!values.name.trim()) {
-      say(problems, 'Give the person a name.', true);
+      showProblems(form, problems, ['Give the person a name.']);
       return;
     }
     if (values.email && values.email.trim() !== (editing.email || '') && !api.EMAIL.test(values.email)) {
-      say(problems, 'The email is not an email address.', true);
+      showProblems(form, problems, ['The email is not an email address.']);
       return;
     }
+    clearProblems(form, problems);
     try {
       await api.updateUser(backends, editing.uid, values);
       if (values.role && values.role !== editing.role && editing.uid !== me.uid) {
