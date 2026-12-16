@@ -1,28 +1,170 @@
 {%- comment -%}
   The Qikr AI home page body (index.md includes it). A new file, so a Business sync from pages
-  leaves it alone; words and links are in _data/qikr.yml.
+  leaves it alone; words and links are in _data/qikr.yml. Built from OCS grammar; the qikr-home__
+  classes (assets/css/qikr-home.scss) only add what the grammar can't express yet: centered
+  sections, the display headline, logo rows, the dark button and the dark footer, all from theme tokens.
 {%- endcomment -%}
 {%- assign q = site.data.qikr -%}
 {::nomarkdown}
-<div class="ocs__container ocs__stack ocs__stack--wide">
+<link rel="stylesheet" href="{{ '/assets/css/qikr-home.css' | relative_url }}">
+<div class="ocs__container qikr-home">
 
-  <section class="ocs__split ocs__band ocs__band--tint" aria-labelledby="qikr-hero-title">
-    <header class="ocs__stack">
-      <div><strong class="ocs__badge">{{ q.hero.badge | escape }}</strong></div>
-      <h2 id="qikr-hero-title">{{ q.hero.title | escape }}</h2>
-      <p class="ocs__text ocs__lead">{{ q.hero.lead | escape }}</p>
-      <div class="ocs__links">
-        <a class="ocs__btn accent fill" href="{{ q.links.get_started | escape }}">{{ q.hero.button | escape }}</a>
-        <a class="ocs__btn accent" href="{{ q.links.contact | escape }}">{{ q.contact.button | escape }}</a>
-      </div>
+  <section class="qikr-home__hero" aria-labelledby="qikr-hero-title">
+    <p class="qikr-home__eyebrow"><strong>{{ q.hero.kicker | escape }}</strong></p>
+    <h1 class="qikr-home__display" id="qikr-hero-title">
+      {%- for part in q.hero.title -%}
+        {%- if part.highlight -%}<b class="qikr-home__highlight">{{ part.text | escape }}</b>{%- else -%}{{ part.text | escape }}{%- endif -%}
+      {%- endfor -%}
+    </h1>
+    <p class="ocs__text ocs__lead qikr-home__lead">{{ q.hero.lead | escape }}</p>
+    <div class="ocs__links qikr-home__actions">
+      <a class="ocs__btn large qikr-home__btn" href="{{ q.links.get_started | escape }}">{{ q.hero.button | escape }}</a>
+    </div>
+    <p class="qikr-home__eyebrow"><strong>{{ q.certified.label | escape }}</strong></p>
+    <ul class="qikr-home__logos qikr-home__logos--badges">
+      {%- for badge in q.certified.badges %}
+      <li>
+        {%- if badge.link -%}<a href="{{ q.links[badge.link] | escape }}">{%- endif -%}
+        <img src="{{ badge.src | relative_url }}" alt="{{ badge.alt | escape }}" width="{{ badge.width }}" height="{{ badge.height }}">
+        {%- if badge.link -%}</a>{%- endif -%}
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="qikr-home__section" aria-labelledby="qikr-roles-title">
+    <header class="qikr-home__head">
+      <h2 class="qikr-home__title" id="qikr-roles-title">{{ q.roles.title | escape }}</h2>
+      <p class="ocs__text">{{ q.roles.subtitle | escape }}</p>
     </header>
-    <div class="ocs__image-frame ocs__image-frame--cover">
-      <img src="{{ q.hero.image | relative_url }}" alt="{{ q.hero.image_alt | escape }}" width="1200" height="630">
+    <div class="ocs__stack">
+      {%- for role in q.roles.items %}
+      <article class="qikr-home__card">
+        <div><strong class="ocs__badge">{{ role.kicker | escape }}</strong></div>
+        <h3>{{ role.title | escape }}</h3>
+        <p class="ocs__text">{{ role.text | escape }}</p>
+        <ul>
+          {%- for point in role.points %}
+          <li>{{ point | escape }}</li>
+          {%- endfor %}
+        </ul>
+      </article>
+      {%- endfor %}
     </div>
   </section>
 
-  <section class="ocs__card" aria-labelledby="qikr-workspace-title">
-    <h2 class="ocs__section-title" id="qikr-workspace-title">{{ q.workspace.title | escape }}</h2>
+  <section class="qikr-home__section" aria-labelledby="qikr-partners-title">
+    <header class="qikr-home__head">
+      <h2 class="qikr-home__title" id="qikr-partners-title">{{ q.partners.title | escape }}</h2>
+    </header>
+    <ul class="qikr-home__logos qikr-home__logos--partners">
+      {%- for logo in q.partners.logos %}
+      <li><img src="{{ logo.src | relative_url }}" alt="{{ logo.name | escape }}" width="{{ logo.width }}" height="{{ logo.height }}" loading="lazy"></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="qikr-home__section" aria-labelledby="qikr-testimonials-title">
+    <header class="qikr-home__head">
+      <h2 class="qikr-home__title" id="qikr-testimonials-title">{{ q.testimonials.title | escape }}</h2>
+    </header>
+    <div class="ocs__split">
+      {%- for item in q.testimonials.items %}
+      <figure class="qikr-home__quote">
+        <figcaption class="qikr-home__dark">
+          <strong class="qikr-home__quote-category">{{ item.category | escape }}</strong>
+          <b class="qikr-home__quote-name">{{ item.name | escape }}</b>
+          <small>{{ item.role | escape }}</small>
+        </figcaption>
+        <blockquote>
+          {%- for line in item.quote %}
+          <p>{% if forloop.first %}“{% endif %}{{ line | escape }}{% if forloop.last %}”{% endif %}</p>
+          {%- endfor %}
+        </blockquote>
+      </figure>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="qikr-home__section" aria-labelledby="qikr-learners-title">
+    <header class="qikr-home__head">
+      <h2 class="qikr-home__title" id="qikr-learners-title">{{ q.learners.title | escape }}</h2>
+    </header>
+    <div class="ocs__split">
+      {%- for item in q.learners.items %}
+      <article class="qikr-home__card">
+        <div><strong class="ocs__badge">{{ item.kicker | escape }}</strong></div>
+        <h3>{{ item.title | escape }}</h3>
+        <ul>
+          {%- for point in item.points %}
+          <li>{% for part in point %}{% if part.b %}<strong>{{ part.b | escape }}</strong>{% else %}{{ part.t | escape }}{% endif %}{% endfor %}</li>
+          {%- endfor %}
+        </ul>
+      </article>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="qikr-home__section" aria-labelledby="qikr-use-cases-title">
+    <header class="qikr-home__head">
+      <h2 class="qikr-home__title" id="qikr-use-cases-title">{{ q.use_cases.title | escape }}</h2>
+    </header>
+    <div class="ocs__facts">
+      {%- for item in q.use_cases.items %}
+      <article class="qikr-home__card">
+        <div><strong class="ocs__badge">{{ item.kicker | escape }}</strong></div>
+        <h3>{{ item.title | escape }}</h3>
+        <ul>
+          {%- for point in item.points %}
+          <li>{{ point | escape }}</li>
+          {%- endfor %}
+        </ul>
+      </article>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="qikr-home__section ocs__band ocs__band--tint" aria-labelledby="qikr-how-title">
+    <header class="qikr-home__head">
+      <h2 class="qikr-home__title" id="qikr-how-title">{{ q.how.title | escape }}</h2>
+      <p class="ocs__text">{{ q.how.subtitle | escape }}</p>
+    </header>
+    <div class="ocs__split">
+      {%- for step in q.how.steps %}
+      <article class="qikr-home__card qikr-home__step">
+        <div><strong class="ocs__badge">{{ step.kicker | escape }}</strong></div>
+        <h3>{{ step.title | escape }}</h3>
+        <p class="ocs__text">{{ step.text | escape }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="qikr-home__section" aria-labelledby="qikr-privacy-title">
+    <header class="qikr-home__head">
+      <h2 class="qikr-home__title" id="qikr-privacy-title">{{ q.privacy.title | escape }}</h2>
+    </header>
+    <div class="ocs__split ocs__split--aside">
+      <div class="qikr-home__card qikr-home__card--tint qikr-home__stat">
+        <strong>{{ q.privacy.stat | escape }}</strong>
+        <b>{{ q.privacy.stat_label | escape }}</b>
+      </div>
+      <article class="qikr-home__card qikr-home__card--tint">
+        <ul class="qikr-home__logos qikr-home__logos--start">
+          {%- for badge in q.certified.badges limit: 2 %}
+          <li><a href="{{ q.links.privacy_profile | escape }}"><img src="{{ badge.src | relative_url }}" alt="{{ badge.alt | escape }}" width="{{ badge.width }}" height="{{ badge.height }}" loading="lazy"></a></li>
+          {%- endfor %}
+        </ul>
+        <h3>{{ q.privacy.heading | escape }}</h3>
+        <p class="ocs__text">{{ q.privacy.text | escape }} {{ q.privacy.note | escape }}</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="qikr-home__section" aria-labelledby="qikr-workspace-title">
+    <header class="qikr-home__head">
+      <h2 class="qikr-home__title" id="qikr-workspace-title">{{ q.workspace.title | escape }}</h2>
+    </header>
     <div class="ocs__hub-grid">
       <a class="ocs__nav-card" href="{{ '/events/' | relative_url }}"><strong class="ocs__nav-card-title">Events</strong><p>Explore upcoming events.</p></a>
       <a class="ocs__nav-card" href="{{ '/calendar' | relative_url }}"><strong class="ocs__nav-card-title">Calendar</strong><p>View and manage events.</p></a>
@@ -35,65 +177,45 @@
     </div>
   </section>
 
-  <section class="ocs__card" aria-labelledby="qikr-roles-title">
-    <h2 class="ocs__section-title" id="qikr-roles-title">{{ q.roles.title | escape }}</h2>
-    <p class="ocs__text">{{ q.roles.subtitle | escape }}</p>
-    <div class="ocs__facts">
-      {%- for role in q.roles.items %}
-      <article class="ocs__visual">
-        <h3 class="ocs__section-title">{{ role.kicker | escape }}</h3>
-        <p><strong>{{ role.title | escape }}</strong></p>
-        <p>{{ role.text | escape }}</p>
-        <div class="ocs__keypoints">
-          {%- for point in role.points %}
-          <div class="ocs__keypoint"><b class="ocs__check" aria-hidden="true">&#x2713;</b><span>{{ point | escape }}</span></div>
-          {%- endfor %}
-        </div>
-      </article>
-      {%- endfor %}
+  <section class="qikr-home__section qikr-home__cta" aria-labelledby="qikr-contact-title">
+    <h2 class="qikr-home__display" id="qikr-contact-title">{{ q.contact.title | escape }}</h2>
+    {%- for line in q.contact.lines %}
+    <p class="ocs__text qikr-home__lead">{{ line | escape }}</p>
+    {%- endfor %}
+    <div class="ocs__links qikr-home__actions">
+      <a class="ocs__btn large qikr-home__btn" href="{{ q.links.contact | escape }}">{{ q.contact.button | escape }}</a>
     </div>
   </section>
 
-  <section class="ocs__card ocs__stack" aria-labelledby="qikr-how-title">
-    <h2 class="ocs__section-title" id="qikr-how-title">{{ q.how.title | escape }}</h2>
-    <p class="ocs__text">{{ q.how.subtitle | escape }}</p>
-    <div class="ocs__keypoints">
-      {%- for step in q.how.steps %}
-      <div class="ocs__keypoint"><b class="ocs__check">{{ forloop.index }}</b><span><strong>{{ step.title | escape }}</strong><br>{{ step.text | escape }}</span></div>
-      {%- endfor %}
+  <footer class="qikr-home__footer qikr-home__dark">
+    <div class="qikr-home__footer-grid">
+      <div class="ocs__stack">
+        <b class="qikr-home__footer-logo" role="img" aria-label="Qikr AI">
+          <i class="qikr-home__mask qikr-home__mask--mark"></i>
+          <i class="qikr-home__mask qikr-home__mask--wordmark"></i>
+        </b>
+        <p>{{ q.footer.tagline | escape }}</p>
+      </div>
+      <nav class="ocs__stack" aria-label="{{ q.footer.company | escape }}">
+        <b>{{ q.footer.company | escape }}</b>
+        <a href="{{ q.links.about | escape }}">{{ q.footer.about | escape }}</a>
+        <a href="{{ q.links.blog | escape }}">{{ q.footer.blog | escape }}</a>
+        <a href="{{ q.links.contact | escape }}">{{ q.footer.contact | escape }}</a>
+      </nav>
+      <div class="ocs__stack">
+        <a href="{{ q.links.email_href | escape }}">{{ q.links.email | escape }}</a>
+      </div>
     </div>
-  </section>
-
-  <section class="ocs__card ocs__stack" aria-labelledby="qikr-privacy-title">
-    <h2 class="ocs__section-title" id="qikr-privacy-title">{{ q.privacy.title | escape }}</h2>
-    <div class="ocs__stats">
-      <div class="ocs__stat"><strong class="ocs__stat-value">{{ q.privacy.stat | escape }}</strong><span class="ocs__stat-label">{{ q.privacy.stat_label | escape }}</span></div>
+    <div class="qikr-home__footer-bar">
+      <small>{{ q.footer.copyright | escape }}</small>
+      <ul class="qikr-home__social">
+        {%- for item in q.footer.social %}
+        <li><a href="{{ item.href | escape }}" aria-label="{{ item.name | escape }}"><i class="qikr-home__mask qikr-home__mask--{{ item.icon | escape }}"></i></a></li>
+        {%- endfor %}
+      </ul>
+      <small><a href="{{ q.links.privacy_policy | escape }}">{{ q.footer.privacy_policy | escape }}</a> | <a href="{{ q.links.terms | escape }}">{{ q.footer.terms | escape }}</a></small>
     </div>
-    <p><strong><a href="{{ q.links.privacy_profile | escape }}">{{ q.privacy.heading | escape }}</a></strong></p>
-    <p class="ocs__text">{{ q.privacy.text | escape }}</p>
-    <p class="ocs__text">{{ q.privacy.note | escape }}</p>
-  </section>
-
-  <section class="ocs__card" aria-labelledby="qikr-testimonials-title">
-    <h2 class="ocs__section-title" id="qikr-testimonials-title">{{ q.testimonials.title | escape }}</h2>
-    <div class="ocs__stack">
-      {%- for item in q.testimonials.items %}
-      <blockquote class="ocs__callout">
-        <p class="ocs__text">“{{ item.quote | escape }}”</p>
-        <small><strong>{{ item.name | escape }}</strong><br>{{ item.role | escape }}</small>
-      </blockquote>
-      {%- endfor %}
-    </div>
-  </section>
-
-  <section class="ocs__stack ocs__band ocs__band--outline" aria-labelledby="qikr-contact-title">
-    <h2 class="ocs__section-title" id="qikr-contact-title">{{ q.contact.kicker | escape }}</h2>
-    <p class="ocs__lead"><strong>{{ q.contact.title | escape }}</strong></p>
-    <p class="ocs__text">{{ q.contact.text | escape }}</p>
-    <div class="ocs__links">
-      <a class="ocs__btn accent fill" href="{{ q.links.contact | escape }}">{{ q.contact.button | escape }}</a>
-    </div>
-  </section>
+  </footer>
 
 </div>
 {:/}

@@ -1,0 +1,460 @@
+---
+---
+// The Qikr AI home page (_includes/qikr/home.html links this file). A new file, so a Business sync
+// from pages leaves it alone. It only adds what the OCS grammar can't express yet (README: "project
+// CSS only for an exceptional visual"): centered sections, a display headline with highlighted
+// words, logo rows, a text-colored button, a dark testimonial header and footer, and a large stat.
+// Colors come only from the preference tokens, so every theme a visitor picks stays readable. The
+// one literal color is the logo tile (see .qikr-home__logos li), documented there.
+@import "open-coding/mixins/variables";
+@import "open-coding/mixins/panel";
+
+$qikr-home-width: 1200px;
+$qikr-home-gap: 5rem;
+
+// minima's .wrapper caps pages at 800px; only this page widens it, the way the GameBuilder
+// workbench does (_projects/systems/gamebuilder/sass/main.scss).
+.page-content:has(.qikr-home) > .wrapper {
+  max-width: $qikr-home-width + 60px;
+}
+
+// The site footer (prev/next page links) is empty on this page; its top border showed as a stray line.
+body:has(.qikr-home) #masterFooter {
+  display: none;
+}
+
+.qikr-home.ocs__container {
+  display: flex;
+  flex-direction: column;
+  gap: $qikr-home-gap;
+  max-width: $qikr-home-width;
+}
+
+// documentation.scss resets every margin and padding and makes every h2 a green flex row, and the
+// calendar project hides every h1; the page's own headings and lists set theirs back.
+.qikr-home h1,
+.qikr-home h2,
+.qikr-home h3 {
+  display: block;
+  margin: 0;
+  color: var(--pref-text-color);
+}
+
+.qikr-home ul {
+  margin: 0;
+}
+
+// Centered sections: the hero, each section's title, the call to action.
+.qikr-home__hero,
+.qikr-home__head,
+.qikr-home__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+// A soft glow of the accent behind the hero, as on qikr.ai.
+.qikr-home__hero {
+  padding: 2rem 0 1rem;
+  background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--pref-accent-color) 12%, transparent), transparent 65%);
+}
+
+// The section grids already open with a 1.25rem top margin; the title row adds the rest.
+.qikr-home__head {
+  margin-bottom: 0.75rem;
+}
+
+.qikr-home__section > .ocs__stack,
+.qikr-home__section > .qikr-home__logos {
+  margin-top: 1.25rem;
+}
+
+.qikr-home__eyebrow {
+  margin: 0;
+
+  strong {
+    @include kicker(1.05rem, 0.03em);
+    color: var(--pref-accent-color);
+    font-weight: 600;
+  }
+}
+
+.qikr-home__display {
+  max-width: 20ch;
+  text-shadow: none; // documentation.scss gives every h1 a green glow
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.qikr-home__highlight {
+  color: var(--pref-accent-color);
+  font-weight: inherit;
+}
+
+.qikr-home__title {
+  font-size: clamp(1.6rem, 3vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.qikr-home__head .ocs__text {
+  font-size: 1.125rem;
+}
+
+.qikr-home__lead {
+  max-width: 46rem;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.qikr-home__actions {
+  justify-content: center;
+}
+
+// The text-colored button qikr.ai uses for Get Started and Schedule a Demo.
+.qikr-home a.qikr-home__btn {
+  border-color: var(--pref-text-color);
+  background: var(--pref-text-color);
+  color: var(--pref-bg-color);
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, var(--pref-text-color) 85%, var(--pref-bg-color));
+  }
+}
+
+html.user-theme-active .qikr-home a.qikr-home__btn {
+  color: var(--pref-bg-color) !important;
+}
+
+// Rows of badge and partner logos, centered.
+.qikr-home__logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+  padding: 0;
+  list-style: none;
+
+  // Exception (README: literal color is acceptable when it is content itself): the badges and college
+  // logos are drawn for a white background, some with dark transparent lettering, so each sits on the
+  // same white tile to stay legible in dark themes and even in size.
+  li {
+    display: flex;
+    align-items: center;
+    padding: 0.4rem 0.6rem;
+    border-radius: $radius-sm;
+    background: #fff;
+  }
+
+  img {
+    display: block;
+    width: auto;
+    height: 2.75rem;
+  }
+}
+
+.qikr-home__logos--partners {
+  gap: 1rem 1.25rem;
+
+  img {
+    max-width: 9rem;
+    height: 3.25rem;
+    object-fit: contain;
+  }
+}
+
+.qikr-home__logos--start {
+  justify-content: flex-start;
+
+  img {
+    height: 4.5rem;
+  }
+}
+
+// A card on the page color, as qikr.ai's light cards: the OCS card surface uses --panel instead.
+.qikr-home__card {
+  @include surface($radius-md + 2px, 2rem, $background: var(--pref-bg-color));
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--pref-text-color) 8%, transparent);
+
+  .ocs__badge {
+    margin-bottom: 0;
+    border-radius: $radius-xxs + 2px;
+  }
+
+  h3 {
+    font-size: clamp(1.4rem, 2.5vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+  }
+
+  .ocs__text,
+  li {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  ul:not(.qikr-home__logos) {
+    display: grid;
+    gap: 0.35rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+}
+
+// A light wash of the accent, for the privacy cards.
+.qikr-home__card--tint {
+  background: color-mix(in srgb, var(--pref-accent-color) 6%, var(--pref-bg-color));
+}
+
+// How Qikr AI Works: centered pill and accent title.
+.qikr-home__step {
+  > div {
+    text-align: center;
+  }
+
+  h3 {
+    color: var(--pref-accent-color);
+    font-size: 1.25rem;
+    letter-spacing: 0;
+  }
+}
+
+html.user-theme-active .qikr-home .qikr-home__step h3 {
+  color: var(--pref-accent-color) !important;
+}
+
+.qikr-home__stat {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  strong {
+    color: var(--pref-accent-color);
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+}
+
+// Testimonials: a dark header with the category, name and role over the quote.
+.qikr-home__quote {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: $radius-md + 2px;
+  background: var(--pref-bg-color);
+
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.5rem 1.75rem;
+  }
+
+  small {
+    font-size: 0.95rem;
+  }
+
+  blockquote {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 1.5rem 1.75rem;
+    border: 0;
+    font-size: 1rem;
+    font-style: normal;
+    line-height: 1.6;
+  }
+}
+
+.qikr-home__quote-category {
+  @include kicker(0.95rem, 0.03em);
+}
+
+.qikr-home__quote-name {
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+// Dark surfaces: the theme's text color as the background and its page color as the text, so they
+// stay readable in every theme. Links inherit it too, and the theme sheet (which forces text elements
+// to the text color) is answered below.
+.qikr-home__dark {
+  background: var(--pref-text-color);
+  color: var(--pref-bg-color);
+
+  a {
+    color: inherit;
+  }
+}
+
+html.user-theme-active .qikr-home .qikr-home__dark :is(p, li, div, small, strong, b, a) {
+  color: var(--pref-bg-color) !important;
+}
+
+.qikr-home__cta {
+  padding: 2rem 1rem;
+}
+
+.qikr-home__footer {
+  display: grid;
+  gap: 2rem;
+  padding: 3rem 2.5rem 2rem;
+  border-radius: $radius-md + 2px;
+
+  a {
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+
+  p {
+    max-width: 22rem;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  nav a {
+    padding: 0.2rem 0;
+  }
+}
+
+.qikr-home__footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2rem;
+}
+
+.qikr-home__footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--pref-bg-color) 20%, transparent);
+}
+
+// Logo and social icons are drawn in the current text color through their own shapes, so they
+// show on the dark footer whatever the theme.
+.qikr-home__mask {
+  display: block;
+  background-color: currentColor;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.qikr-home__mask--mark {
+  width: 1.5rem;
+  height: 2.35rem;
+  -webkit-mask-image: url("{{ '/images/qikr/logo-mark-white.svg' | relative_url }}");
+  mask-image: url("{{ '/images/qikr/logo-mark-white.svg' | relative_url }}");
+}
+
+.qikr-home__mask--wordmark {
+  width: 4.75rem;
+  height: 2.35rem;
+  -webkit-mask-image: url("{{ '/images/qikr/logo-wordmark-white.png' | relative_url }}");
+  mask-image: url("{{ '/images/qikr/logo-wordmark-white.png' | relative_url }}");
+}
+
+.qikr-home__mask--facebook {
+  width: 1.125rem;
+  height: 1.125rem;
+  -webkit-mask-image: url("{{ '/images/qikr/social/facebook.svg' | relative_url }}");
+  mask-image: url("{{ '/images/qikr/social/facebook.svg' | relative_url }}");
+}
+
+.qikr-home__mask--instagram {
+  width: 1.125rem;
+  height: 1.125rem;
+  -webkit-mask-image: url("{{ '/images/qikr/social/instagram.svg' | relative_url }}");
+  mask-image: url("{{ '/images/qikr/social/instagram.svg' | relative_url }}");
+}
+
+.qikr-home__mask--linkedin {
+  width: 1.125rem;
+  height: 1.125rem;
+  -webkit-mask-image: url("{{ '/images/qikr/social/linkedin.svg' | relative_url }}");
+  mask-image: url("{{ '/images/qikr/social/linkedin.svg' | relative_url }}");
+}
+
+.qikr-home__mask--youtube {
+  width: 1.125rem;
+  height: 1.125rem;
+  -webkit-mask-image: url("{{ '/images/qikr/social/youtube.svg' | relative_url }}");
+  mask-image: url("{{ '/images/qikr/social/youtube.svg' | relative_url }}");
+}
+
+.qikr-home__footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.qikr-home__social {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: block;
+    padding: 0.7rem;
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .qikr-home.ocs__container {
+    gap: 3rem;
+  }
+
+  .qikr-home__card {
+    padding: 1.25rem;
+  }
+
+  .qikr-home__section.ocs__band {
+    padding-inline: 0.5rem;
+  }
+
+  .qikr-home__logos img {
+    height: 2.1rem;
+  }
+
+  .qikr-home__footer {
+    padding: 2rem 1.25rem 1.5rem;
+  }
+
+  .qikr-home__footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .qikr-home__footer-bar small a,
+  .qikr-home__footer nav a {
+    display: inline-block;
+    padding: 0.6rem 0;
+  }
+}
