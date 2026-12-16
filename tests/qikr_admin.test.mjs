@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import * as api from '../assets/js/qikr/admin/admin-api.js';
 import { applySiteContent, loadSiteContent, showSiteContent } from '../assets/js/qikr/site-content.js';
 import { BackendError } from '../assets/js/login/backend.js';
+import { readFileSync } from 'node:fs';
 
 // A backend that answers from a list of [method path, answer] and records every request.
 function fakeBackend(answers = {}) {
@@ -103,17 +104,31 @@ test('createEvent POSTs the event front matter keys with the page under /events/
   });
 });
 
-test('updateEvent PUTs {id, ...} without the page path; status and delete use their own requests', async () => {
+const savedEvent = { id: 7, title: 'Spring Workshop', page_path: '/events/spring-workshop/', date: '2027-03-15', start_time: '10:00', end_time: '12:00', description: 'Bring a laptop.', location: { name: 'Library', address: '13137 Poway Rd', url: 'https://example.org/map' } };
+
+test('updateEvent sends only what changed, and keeps a location\'s address and link', async () => {
   const flask = fakeBackend();
-  await api.updateEvent({ flask }, 7, { ...eventForm, location: '', end_time: '', description: '' });
+  await api.updateEvent({ flask }, savedEvent, { ...eventForm, title: 'Spring Workshop (moved)', location: 'Library' });
+  assert.deepEqual(flask.calls[0], { method: 'PUT', path: '/api/event', body: { id: 7, title: 'Spring Workshop (moved)' } });
+  assert.deepEqual(api.eventChanges(savedEvent, { ...eventForm, location: 'Main Hall' }).location, { name: 'Main Hall', address: '13137 Poway Rd', url: 'https://example.org/map' }, 'a new name keeps the address and link');
+  assert.deepEqual(api.eventChanges(savedEvent, { ...eventForm, location: '', end_time: '' }), { end_time: null, location: null }, 'cleared boxes clear only those fields');
+  assert.deepEqual(api.eventChanges(savedEvent, eventForm), {}, 'an unchanged form changes nothing');
+});
+
+test('an all-day event can be edited without giving it a start time', () => {
+  const allDay = { ...savedEvent, start_time: null, end_time: null };
+  assert.deepEqual(api.checkEvent({ ...eventForm, start_time: '', end_time: '' }, allDay), []);
+  assert.deepEqual(api.checkEvent({ ...eventForm, start_time: '', end_time: '' }), ['Pick a start time.'], 'a new event needs one');
+  assert.equal('start_time' in api.eventChanges(allDay, { ...eventForm, start_time: '', end_time: '' }), false);
+});
+
+test('status and delete use their own requests', async () => {
+  const flask = fakeBackend();
   await api.setEventStatus({ flask }, 7, 'archived');
   await api.deleteEvent({ flask }, 7);
-  assert.deepEqual(flask.calls.map((c) => `${c.method} ${c.path}`), ['PUT /api/event', 'PUT /api/event/status', 'DELETE /api/event']);
-  assert.equal(flask.calls[0].body.page_path, undefined);
-  assert.equal(flask.calls[0].body.location, null, 'an empty location clears it');
-  assert.equal(flask.calls[0].body.end_time, null);
-  assert.deepEqual(flask.calls[1].body, { id: 7, status: 'archived' });
-  assert.deepEqual(flask.calls[2].body, { id: 7 });
+  assert.deepEqual(flask.calls.map((c) => `${c.method} ${c.path}`), ['PUT /api/event/status', 'DELETE /api/event']);
+  assert.deepEqual(flask.calls[0].body, { id: 7, status: 'archived' });
+  assert.deepEqual(flask.calls[1].body, { id: 7 });
 });
 
 test('listEvents asks for every event the caller manages, drafts included', async () => {
@@ -134,9 +149,15 @@ test('calendar entries go to Spring with the shapes add_event and edit/{id} read
   await api.createCalendarEntry({ spring }, calendarForm);
   await api.updateCalendarEntry({ spring }, 3, calendarForm);
   await api.deleteCalendarEntry({ spring }, '3/../x');
-  assert.deepEqual(spring.calls[1], { method: 'POST', path: '/api/calendar/add_event', body: { title: 'Exam', description: 'Unit 3', date: '2027-01-10', type: 'event', period: 'Personal' } });
+  assert.deepEqual(spring.calls[1], { method: 'POST', path: '/api/calendar/add_event', body: { title: 'Exam', description: 'Unit 3', date: '2027-01-10', type: 'event', period: 'Personal', individual: '' } }, 'individual "" makes it an entry for everyone, not the Admin\'s own');
   assert.deepEqual(spring.calls[2], { method: 'PUT', path: '/api/calendar/edit/3', body: { newTitle: 'Exam', description: 'Unit 3', date: '2027-01-10', period: 'Personal' } });
   assert.equal(spring.calls[3].path, '/api/calendar/delete/3%2F..%2Fx', 'an id is encoded into the path');
+});
+
+test('sameCalendarEntry finds an entry for everyone with the same title and date, which add_event would overwrite', () => {
+  const entries = [{ id: 1, title: 'Exam', date: '2027-01-10', individual: '' }, { id: 2, title: 'Exam', date: '2027-01-11', individual: '' }, { id: 3, title: 'Exam', date: '2027-01-10', individual: 'toby' }];
+  assert.equal(api.sameCalendarEntry(entries, { ...calendarForm, title: ' exam ' }).id, 1);
+  assert.equal(api.sameCalendarEntry(entries, { ...calendarForm, date: '2027-01-12' }), null);
 });
 
 /* ---------- Users ---------- */
@@ -171,6 +192,17 @@ test('createUser skips the role call for a Mentor, and a Spring refusal is repor
   assert.equal(result.springProblem, 'uid taken');
 });
 
+test('when a step after creating the account fails, the error says the account exists and how it was left', async () => {
+  const flask = fakeBackend({
+    'POST /api/user/admin-create': { uid: 'ada', role: 'Mentor', active: false },
+    'POST /api/user/ada/role': new BackendError({ status: 403, method: 'POST', path: '/api/user/ada/role', body: { message: 'Only an Admin can change an Admin\'s role or make someone an Admin' } }),
+  });
+  await assert.rejects(api.createUser({ flask, spring: fakeBackend() }, { ...userForm, role: 'Admin' }), (error) => {
+    assert.deepEqual(error.partial, { uid: 'ada', role: 'Mentor', active: false });
+    return true;
+  });
+});
+
 test('a Flask refusal while creating a user stops before anything else is asked', async () => {
   const flask = fakeBackend({ 'POST /api/user/admin-create': new BackendError({ status: 400, method: 'POST', path: '/x', body: { message: 'User ID ada is a duplicate or invalid' } }) });
   const spring = fakeBackend();
@@ -194,4 +226,28 @@ test('user changes use the existing routes, with the uid encoded into paths', as
   assert.equal(activate.path, '/api/user/ada/verify');
   assert.equal(deactivate.path, '/api/user/ada/deactivate');
   assert.deepEqual([remove.method, remove.path, remove.body], ['DELETE', '/api/user', { uid: 'ada' }]);
+});
+
+/* ---------- The three lists of site text keys agree ---------- */
+
+test('the admin page and the home page name the same site text keys', () => {
+  const admin = readFileSync(new URL('../navigation/admin.html', import.meta.url), 'utf8');
+  const home = readFileSync(new URL('../_includes/qikr/home.html', import.meta.url), 'utf8');
+  const adminKeys = [...admin.matchAll(/"key": "([a-z_.0-9]+)"/g)].map((m) => m[1]).sort();
+  // The home page marks keys literally, and in two loops (the headline's parts and the contact lines).
+  const homeKeys = new Set([...home.matchAll(/data-qikr-content="([a-z_.0-9]+)"/g)].map((m) => m[1]));
+  const looped = { 'hero.title.': /'hero\.title\.' \| append: forloop\.index0/, 'contact.lines.': /data-qikr-content="contact\.lines\.\{\{ forloop\.index0 \}\}"/ };
+  assert.equal(adminKeys.length, 27);
+  assert.equal(new Set(adminKeys).size, adminKeys.length, 'no key twice');
+  adminKeys.forEach((key) => {
+    const loop = Object.keys(looped).find((prefix) => key.startsWith(prefix));
+    assert.ok(loop ? looped[loop].test(home) : homeKeys.has(key), `the home page marks ${key}`);
+  });
+  homeKeys.forEach((key) => assert.ok(adminKeys.includes(key), `the admin page has a box for ${key}`));
+});
+
+test('editedContent turns a box left at the page\'s own words into no saved text', () => {
+  const own = { 'hero.lead': 'Page lead', 'hero.kicker': 'Page kicker' };
+  assert.deepEqual(api.editedContent({ 'hero.lead': ' Page lead ', 'hero.kicker': 'New kicker' }, own), { 'hero.lead': '', 'hero.kicker': 'New kicker' });
+  assert.deepEqual(api.contentChanges({ 'hero.lead': 'Saved lead' }, api.editedContent({ 'hero.lead': 'Page lead' }, own)), { 'hero.lead': '' }, 'going back to the page words removes the saved text');
 });

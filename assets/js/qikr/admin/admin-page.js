@@ -1,4 +1,4 @@
-// The admin page (/admin, navigation/admin.md): tabs for site text, events, calendar entries and users.
+// The admin page (/admin, navigation/admin.html): tabs for site text, events, calendar entries and users.
 // Requests and their server-side checks are in admin-api.js. Everything the backends send is put on the page with
 // textContent or as a form value, never as HTML. Deletes always ask first in a <dialog>.
 import { pythonURI, javaURI, fetchOptions, springEnabled } from '../../api/config.js';
@@ -199,9 +199,7 @@ async function startContent(root, backends) {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const own = Object.fromEntries(defaults.map((field) => [field.key, field.text]));
-    // A box left at the page's own words is not saved text: it goes back to (or stays) the page's words.
-    const edited = Object.fromEntries(Object.entries(formValues(form)).map(([key, value]) => [key, value.trim() === (own[key] || '').trim() ? '' : value]));
-    const changes = api.contentChanges(saved, edited);
+    const changes = api.contentChanges(saved, api.editedContent(formValues(form), own));
     if (!Object.keys(changes).length) {
       say(message, 'Nothing has changed.');
       return;
@@ -302,14 +300,19 @@ function startEvents(root, backends, confirm) {
   form.addEventListener('submit', async (submit) => {
     submit.preventDefault();
     const values = formValues(form);
-    const found = api.checkEvent(values);
+    const found = api.checkEvent(values, editing);
     if (found.length) {
       showProblems(form, problems, found);
       return;
     }
     clearProblems(form, problems);
+    if (editing && !Object.keys(api.eventChanges(editing, values)).length) {
+      dialog.close();
+      say(message, 'Nothing has changed.');
+      return;
+    }
     try {
-      if (editing) await api.updateEvent(backends, editing.id, values);
+      if (editing) await api.updateEvent(backends, editing, values);
       else await api.createEvent(backends, values);
       dialog.close();
       say(message, editing ? `Saved “${values.title.trim()}”.` : `Created “${values.title.trim()}” as a draft. Publish it when it is ready.`);
@@ -330,6 +333,7 @@ function startCalendar(root, backends, confirm) {
   const form = root.querySelector('#qikr-calendar-form');
   const problems = root.querySelector('#qikr-calendar-problems');
   let editing = null;
+  let entries = [];
 
   if (!backends.spring) {
     rows.replaceChildren(emptyRow(4, 'This site has no Spring backend, so there is no calendar to manage.'));
@@ -353,9 +357,8 @@ function startCalendar(root, backends, confirm) {
 
   async function load() {
     rows.replaceChildren(emptyRow(4, 'Loading calendar entries…'));
-    let entries;
     try {
-      entries = (await api.listCalendar(backends)).filter((entry) => !entry.break);
+      entries = (await api.listCalendar(backends)).filter((entry) => !entry.break && !entry.individual);
     } catch (error) {
       rows.replaceChildren(emptyRow(4, `Calendar entries could not be loaded: ${api.problemOf(error)}`));
       return;
@@ -389,6 +392,8 @@ function startCalendar(root, backends, confirm) {
     submit.preventDefault();
     const values = formValues(form);
     const found = api.checkCalendarEntry(values);
+    const same = editing ? null : api.sameCalendarEntry(entries, values);
+    if (same) found.push(`“${same.title}” is already on ${same.date}. Edit that entry instead.`);
     if (found.length) {
       showProblems(form, problems, found);
       return;
@@ -519,12 +524,22 @@ function startUsers(root, backends, confirm, me) {
         await load();
       } catch (error) {
         form.elements.password.value = '';
+        if (error.partial) {
+          dialog.close();
+          say(message, `Made the account ${error.partial.uid}, but it is a${error.partial.active ? 'n active' : 'n inactive'} ${error.partial.role}: ${api.problemOf(error)} Finish it from the list (Edit to set the role, Activate to let them sign in).`, true);
+          await load();
+          return;
+        }
         say(problems, api.problemOf(error), true);
       }
       return;
     }
     if (!values.name.trim()) {
       showProblems(form, problems, ['Give the person a name.']);
+      return;
+    }
+    if (!values.email.trim() && editing.email) {
+      showProblems(form, problems, ['An email can be changed here but not removed.']);
       return;
     }
     if (values.email && values.email.trim() !== (editing.email || '') && !api.EMAIL.test(values.email)) {

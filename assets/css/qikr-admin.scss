@@ -98,3 +98,10 @@ html.user-theme-active .qikr-admin .ocs__tabs-btn[aria-selected="true"] {
   max-height: calc(100dvh - 6rem);
   overflow-y: auto;
 }
+
+// On a phone the tables need the room the card's padding takes; they scroll sideways inside ocs__table-wrap.
+@media (max-width: $breakpoint-mobile) {
+  .qikr-admin .ocs__tabs-panel.ocs__card {
+    padding: 1rem 0.75rem;
+  }
+}
