@@ -1564,9 +1564,14 @@ td:has(> img[src*="logo.png"]) {
   margin: 0;
 }
 
+// The count of filters on: an ocs__badge made small enough to sit inside the button (its own margin and padding
+// are for a heading-sized badge).
 .calendar-filter > summary .ocs__badge {
   min-width: 1.4em;
+  margin: 0;
+  padding: 0 0.4em;
   text-align: center;
+  line-height: 1.4;
 }
 
 .calendar-filter-group {

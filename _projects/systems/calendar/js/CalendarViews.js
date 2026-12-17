@@ -1,10 +1,12 @@
 // The calendar page (index.md): the main calendar for everyone and, once signed in, a personal calendar.
 //
-//   Main calendar      GET /api/calendar/public/events  the main events Admins manage (shared entries and breaks),
-//                                                       public fields only; open without signing in
+//   Main calendar      GET /api/calendar/public/events  the main events Admins manage, and breaks, public fields only;
+//                                                       open without signing in
+//                      GET /api/calendar/events          signed in only: the older shared entries (no owner, not main),
+//                                                       which signed-in accounts always saw
 //                      plus the school holidays from _data/school_calendar.yml
 //   Personal calendar  GET /api/calendar/personal/events  the signed-in account's own items only (Spring checks it)
-//                      GET /api/calendar/issues          kept to the issues this account owns
+//                      GET /api/calendar/issues          kept to the issues this account wrote (author)
 //
 // The pure functions are exported for tests/views.test.mjs; startCalendarPage wires the page.
 
@@ -47,7 +49,18 @@ export function describeEvent(description, origin) {
 }
 
 export function emptyFilters() {
-  return { query: '', source: 'all', type: '', group: '', start: '', end: '' };
+  return { query: '', source: 'all', type: '', group: '', groupCourse: '', start: '', end: '' };
+}
+
+// Filter options that can't match anything in a view: the main calendar has no issues or CS Pathway tasks, and
+// signed out it has no appointments either. They are disabled rather than hidden, so the list keeps its shape.
+export function unavailableOptions(view, signedIn) {
+  if (view === 'personal') return { source: [], type: [], group: [] };
+  return {
+    source: ['cs-pathway', 'issues'],
+    type: signedIn ? ['issue'] : ['issue', 'appointment'],
+    group: signedIn ? [] : ['cs pathway'],
+  };
 }
 
 // How many filters are on, for the small count on the Filter button.
@@ -101,7 +114,25 @@ export function mainEvents(publicEvents, holidays = []) {
   return events;
 }
 
-// Personal calendar: this account's own items, and the issues it owns that have a due date.
+// The older shared entries (no owner, not main) that signed-in accounts see on the main calendar, as before.
+export function sharedEvents(entries) {
+  return (Array.isArray(entries) ? entries : [])
+    .filter((entry) => entry && !entry.break && !entry.main && !String(entry.individual || '').trim())
+    .map((entry) => {
+      const { priority, title } = priorityOf(entry.title);
+      const csPathway = isCsPathway(entry);
+      return {
+        id: `shared-${entry.id}`, title, start: day(entry.date), allDay: true,
+        classNames: [`priority-${priority.toLowerCase()}`].concat(csPathway ? ['fc-event-cs-pathway'] : []),
+        extendedProps: {
+          source: csPathway ? 'cs-pathway' : 'events', type: entry.type || 'event', description: entry.description || '',
+          period: entry.period || '', groupName: entry.groupName || '',
+        },
+      };
+    });
+}
+
+// Personal calendar: this account's own items, and the issues it wrote that have a due date.
 export function personalEvents(items, issues, uid) {
   const own = (Array.isArray(items) ? items : []).map((entry) => {
     const { priority, title } = priorityOf(entry.title);
@@ -117,7 +148,7 @@ export function personalEvents(items, issues, uid) {
   });
   const me = String(uid || '').toLowerCase();
   for (const issue of Array.isArray(issues) ? issues : []) {
-    if (!issue || !issue.dueDate || !me || String(issue.ownerUid || '').toLowerCase() !== me) continue;
+    if (!issue || !issue.dueDate || !me || String(issue.author || '').toLowerCase() !== me) continue;
     own.push({
       id: `issue-${issue.id}`, title: `Issue: ${issue.title || ''}`.trim(), start: day(issue.dueDate), allDay: true,
       classNames: ['fc-event-issue'],
@@ -135,7 +166,12 @@ export function filterEvents(events, filters) {
     const p = event.extendedProps || {};
     if (f.source !== 'all' && p.source !== f.source) return false;
     if (f.type && String(p.type).toLowerCase() !== f.type) return false;
-    if (group && !`${p.groupName} ${p.period}`.toLowerCase().includes(group)) return false;
+    if (group) {
+      // a group matches its name, or its course against the event's course (period), as the page always did
+      const course = String(f.groupCourse || '').trim().toLowerCase();
+      const byName = `${p.groupName} ${p.period}`.toLowerCase().includes(group);
+      if (!byName && !(course && String(p.period).toLowerCase() === course)) return false;
+    }
     if (f.start && event.start < f.start) return false;
     if (f.end && event.start > f.end) return false;
     if (query && !`${event.title} ${p.description} ${p.groupName} ${p.period}`.toLowerCase().includes(query)) return false;
@@ -189,11 +225,17 @@ export async function startCalendarPage(root, { javaURI, fetchOptions, loginUrl,
   let filters = emptyFilters();
   let signedIn = false;
   let loadProblem = false;
+  let personalProblem = false;
+  let spoken = '';
   const loaded = { main: [], personal: [] };
 
   function readFilters() {
     const data = new FormData(form);
-    return { query: data.get('query') || '', source: data.get('source') || 'all', type: data.get('type') || '', group: data.get('group') || '', start: data.get('start') || '', end: data.get('end') || '' };
+    const groupOption = form.elements.group.selectedOptions[0];
+    return {
+      query: data.get('query') || '', source: data.get('source') || 'all', type: data.get('type') || '', group: data.get('group') || '',
+      groupCourse: (groupOption && groupOption.dataset.course) || '', start: data.get('start') || '', end: data.get('end') || '',
+    };
   }
 
   function say() {
@@ -203,8 +245,13 @@ export async function startCalendarPage(root, { javaURI, fetchOptions, loginUrl,
     const on = activeFilterCount(filters);
     if (on) parts.push(`${on} filter${on === 1 ? '' : 's'} on.`);
     if (loadProblem && view === 'main') parts.push('The main events could not be loaded right now.');
+    if (personalProblem) parts.push('Your personal calendar could not be loaded right now.');
+    // the status is a live region: rewrite it only when its words change, not on every keystroke
+    const words = parts.join(' ') + (signedIn || personalProblem ? '' : ' sign-in');
+    if (words === spoken) return;
+    spoken = words;
     status.replaceChildren(parts.join(' '));
-    if (!signedIn) {
+    if (!signedIn && !personalProblem) {
       const link = doc.createElement('a');
       link.href = loginUrl;
       link.textContent = 'Sign in';
@@ -217,6 +264,7 @@ export async function startCalendarPage(root, { javaURI, fetchOptions, loginUrl,
     initialView: narrow.matches ? 'listMonth' : 'dayGridMonth',
     headerToolbar: { left: 'prev,next today', center: 'title', right: '' },
     height: 'auto',
+    eventInteractive: true, // events take focus and open with Enter, so the keyboard reaches the event window
     events: [],
     eventClick(info) {
       info.jsEvent.preventDefault();
@@ -246,6 +294,17 @@ export async function startCalendarPage(root, { javaURI, fetchOptions, loginUrl,
     say();
   }
 
+  // Disable the options that can't match in this view; a chosen one goes back to its "All" choice.
+  function limitOptions() {
+    const off = unavailableOptions(view, signedIn);
+    for (const name of ['source', 'type', 'group']) {
+      const select = form.elements[name];
+      for (const option of select.options) option.disabled = off[name].includes(option.value);
+      if (select.selectedOptions[0] && select.selectedOptions[0].disabled) select.selectedIndex = 0;
+    }
+    filters = readFilters();
+  }
+
   function show(next) {
     view = next === 'personal' && signedIn ? 'personal' : 'main';
     for (const button of viewButtons) {
@@ -253,6 +312,7 @@ export async function startCalendarPage(root, { javaURI, fetchOptions, loginUrl,
       button.classList.toggle('active', active);
       button.setAttribute('aria-pressed', String(active));
     }
+    limitOptions();
     draw();
   }
   viewButtons.forEach((button) => button.addEventListener('click', () => show(button.dataset.calendarView)));
@@ -271,20 +331,25 @@ export async function startCalendarPage(root, { javaURI, fetchOptions, loginUrl,
   loaded.main = mainEvents(publicEvents.data, holidaysFromWeeks(weeks));
   loadProblem = publicEvents.status !== 200;
 
-  // Personal calendar: only once signed in (Spring answers 401 otherwise)
+  // Personal calendar: only once signed in (Spring answers 401 or 403 otherwise; any other failure is a problem
+  // to report, not a reason to tell a signed-in person to sign in)
   const personal = await getJson(`${javaURI}/api/calendar/personal/events`, fetchOptions);
   signedIn = personal.status === 200;
+  personalProblem = !signedIn && personal.status !== 401 && personal.status !== 403;
   if (signedIn) {
-    const [person, issues] = await Promise.all([getJson(`${javaURI}/api/person/get`, fetchOptions), getJson(`${javaURI}/api/calendar/issues`, fetchOptions)]);
+    const [person, issues, shared] = await Promise.all([getJson(`${javaURI}/api/person/get`, fetchOptions),
+      getJson(`${javaURI}/api/calendar/issues`, fetchOptions), getJson(`${javaURI}/api/calendar/events`, fetchOptions)]);
     const uid = person.data && person.data.uid;
     loaded.personal = personalEvents(personal.data, issues.data, uid);
+    loaded.main = loaded.main.concat(sharedEvents(shared.data));
     const groupSelect = form.querySelector('[name="group"]');
     const groups = person.data && person.data.id ? await getJson(`${javaURI}/api/groups/person/${encodeURIComponent(person.data.id)}`, fetchOptions) : { data: null };
     for (const group of Array.isArray(groups.data) ? groups.data : []) {
       if (!group || !group.name) continue;
       const option = doc.createElement('option');
       option.value = String(group.name).toLowerCase();
-      option.textContent = group.name;
+      option.textContent = group.course ? `${group.name} (${group.course})` : group.name;
+      if (group.course) option.dataset.course = String(group.course);
       groupSelect.append(option);
     }
   }

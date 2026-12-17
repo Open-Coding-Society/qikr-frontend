@@ -84,8 +84,10 @@ For detailed module documentation, see [ARCHITECTURE.md](docs/ARCHITECTURE.md).
 The page (`index.md`, run by [CalendarViews.js](js/CalendarViews.js)) only shows events; nothing on it changes them.
 
 ### Main calendar and Personal calendar
-- **Main calendar**, for everyone, signed in or not: the main events from `GET /api/calendar/public/events` (the shared entries and breaks Admins manage, with only their public fields), plus the school holidays from `_data/school_calendar.yml`.
-- **Personal calendar**, once signed in: the account's own items from `GET /api/calendar/personal/events` (CS Pathway game tasks, appointments, Messages scheduling), plus the issues it owns that have a due date.
+- **Main calendar**, for everyone, signed in or not: the main events from `GET /api/calendar/public/events`, plus the school holidays from `_data/school_calendar.yml`.
+  - Main events are the entries an Admin made main (Spring's `is_main`), and breaks, with only their public fields.
+  - Signed in, it also shows the older shared entries without an owner (from `GET /api/calendar/events`), which signed-in accounts always saw. The old page let anyone signed in save those, so they never go public; saving one on the admin page makes it a main event.
+- **Personal calendar**, once signed in: the account's own items from `GET /api/calendar/personal/events` (CS Pathway game tasks, appointments, Messages scheduling), plus the issues it wrote (`author`) that have a due date.
 - **Two buttons:** signed out, only "Main calendar" shows. Signed in, it's "Main calendar" and "Personal calendar". Spring decides who sees what: the page never receives anyone else's personal items.
 - **Who changes what:**
   - Admins add, edit and delete main events on the admin page (`/admin`, Calendar tab).
@@ -99,6 +101,8 @@ The page (`index.md`, run by [CalendarViews.js](js/CalendarViews.js)) only shows
   - **Course or group**;
   - **Dates** (From, To).
 - Changes apply at once. The button shows how many filters are on, **Clear filters** resets them, and Esc or Done closes the panel.
+- Options that can't match in the current view are disabled; for example, Issues and CS Pathway on the main calendar.
+- A group also matches events of its course (the event's period).
 - On a phone the panel is a sheet along the bottom of the screen.
 - It works with the keyboard: Enter opens it, Tab moves through it, and Esc closes it and returns focus to the button.
 
