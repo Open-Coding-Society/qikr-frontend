@@ -60,7 +60,7 @@ class GameLevelWallstreet {
     const sprite_src_casino = path + "/images/gamify/frankSinatra.png";
     const sprite_data_casino = {
       id: 'Casino-NPC',
-      greeting: "Hey, kid. I'm Frank Sinatra — welcome to the bright lights and wild nights of Las Vegas.",
+      greeting: "Hey, kid. I'm Frank Sinatra. Welcome to the bright lights and wild nights of Las Vegas.",
       src: sprite_src_casino,
       SCALE_FACTOR: 5,
       ANIMATION_RATE: 50,
@@ -71,7 +71,7 @@ class GameLevelWallstreet {
       hitbox: { widthPercentage: 0.1, heightPercentage: 0.2 },
       reaction: function () {
         function intro() {
-          alert("Hey, kid. I'm Frank Sinatra — welcome to the bright lights and wild nights of Las Vegas.\nHere, you can test your luck on Blackjack, Poker, or the Minefield Challenge.\nBut remember: in gambling, the swing of fortune can be swift and brutal.\nWant a tip before you step in?");
+          alert("Hey, kid. I'm Frank Sinatra. Welcome to the bright lights and wild nights of Las Vegas.\nHere, you can test your luck on Blackjack, Poker, or the Minefield Challenge.\nBut remember: in gambling, the swing of fortune can be swift and brutal.\nWant a tip before you step in?");
         }
         function giveAdvice() {
           const adviceList = [
@@ -114,7 +114,7 @@ class GameLevelWallstreet {
           alert("Good day, I am J.P. Morgan, financier of industry and architect of American banking.\nAre you ready to test your skills in the stock market?");
         }
         function explainStocks() {
-          alert("The stock market is a place of opportunity and risk. You can buy shares in companies and watch your investments grow—or shrink.\nWould you like to proceed to the Stock Exchange and begin your investment journey?");
+          alert("The stock market is a place of opportunity and risk. You can buy shares in companies and watch your investments grow, or shrink.\nWould you like to proceed to the Stock Exchange and begin your investment journey?");
         }
         function whatAreStocks() {
           alert("Stocks represent ownership in a company. When you buy a stock, you become a partial owner and can benefit from its success.\nWould you like to try investing now?");

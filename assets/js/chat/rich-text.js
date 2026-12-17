@@ -598,7 +598,7 @@ export function createRichComposer(opts = {}) {
 
   const fontSelect = document.createElement('select');
   fontSelect.className = 'rt-select rt-font-select';
-  fontSelect.title = 'Font — applies to selected text, or to what you type next';
+  fontSelect.title = 'Font: applies to selected text, or to what you type next';
   fontSelect.setAttribute('aria-label', 'Font family');
   FONT_OPTIONS.forEach((o) => fontSelect.add(new Option(o.label, o.value)));
   fontSelect.addEventListener('mousedown', () => restoreSelection());
@@ -606,7 +606,7 @@ export function createRichComposer(opts = {}) {
 
   const sizeSelect = document.createElement('select');
   sizeSelect.className = 'rt-select rt-size-select';
-  sizeSelect.title = 'Size — applies to selected text, or to what you type next';
+  sizeSelect.title = 'Size: applies to selected text, or to what you type next';
   sizeSelect.setAttribute('aria-label', 'Font size');
   SIZE_OPTIONS.forEach((o) => sizeSelect.add(new Option(o.label, o.value)));
   sizeSelect.value = '';
@@ -620,7 +620,7 @@ export function createRichComposer(opts = {}) {
     + 'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
     + '<path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/>'
     + '<path d="M22 21H7"/><path d="m5 11 9 9"/></svg>';
-  const clearBtn = button(ERASER_ICON, 'Clear formatting — back to plain text', () => {
+  const clearBtn = button(ERASER_ICON, 'Clear formatting: back to plain text', () => {
     resetTypingFormat();
     if (!restoreSelection()) editor.focus();
     const sel = document.getSelection();

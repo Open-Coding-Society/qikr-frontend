@@ -99,7 +99,7 @@ function summaryItem(runner, index) {
   button.setAttribute('aria-label', `${selected ? 'Remove' : 'Add'} ${runnerTitle(runner, index)}`);
   button.addEventListener('click', () => setRunnerSelected(runner, !selected));
 
-  item.append(`${runnerTitle(runner, index)} (${runnerIdOf(runner, index)}) — `, state, ' ', button);
+  item.append(`${runnerTitle(runner, index)} (${runnerIdOf(runner, index)}): `, state, ' ', button);
   return item;
 }
 

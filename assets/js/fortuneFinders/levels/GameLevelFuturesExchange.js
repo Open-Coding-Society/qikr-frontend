@@ -162,7 +162,7 @@ class GameLevelFuturesExchange {
         const teach = [
           "Futures = a contract to buy/sell a product later at a price agreed today.",
           "LONG means you profit if price goes up. SHORT means you profit if price goes down.",
-          "You don’t pay full notional up front — you post MARGIN. Leverage cuts both ways.",
+          "You don’t pay full notional up front. You post MARGIN. Leverage cuts both ways.",
           "In the mini‑game, survive 10 days without your equity going negative (margin call)."
         ].join("\n\n");
 
@@ -176,7 +176,7 @@ class GameLevelFuturesExchange {
             label: "Quick tip",
             action: () => showDialogBox(
               "Quick tip",
-              "Start with 1 contract and ~12–20% margin. If you’re guessing direction, reduce contracts first — sizing matters more than being right.",
+              "Start with 1 contract and ~12–20% margin. If you’re guessing direction, reduce contracts first, because sizing matters more than being right.",
               [{ label: "Got it", action: () => {}, keepOpen: false }]
             ),
             keepOpen: true
