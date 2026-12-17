@@ -73,8 +73,8 @@ export function startVisitor(root, { contentReady, win = window } = {}) {
     showBar(audience);
   }
 
-  // Scroll to a section (its own top padding keeps the heading off the screen's edge) and move focus to its
-  // heading, without adding a #link, which on a reload would show the usual page instead. scrollIntoView keeps
+  // For the "Start with" links: scroll to a section (scroll-margin-top keeps the heading off the screen's edge)
+  // and move focus to its heading, without adding a #link, which on a reload would show the usual page instead. scrollIntoView keeps
   // the site's own scroll behavior, as the #link itself would.
   function goTo(heading) {
     heading.setAttribute('tabindex', '-1');
@@ -108,7 +108,8 @@ export function startVisitor(root, { contentReady, win = window } = {}) {
   // The brief "loading" step: the page is rearranged at once and drawn dimmed, then fades back from the next
   // frame. There is no added wait; with reduced motion the CSS drops the fade.
   // The rearranged sections all sit below the hero, which fills most screens, so after a pick the page also
-  // goes to the first of them: without that the pick looked like it did nothing until the page was scrolled.
+  // moves down to the first of them: without that the pick looked like it did nothing until the page was
+  // scrolled.
   function tune(audience) {
     if ((audience && audience.order ? audience : null) === current) return showBar(audience);
     if (doc.hidden) return showPick(audience); // nobody sees a fade in a hidden tab, and its frames are paused
@@ -124,7 +125,19 @@ export function startVisitor(root, { contentReady, win = window } = {}) {
   function showPick(audience) {
     apply(audience);
     const heading = current && sections.get(current.order[0])?.querySelector('h2[id]');
-    if (heading) goTo(heading);
+    if (heading) glideTo(heading);
+  }
+
+  // After a pick the page glides down until the first section sits about two fifths of the way down the screen.
+  // The end of the hero (its button and badges) stays in view above it, so it reads as moving down the same page
+  // rather than a jump to somewhere else. With reduced motion, or in a hidden tab, it moves there at once.
+  function glideTo(heading) {
+    const section = heading.closest('[data-qikr-section]') || heading;
+    heading.setAttribute('tabindex', '-1');
+    heading.focus({ preventScroll: true });
+    const top = Math.max(0, section.getBoundingClientRect().top + win.scrollY - win.innerHeight * 0.4);
+    const still = doc.hidden || win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    win.scrollTo({ top, behavior: still ? 'auto' : 'smooth' });
   }
 
   function ask() {
