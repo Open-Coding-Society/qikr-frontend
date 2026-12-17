@@ -62,7 +62,7 @@ class GameLevelAirport {
     const sprite_src_casino = path + "/images/gamify/frankSinatra.png";
     const sprite_data_casino = {
       id: 'Casino-NPC',
-      greeting: "Hey, kid. I'm Frank Sinatra — welcome to the bright lights and wild nights of Las Vegas.",
+      greeting: "Hey, kid. I'm Frank Sinatra. Welcome to the bright lights and wild nights of Las Vegas.",
       src: sprite_src_casino,
       SCALE_FACTOR: 5,
       ANIMATION_RATE: 50,
@@ -80,7 +80,7 @@ class GameLevelAirport {
           intro: function() {
           showDialogBox(
             "Frank Sinatra",
-            "Hey, kid. I'm Frank Sinatra — welcome to the bright lights and wild nights of Las Vegas.\nHere, you can test your luck on Blackjack, Poker, or the Minefield Challenge.\nBut remember: in gambling, the swing of fortune can be swift and brutal.\nWant a tip before you step in?",
+            "Hey, kid. I'm Frank Sinatra. Welcome to the bright lights and wild nights of Las Vegas.\nHere, you can test your luck on Blackjack, Poker, or the Minefield Challenge.\nBut remember: in gambling, the swing of fortune can be swift and brutal.\nWant a tip before you step in?",
             [
               { label: "Yes, give me advice", action: () => dialogFunctions.giveAdvice(), keepOpen: true },
               { label: "Take me to the Casino", action: () => {
@@ -206,7 +206,7 @@ class GameLevelAirport {
           explainStocks: function() {
           showDialogBox(
             "J.P. Morgan",
-            "The stock market is a place of opportunity and risk. You can buy shares in companies and watch your investments grow—or shrink.\nWould you like to proceed to the Stock Exchange and begin your investment journey?",
+            "The stock market is a place of opportunity and risk. You can buy shares in companies and watch your investments grow, or shrink.\nWould you like to proceed to the Stock Exchange and begin your investment journey?",
             [
               { label: "Take me to the Stock Exchange", action: () => openInModal(`${path}/stocks/viewer`) },
               { label: "Teach me Quantitative Trading", action: () => openInModal(ffUrl(path, FF_ROUTES.quant)) },

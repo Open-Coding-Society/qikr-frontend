@@ -26,7 +26,7 @@ hero:
       highlight: true
     - text: "."
   lead: >-
-    Qikr AI provides guided, course-aligned support for every learner — with time-saving tools for
+    Qikr AI provides guided, course-aligned support for every learner, with time-saving tools for
     teachers and district-wide visibility for leaders, all inside Canvas and your LMS.
   button: Get Started
 
@@ -58,12 +58,12 @@ workspace:
 
 roles:
   title: One Platform. Every Role.
-  subtitle: One course-grounded platform — purpose-built for how each role actually works.
+  subtitle: One course-grounded platform, purpose-built for how each role actually works.
   items:
     - key: student
       kicker: Student AI Tutor
       title: Guides thinking, not shortcuts
-      text: A 24/7 tutor that helps students learn — grounded in their actual course materials.
+      text: A 24/7 tutor that helps students learn, grounded in their actual course materials.
       points:
         - Socratic, step-by-step guidance instead of just answers
         - Stays inside approved course content
@@ -159,14 +159,14 @@ learners:
     - kicker: MTSS & Intervention
       title: Support students before gaps grow
       points:
-        - [{ b: Surfaces common gaps }, { t: " — pinpoint the questions and concepts students struggle with earlier." }]
-        - [{ b: Delivers Tier 2 support at scale }, { t: " — guided practice, reteaching, and review grounded in course materials." }]
-        - [{ b: Equips intervention teams }, { t: " — give teachers and MTSS staff the signal to target students who need more support." }]
+        - [{ b: Surfaces common gaps }, { t: ": pinpoint the questions and concepts students struggle with earlier." }]
+        - [{ b: Delivers Tier 2 support at scale }, { t: ": guided practice, reteaching, and review grounded in course materials." }]
+        - [{ b: Equips intervention teams }, { t: ": give teachers and MTSS staff the signal to target students who need more support." }]
     - kicker: EL / ESOL Support
       title: Grade-level work, in their language
       points:
         - [{ b: Scaffolds vocabulary }, { t: " and provides " }, { b: sentence frames }, { t: " for grade-level material." }]
-        - [{ t: "Turns lessons and materials into " }, { b: audio podcasts in multiple languages }, { t: " — for student access and family engagement." }]
+        - [{ t: "Turns lessons and materials into " }, { b: audio podcasts in multiple languages }, { t: ", for student access and family engagement." }]
         - [{ t: Keeps learners connected to the same course goals and teacher-approved content. }]
     - kicker: Differentiated Learning
       title: One class, every level
@@ -211,7 +211,7 @@ how:
       title: Knowledge Base Creation
       text: >-
         Upload lessons, slides, and rubrics to build a knowledge base. Qikr AI grounds every answer in
-        your materials and cites them using Retrieval-Augmented Generation (RAG) — so responses stay
+        your materials and cites them using Retrieval-Augmented Generation (RAG), so responses stay
         accurate and on-curriculum.
     - kicker: Customize
       title: Customizable AI Assistants
@@ -249,7 +249,7 @@ contact:
 
 footer:
   tagline: >-
-    Safe, course-aligned AI for education — grounded in your course materials and designed to support
+    Safe, course-aligned AI for education, grounded in your course materials and designed to support
     students, teachers, and academic leaders.
   company: Company
   about: About us

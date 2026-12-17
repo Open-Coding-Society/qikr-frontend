@@ -127,7 +127,7 @@ Write your **Markdown** here and hit Convert.
       try {
         this.#renderPreview(this.#parseMarkdown(input.value));
       } catch (err) {
-        this.#showError(err.message + ' — please try again in a moment.');
+        this.#showError(err.message + ' (please try again in a moment)');
       }
     });
 

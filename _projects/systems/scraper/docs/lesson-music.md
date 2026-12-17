@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Scraper Lesson 1 — Music"
+title: "Scraper Lesson 1: Music"
 description: Build a scraper JSON payload for a music category listing
 permalink: /scraper/lesson-music/
 ---
@@ -9,8 +9,8 @@ permalink: /scraper/lesson-music/
   <strong>Scraper</strong> ·
   <a href="{{ '/scraper/' | relative_url }}">Home</a> ·
   <a href="{{ '/scraper/getting-started/' | relative_url }}">Getting Started</a> ·
-  <a href="{{ '/scraper/lesson-music/' | relative_url }}">Lesson 1 — Music</a> ·
-  <a href="{{ '/scraper/lesson-vacation/' | relative_url }}">Lesson 2 — Vacation</a> ·
+  <a href="{{ '/scraper/lesson-music/' | relative_url }}">Lesson 1: Music</a> ·
+  <a href="{{ '/scraper/lesson-vacation/' | relative_url }}">Lesson 2: Vacation</a> ·
   <a href="{{ '/scraper/my-scrapes/' | relative_url }}">My Scrapes</a>
 </p>
 

@@ -74,7 +74,7 @@ export function initPreferencesLayout() {
         if (!element) return;
 
         const passed = ratio >= 4.5;
-        element.textContent = `${ratio.toFixed(2)}:1 — ${passed ? 'Good contrast' : 'Needs improvement'}`;
+        element.textContent = `${ratio.toFixed(2)}:1, ${passed ? 'Good contrast' : 'Needs improvement'}`;
         element.dataset.status = passed ? 'pass' : 'warning';
         element.setAttribute('aria-label',
             `Contrast ratio ${ratio.toFixed(2)} to 1. ${passed ? 'Passes' : 'Below'} the recommended 4.5 to 1 text contrast.`);

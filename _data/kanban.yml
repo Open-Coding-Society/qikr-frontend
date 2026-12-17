@@ -64,7 +64,7 @@ per_column: 5
 # {value}, {title} and {repo} are filled in.
 text:
   title: Project board
-  issues_title: "{repo} — issues"
+  issues_title: "{repo} issues"
   open: Open on GitHub
   noscript: Turn on JavaScript to see the board here, or open it on GitHub.
   loading: Loading the board from GitHub…

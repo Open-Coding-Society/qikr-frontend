@@ -31,7 +31,7 @@ export function initAiConnections(root, { request = fetch, javaURI, fetchOptions
       const provider = status.providers[row.provider] || {};
       row.state.textContent = provider.connected ? `${row.provider === 'gemini' ? 'Gemini' : 'Groq'} key saved`
         : 'No personal key saved';
-      if (!provider.modelConfigured) row.state.textContent += ' — grading model not configured; contact support';
+      if (!provider.modelConfigured) row.state.textContent += ': grading model not configured; contact support';
       row.state.dataset.connected = String(Boolean(provider.connected));
       // Long model-configuration guidance must wrap rather than overflow a pill.
       row.state.className = provider.modelConfigured
