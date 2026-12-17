@@ -4,7 +4,7 @@
 //   Site text  Flask  GET/PUT /api/site-content                        (PUT: Admin)
 //   Events     Flask  GET /api/event?mine=true, POST/PUT/DELETE /api/event, PUT /api/event/status
 //                                                                       (staff; delete only a draft nobody joined)
-//   Calendar   Spring GET /api/calendar/events, POST /api/calendar/admin/events,
+//   Calendar   Spring GET /api/calendar/public/events (the main events, as visitors see them), POST /api/calendar/admin/events,
 //                     PUT/DELETE /api/calendar/admin/events/{id}         (writes: ROLE_ADMIN; shared entries only)
 //   Users      Flask  GET /api/user?page, POST /api/user/admin-create, POST /api/user/{uid}/role,
 //                     POST /api/user/{uid}/verify, POST /api/user/{uid}/deactivate, PUT /api/user,
@@ -151,7 +151,7 @@ export function calendarProblem(error) {
 }
 
 export async function listCalendar({ spring }) {
-  const answer = await spring.request('/api/calendar/events');
+  const answer = await spring.request('/api/calendar/public/events');
   return Array.isArray(answer) ? answer : [];
 }
 

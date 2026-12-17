@@ -144,7 +144,7 @@ test('checkCalendarEntry needs a title, a date, a description and a period', () 
 });
 
 test('calendar entries go to Spring\'s admin routes, which make shared entries', async () => {
-  const spring = fakeBackend({ 'GET /api/calendar/events': [{ id: 3 }] });
+  const spring = fakeBackend({ 'GET /api/calendar/public/events': [{ id: 3 }] });
   assert.deepEqual(await api.listCalendar({ spring }), [{ id: 3 }]);
   await api.createCalendarEntry({ spring }, calendarForm);
   await api.updateCalendarEntry({ spring }, 3, calendarForm);

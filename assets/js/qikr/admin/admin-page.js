@@ -358,7 +358,7 @@ function startCalendar(root, backends, confirm) {
   async function load() {
     rows.replaceChildren(emptyRow(4, 'Loading calendar entries…'));
     try {
-      entries = (await api.listCalendar(backends)).filter((entry) => !entry.break && !entry.individual);
+      entries = (await api.listCalendar(backends)).filter((entry) => !entry.break); // breaks aren't edited here
     } catch (error) {
       rows.replaceChildren(emptyRow(4, `Calendar entries could not be loaded: ${api.problemOf(error)}`));
       return;

@@ -1,28 +1,9 @@
-// slackToHtml on the calendar page turns an event description's Slack-style text (*bold*,
-// `code`, <url|text> links) into HTML. The page's script is inline in index.md, so this reads
-// slackToHtml and its escapeHtml out of the page and runs them exactly as they are there.
+// slackToHtml turns an event description's Slack-style text (*bold*, `code`, <url|text> links) into HTML for the
+// calendar's event window. It lives in CalendarViews.js (it was inline in index.md).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { slackToHtml } from '../js/CalendarViews.js';
 
-const page = await readFile(new URL('../index.md', import.meta.url), 'utf8');
-
-// The source of a function: `opening` matches its first line up to the body's `{`.
-function source(opening) {
-  const match = page.match(opening);
-  assert.ok(match, `index.md has no ${opening}`);
-  let depth = 0;
-  for (let i = match.index + match[0].length - 1; i < page.length; i += 1) {
-    if (page[i] === '{') depth += 1;
-    if (page[i] === '}') depth -= 1;
-    if (depth === 0) return page.slice(match.index, i + 1);
-  }
-  throw new Error(`index.md: ${opening} never closes`);
-}
-
-const slackToHtml = new Function(
-  `${source(/function escapeHtml\(s\) \{/)}\n${source(/function slackToHtml\(text\) \{/)}\nreturn slackToHtml;`,
-)();
 const link = (url, text = url) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
 
 test('Slack links become links, with or without their own text', () => {

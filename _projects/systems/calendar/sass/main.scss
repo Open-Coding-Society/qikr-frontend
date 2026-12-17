@@ -1545,3 +1545,88 @@ td:has(> img[src*="logo.png"]) {
 .fc-event-time {
   color: inherit;
 }
+
+// ===========================
+// Main / Personal views and the Filter popover (index.md, js/CalendarViews.js)
+// ===========================
+// The two view buttons and the Filter button share one row; the filter is an ocs__popover, so its panel
+// floats over the calendar instead of pushing it down. Only the layout is here; the rest is OCS grammar.
+.calendar-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start; // the Filter button sits by the views, so its panel opens under it
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.calendar-views.ocs__calendar-v2-tabs {
+  margin: 0;
+}
+
+// The count of filters on: an ocs__badge made small enough to sit inside the button (its own margin and padding
+// are for a heading-sized badge).
+.calendar-filter > summary .ocs__badge {
+  min-width: 1.4em;
+  margin: 0;
+  padding: 0 0.4em;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.calendar-filter-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  > legend {
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+  }
+}
+
+.calendar-filter-dates,
+.calendar-filter-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+
+  > legend {
+    grid-column: 1 / -1;
+  }
+}
+
+.calendar-status {
+  margin: 0 0 0.5rem;
+  color: var(--text-muted);
+}
+
+.calendar-event-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.calendar-event-description {
+  white-space: pre-line;
+}
+
+// On a phone the filter panel is a sheet along the bottom of the screen, so all of it is in view (its body
+// scrolls) and it still floats over the calendar.
+@media (max-width: 640px) {
+  .calendar-filter > .ocs__popover-panel {
+    position: fixed;
+    top: auto;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    width: auto;
+    max-height: 75dvh;
+  }
+}
+
+// Narrow screens stack each pair of fields.
+@media (max-width: 420px) {
+  .calendar-filter-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
