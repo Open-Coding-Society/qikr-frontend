@@ -55,6 +55,25 @@
     </div>
   </section>
 
+  <section class="qikr-home__section" aria-labelledby="qikr-lessons-title" data-qikr-section="lessons">
+    <header class="qikr-home__head">
+      <h2 class="qikr-home__title" id="qikr-lessons-title" data-qikr-content="lessons.title">{{ q.lessons.title | escape }}</h2>
+      <p class="ocs__text" data-qikr-content="lessons.subtitle">{{ q.lessons.subtitle | escape }}</p>
+    </header>
+    <figure class="qikr-home__lesson" data-qikr-lesson>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="{{ q.lessons.still | relative_url }}">
+        <img src="{{ q.lessons.clip | relative_url }}" alt="{{ q.lessons.alt | escape }}" width="{{ q.lessons.width }}" height="{{ q.lessons.height }}" loading="lazy" decoding="async"
+             data-clip="{{ q.lessons.clip | relative_url }}" data-still="{{ q.lessons.still | relative_url }}">
+      </picture>
+      <figcaption>
+        <strong class="ocs__badge"><i class="fa-solid fa-vr-cardboard" aria-hidden="true"></i> <span data-qikr-content="lessons.badge">{{ q.lessons.badge | escape }}</span></strong>
+        <span class="ocs__text" data-qikr-content="lessons.note">{{ q.lessons.note | escape }}</span>
+        <button class="ocs__btn small" type="button" data-lesson-toggle data-pause="{{ q.lessons.pause | escape }}" data-play="{{ q.lessons.play | escape }}" hidden>{{ q.lessons.pause | escape }}</button>
+      </figcaption>
+    </figure>
+  </section>
+
   <section class="qikr-home__section" aria-labelledby="qikr-partners-title" data-qikr-section="partners">
     <header class="qikr-home__head">
       <h2 class="qikr-home__title" id="qikr-partners-title" data-qikr-content="partners.title">{{ q.partners.title | escape }}</h2>
@@ -224,6 +243,8 @@
 <script type="module">
   import { showSiteContent } from '{{ "/assets/js/qikr/site-content.js" | relative_url }}';
   import { startVisitor } from '{{ "/assets/js/qikr/visitor.js" | relative_url }}';
+  import { startLessonClip } from '{{ "/assets/js/qikr/lesson-clip.js" | relative_url }}';
   const contentReady = showSiteContent(document);
   startVisitor(document.querySelector('.qikr-home'), { contentReady });
+  startLessonClip(document.querySelector('[data-qikr-lesson]'));
 </script>
