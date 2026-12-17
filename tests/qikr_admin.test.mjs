@@ -240,7 +240,7 @@ test('the admin page and the home page name the same site text keys', () => {
   // The home page marks keys literally, and in two loops (the headline's parts and the contact lines).
   const homeKeys = new Set([...home.matchAll(/data-qikr-content="([a-z_.0-9]+)"/g)].map((m) => m[1]));
   const looped = { 'hero.title.': /'hero\.title\.' \| append: forloop\.index0/, 'contact.lines.': /data-qikr-content="contact\.lines\.\{\{ forloop\.index0 \}\}"/ };
-  assert.equal(adminKeys.length, 27);
+  assert.equal(adminKeys.length, 31); // as many as Flask's model/dataconfigs/site_content.json lists
   assert.equal(new Set(adminKeys).size, adminKeys.length, 'no key twice');
   adminKeys.forEach((key) => {
     const loop = Object.keys(looped).find((prefix) => key.startsWith(prefix));

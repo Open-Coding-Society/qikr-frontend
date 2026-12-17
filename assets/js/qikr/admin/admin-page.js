@@ -9,7 +9,7 @@ const STATUS_TONE = { draft: 'neutral', published: 'good', registration: 'good',
 const STATUS_LABEL = { draft: 'Draft', published: 'Published', registration: 'Registration open', active: 'Happening now', completed: 'Completed', archived: 'Archived' };
 const ROLE_LABEL = { user: 'Student (User)', mentor: 'Mentor', teacher: 'Teacher', admin: 'Admin', guest: 'Guest' };
 // The home page's parts, in page order, for grouping the Site text boxes by the first part of their key.
-const CONTENT_GROUPS = { hero: 'Hero', certified: 'Badges', roles: 'Roles', partners: 'Partners', testimonials: 'Testimonials', learners: 'Every learner', use_cases: 'Use cases', how: 'How it works', privacy: 'Privacy', workspace: 'Workspace links', contact: 'Contact', footer: 'Footer' };
+const CONTENT_GROUPS = { hero: 'Hero', certified: 'Badges', roles: 'Roles', lessons: 'Lessons in action', partners: 'Partners', testimonials: 'Testimonials', learners: 'Every learner', use_cases: 'Use cases', how: 'How it works', privacy: 'Privacy', workspace: 'Workspace links', contact: 'Contact', footer: 'Footer' };
 const ARCHIVE_FROM = new Set(['published', 'registration', 'completed']);
 
 function el(tag, props = {}, ...children) {

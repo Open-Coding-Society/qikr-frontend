@@ -631,6 +631,36 @@ html.user-theme-active .qikr-home .qikr-home__dark :is(p, li, div, small, strong
   font-weight: 400;
 }
 
+// See our lessons in action: the recording sits straight on the page (its backdrop is see-through, so any theme
+// shows behind it), with the VR badge, the note and the pause button under it.
+.qikr-home__lesson {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  max-width: 40rem;
+  margin: 1.25rem auto 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 0.75rem;
+    text-align: center;
+  }
+
+  // the button stays hidden until the script runs, as the visitor bar does
+  [hidden] {
+    display: none;
+  }
+}
+
 // Where a "Start with" link scrolls to: a little room above the section, as the hero opens with.
 .qikr-home > [data-qikr-section] {
   scroll-margin-top: 2rem;

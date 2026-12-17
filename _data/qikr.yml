@@ -85,6 +85,21 @@ roles:
         - Set guardrails and institutional policy
         - Spot where students need more support
 
+# "See our lessons in action": a real recording of the VR heart lesson from the Qikr-AI app (not generated art),
+# with its white room made see-through so it sits on any theme. The still frame shows when motion is reduced or
+# the clip is paused. title, subtitle, badge and note are editable on the admin page (Flask site_content.json).
+lessons:
+  title: See Our Lessons in Action
+  subtitle: A real recording of a Qikr AI lesson. Students take a human heart apart, name each part, then put it back together and watch the blood flow.
+  badge: VR lesson
+  note: This lesson runs in VR on a headset. The clip is recorded from the headset version.
+  clip: /images/qikr/lessons/heart-lesson.webp
+  still: /images/qikr/lessons/heart-lesson-still.webp
+  width: 640
+  height: 480
+  alt: "A Qikr AI VR lesson: a 3D human heart with labelled parts comes apart, is turned to show its valves, goes back together, and shows blood flowing."
+  pause: Pause the clip
+  play: Play the clip
 partners:
   title: Partnerships
   logos:
@@ -292,43 +307,43 @@ visitor:
       short: Teacher
       icon: fa-chalkboard-user
       highlight: teacher
-      order: [roles, privacy, learners, testimonials, how, use_cases, contact, partners, workspace]
+      order: [roles, lessons, privacy, learners, testimonials, how, use_cases, contact, partners, workspace]
     - id: college
       label: A college instructor
       short: College instructor
       icon: fa-building-columns
       highlight: student
-      order: [how, roles, testimonials, privacy, partners, use_cases, contact, learners, workspace]
+      order: [how, lessons, roles, testimonials, privacy, partners, use_cases, contact, learners, workspace]
     - id: cte
       label: A CTE teacher or coordinator
       short: CTE educator
       icon: fa-screwdriver-wrench
       highlight: teacher
-      order: [roles, use_cases, how, privacy, testimonials, partners, contact, learners, workspace]
+      order: [roles, lessons, use_cases, how, privacy, testimonials, partners, contact, learners, workspace]
     - id: leader
       label: A school or district leader
       short: School or district leader
       icon: fa-school
       highlight: admin
-      order: [privacy, roles, use_cases, testimonials, contact, learners, how, partners, workspace]
+      order: [privacy, roles, lessons, use_cases, testimonials, contact, learners, how, partners, workspace]
     - id: tech
       label: District technology or privacy staff
       short: Technology or privacy staff
       icon: fa-shield-halved
       highlight: admin
-      order: [privacy, how, use_cases, roles, contact, testimonials, workspace, learners, partners]
+      order: [privacy, how, use_cases, roles, lessons, contact, testimonials, workspace, learners, partners]
     - id: student
       label: A student
       short: Student
       icon: fa-user-graduate
       highlight: student
-      order: [roles, how, privacy, use_cases, learners, workspace, testimonials, partners, contact]
+      order: [roles, lessons, how, privacy, use_cases, learners, workspace, testimonials, partners, contact]
     - id: parent
       label: A parent or family member
       short: Parent or family
       icon: fa-people-roof
       highlight: student
-      order: [privacy, roles, how, learners, contact, use_cases, testimonials, workspace, partners]
+      order: [privacy, roles, lessons, how, learners, contact, use_cases, testimonials, workspace, partners]
     - id: looking
       label: Just looking
       short: Everyone
