@@ -23,7 +23,7 @@ active_tab: calendar
             <form class="ocs__popover-panel" id="calendar-filter-form" role="group" aria-label="Filter the calendar">
                 <input class="ocs__input" type="search" name="query" aria-label="Search the calendar" placeholder="Search events, issues or breaks">
                 <div class="ocs__stack ocs__popover-body">
-                    <fieldset class="calendar-filter-group">
+                    <fieldset class="calendar-filter-group calendar-filter-pair">
                         <legend class="ocs__label">What to show</legend>
                         <div class="ocs__field">
                             <label class="ocs__label" for="calendar-filter-source">Source</label>
