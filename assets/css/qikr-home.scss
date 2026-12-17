@@ -458,3 +458,183 @@ html.user-theme-active .qikr-home .qikr-home__dark :is(p, li, div, small, strong
     padding: 0.6rem 0;
   }
 }
+
+// "Who's visiting?" (_includes/qikr/visitor.html, assets/js/qikr/visitor.js). The dialog is an ocs__modal-card
+// and the list an ocs__menu; this only adds the gentle entrance, the field-looking trigger (ocs__input styles
+// input, textarea and select only), a list that shows every choice without scrolling, the "Viewing as" line,
+// and the short fade while the page is rearranged.
+.qikr-visitor {
+  max-width: 26rem;
+  max-height: calc(100dvh - 2rem); // the visible height, so phones with browser bars still fit the whole list
+  animation: qikr-visitor-in 240ms ease-out;
+
+  &::backdrop {
+    animation: qikr-visitor-fade 240ms ease-out;
+  }
+}
+
+.qikr-visitor__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+  text-shadow: none;
+}
+
+.qikr-visitor__combo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--pref-text-color) 40%, transparent);
+  border-radius: 0.5rem;
+  background-color: color-mix(in srgb, var(--pref-bg-color) 88%, var(--pref-text-color) 12%);
+  color: var(--pref-text-color);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible {
+    border-color: var(--pref-accent-color);
+    outline: 2px solid color-mix(in srgb, var(--pref-accent-color) 35%, transparent);
+    outline-offset: 2px;
+  }
+
+  &[aria-expanded="true"] i {
+    transform: rotate(180deg);
+  }
+}
+
+// Every choice in view, even on a small phone: the list grows with its items instead of scrolling, the intro
+// sentence steps aside while it is open (it stays the dialog's description), and touch screens skip the
+// keyboard help.
+.qikr-visitor__list.ocs__menu {
+  max-width: none;
+  max-height: none;
+  margin-top: 0.4rem;
+  overflow: visible;
+}
+
+.qikr-visitor__list .ocs__menu-item {
+  min-height: 2.5rem;
+  padding-block: 0.3rem;
+}
+
+.qikr-visitor__list .ocs__menu-name {
+  white-space: normal;
+}
+
+.qikr-visitor:has([aria-expanded="true"]) #qikr-visitor-text {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .qikr-visitor__list .ocs__menu-foot {
+    display: none;
+  }
+}
+
+// Short screens (most phones): while the list is open, the keyboard help and the Skip row step aside too, so
+// every choice fits. Esc, a tap outside and "Just looking" still dismiss, and Skip returns when the list closes.
+@media (max-height: 44rem) {
+  .qikr-visitor:has([aria-expanded="true"]) {
+    .ocs__menu-foot,
+    .ocs__modal-actions {
+      display: none;
+    }
+  }
+}
+
+// The smallest phones (an older iPhone SE with the browser bars showing): slimmer rows and padding.
+@media (max-height: 32rem) {
+  .qikr-visitor {
+    padding: 0.75rem;
+  }
+
+  .qikr-visitor__title {
+    font-size: 1.1rem;
+  }
+
+  .qikr-visitor__combo {
+    margin-top: 0.4rem;
+    padding-block: 0.45rem;
+  }
+
+  .qikr-visitor__list .ocs__menu-item {
+    min-height: 2.25rem;
+    padding-block: 0.15rem;
+  }
+}
+
+// Wider screens: two columns, so the list stays short in a low browser window too.
+@media (min-width: 40rem) {
+  .qikr-visitor {
+    max-width: 36rem;
+  }
+
+  .qikr-visitor__list.ocs__menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    > li[role="presentation"] {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .qikr-visitor {
+    padding: 1rem;
+  }
+
+  .qikr-visitor__title {
+    font-size: 1.2rem;
+  }
+}
+
+.qikr-visitor__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.75rem;
+  margin: 0 auto 0.5rem;
+  color: var(--text-muted);
+}
+
+// The page dims at once while it is rearranged, then fades back in when that is done.
+.qikr-home {
+  transition: opacity 240ms ease-out;
+}
+
+.qikr-home.qikr-home--tuning {
+  opacity: 0.35;
+  transition: none;
+}
+
+@keyframes qikr-visitor-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes qikr-visitor-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qikr-visitor,
+  .qikr-visitor::backdrop {
+    animation: none;
+  }
+
+  .qikr-home,
+  .qikr-visitor__combo i {
+    transition: none;
+  }
+}

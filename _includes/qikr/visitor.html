@@ -1,0 +1,35 @@
+{%- comment -%}
+  "Who's visiting?" for the home page (home.html includes it; assets/js/qikr/visitor.js runs it). A new file, so
+  a Business sync from pages leaves it alone; the words are in _data/qikr.yml under visitor. Without JavaScript the
+  line stays hidden and the template is never shown, so crawlers and no-JS visitors get the usual home page.
+{%- endcomment -%}
+{%- assign v = site.data.qikr.visitor -%}
+<div class="qikr-visitor__bar" id="qikr-visitor-bar" hidden>
+  <small role="status"><b>{{ v.viewing_as | escape }}</b> <strong data-visitor-label>{{ v.everyone | escape }}</strong></small>
+  <button class="ocs__btn small" type="button" data-visitor-change aria-haspopup="dialog">{{ v.change | escape }}</button>
+  <small data-visitor-start hidden><b>{{ v.start_with | escape }}</b> <span data-visitor-links></span></small>
+</div>
+<template id="qikr-visitor-template">
+  <dialog class="ocs__modal-card qikr-visitor" aria-labelledby="qikr-visitor-title" aria-describedby="qikr-visitor-text">
+    <h2 class="qikr-visitor__title" id="qikr-visitor-title">{{ v.title | escape }}</h2>
+    <p class="ocs__text" id="qikr-visitor-text">{{ v.text | escape }}</p>
+    <button class="qikr-visitor__combo" id="qikr-visitor-combo" type="button" role="combobox" aria-haspopup="listbox"
+            aria-expanded="false" aria-controls="qikr-visitor-list" aria-labelledby="qikr-visitor-title" autofocus>
+      <strong data-visitor-value>{{ v.choose | escape }}</strong>
+      <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </button>
+    <ul class="ocs__menu qikr-visitor__list" id="qikr-visitor-list" role="listbox" aria-labelledby="qikr-visitor-title" hidden>
+      {%- for a in v.audiences %}
+      <li class="ocs__menu-item" id="qikr-visitor-{{ a.id | escape }}" role="option" aria-selected="false" data-visitor-id="{{ a.id | escape }}">
+        <i class="fa-solid {{ a.icon | escape }} ocs__menu-icon" aria-hidden="true"></i>
+        <strong class="ocs__menu-name">{{ a.label | escape }}</strong>
+      </li>
+      {%- endfor %}
+      <li role="presentation" aria-hidden="true"><em class="ocs__menu-foot">{{ v.keys | escape }}</em></li>
+    </ul>
+    <div class="ocs__modal-actions">
+      <button class="ocs__btn" type="button" data-visitor-skip>{{ v.skip | escape }}</button>
+    </div>
+  </dialog>
+</template>
+<script type="application/json" id="qikr-visitor-data">{{ v | jsonify }}</script>
