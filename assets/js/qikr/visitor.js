@@ -99,6 +99,7 @@ export function startVisitor(root, { contentReady, win = window } = {}) {
   // frame. There is no added wait; with reduced motion the CSS drops the fade.
   function tune(audience) {
     if ((audience && audience.order ? audience : null) === current) return showBar(audience);
+    if (doc.hidden) return apply(audience); // nobody sees a fade in a hidden tab, and its frames are paused
     root.classList.add('qikr-home--tuning');
     root.setAttribute('aria-busy', 'true');
     apply(audience);
