@@ -81,50 +81,39 @@ For detailed module documentation, see [ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Features
 
-### Event Management
-- Create, edit, and delete calendar events
-- Priority levels (P0-P3) with visual indicators
-- Group assignment and filtering
-- Break day management
-- Recurring event support
-- Linked docs: an event's **Linked Doc** field picks a site doc (from the Topics catalog, `site.data.topics_catalog`) or takes any web link
-  - Spring's `CalendarEvent` has no doc column, so the link is the description's last line, `Linked doc: <url>` ([CalendarDocLinks.js](js/CalendarDocLinks.js)); sprint-synced lesson URLs in a description count as the linked doc
-  - Every doc page (Blogs `post.html`) has an **Add to Calendar** button that opens `/calendar?doc=<url>&title=<title>` with the Add New Event modal filled in
-  - Edits always send a `period` (the backend requires one); events with no course are saved as `Personal`, which the calendar treats as no course
-  - Test: `node --test tests/calendar_doc_links.test.mjs`
-- Ticker alerts: an event's **Ticker alert** field sets how many days before its date the course home's calendar ticker starts showing it (0 means only on the day; blank means the ticker's default, `calendar_ticker` in `_config.yml`)
-  - Like the linked doc, it is a description line, `Alert: 14 days before`, just before the `Linked doc:` line ([CalendarAlerts.js](js/CalendarAlerts.js)); the event window shows it as its own field and keeps it out of the description text
-  - The box takes 0 to `alert_limit_days` (the ticker looks no further ahead for alerts); a break's window has no alert field, since breaks never show on the ticker
-  - Test: `node --test tests/calendar_alerts.test.mjs`
-- Safe event text: any signed-in account can save an event, so the page never puts its text in as raw HTML
-  - Descriptions go through DOMPurify; if DOMPurify didn't load, they're escaped instead
-  - Saving reads the editor back through `CalendarSafeHtml.editorHtml`, so without DOMPurify a description is saved exactly as it was, not as escaped text
-  - Titles, names and group labels on the grid, in the CS Pathway list and in the Issues list and board are escaped (Spring sends back an unknown group value as its label)
-  - Both go through [CalendarSafeHtml.js](js/CalendarSafeHtml.js); a new spot that writes an event value into HTML uses it too
-  - Test: `node --test tests/calendar_safe_html.test.mjs`
+The page (`index.md`, run by [CalendarViews.js](js/CalendarViews.js)) only shows events; nothing on it changes them.
 
-### Issue Tracking
-- GitHub-style issue creation and management
-- Status tracking (open, in-progress, blocked, done)
-- Priority assignment
-- Tag-based organization
-- Kanban board view
-- List view with filtering
-- Markdown support in descriptions
-- Event linking
+### Main calendar and Personal calendar
+- **Main calendar**, for everyone, signed in or not: the main events from `GET /api/calendar/public/events` (the shared entries and breaks Admins manage, with only their public fields), plus the school holidays from `_data/school_calendar.yml`.
+- **Personal calendar**, once signed in: the account's own items from `GET /api/calendar/personal/events` (CS Pathway game tasks, appointments, Messages scheduling), plus the issues it owns that have a due date.
+- **Two buttons:** signed out, only "Main calendar" shows. Signed in, it's "Main calendar" and "Personal calendar". Spring decides who sees what: the page never receives anyone else's personal items.
+- **Who changes what:**
+  - Admins add, edit and delete main events on the admin page (`/admin`, Calendar tab).
+  - Personal items come from the tools that make them, and only their owner can change them (Spring checks).
+- On a phone the calendar shows FullCalendar's list view.
 
-### CS Pathway Integration
-- Auto-sync tasks from CS Pathway game
-- Individual user timeline
-- Task progress tracking
-- Calendar integration for deadlines
+### Filter
+- One **Filter** button (an `ocs__popover`) opens a panel over the calendar:
+  - a search box;
+  - **What to show** (Source, Type);
+  - **Course or group**;
+  - **Dates** (From, To).
+- Changes apply at once. The button shows how many filters are on, **Clear filters** resets them, and Esc or Done closes the panel.
+- On a phone the panel is a sheet along the bottom of the screen.
+- It works with the keyboard: Enter opens it, Tab moves through it, and Esc closes it and returns focus to the button.
 
-### Discussion Threads
-- Nested reply system for issues
-- Real-time comment updates
-- Markdown formatting
-- Author attribution
-- Timestamp tracking
+### Event window
+- Clicking an event opens a `<dialog>` with its date, course or group, and description.
+- The description's `Linked doc:` line ([CalendarDocLinks.js](js/CalendarDocLinks.js)) is shown as a link, and its `Alert:` line ([CalendarAlerts.js](js/CalendarAlerts.js)) is taken out.
+- The rest goes through `slackToHtml` and [CalendarSafeHtml.js](js/CalendarSafeHtml.js) (DOMPurify; escaped if DOMPurify didn't load). Titles stay FullCalendar's own text.
+
+### Removed from this page
+The CS Pathway, Issues and Threads tabs, the add, edit and break buttons, and the old filter rows. Their Spring APIs are unchanged; CS Pathway tasks and owned issues now show on the Personal calendar. Doc pages' "Add to Calendar" button went with the add window.
+
+### Tests
+`node --test _projects/systems/calendar/tests/` checks:
+- the views and every filter option (`views.test.mjs`);
+- the event window's safe text, alert line and Slack formatting.
 
 ## Theme System
 

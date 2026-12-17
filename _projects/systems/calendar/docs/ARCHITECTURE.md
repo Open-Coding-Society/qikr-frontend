@@ -9,12 +9,11 @@ show_reading_time: false
 
 ## View and data source
 
-The calendar dashboard at `/calendar` uses an `opencsplus` sidebar,
-FullCalendar and tabs for CS Pathway, issues and threads. It loads events,
-breaks, issues and comments from Spring APIs; course/sprint synchronization
-also uses school-calendar and lesson data rendered by Courses. The module
-inventory below describes that sprint synchronization interface, not the
-entire dashboard.
+The calendar at `/calendar` uses an `opencsplus` sidebar and FullCalendar, run by `CalendarViews.js`. It has two views:
+- **Main calendar**, for everyone: `GET /api/calendar/public/events` and the school holidays.
+- **Personal calendar**, once signed in: `GET /api/calendar/personal/events` and the owned issues.
+
+Spring enforces who sees and changes what. Main events are an Admin's to change, through the admin page's `/api/calendar/admin/events`; a personal item is only its owner's. Course/sprint synchronization also uses school-calendar and lesson data rendered by Courses. The module inventory below describes that sprint synchronization interface, not the page.
 
 # Calendar System Architecture (SRP)
 
