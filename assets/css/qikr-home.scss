@@ -557,6 +557,19 @@ html.user-theme-active .qikr-home .qikr-home__dark :is(p, li, div, small, strong
   }
 }
 
+// Narrow phones (360px and under): a little more of the width and slightly smaller choice text, so the longer
+// labels stay on one line and the list stays short.
+@media (max-width: 22.5rem) {
+  dialog.qikr-visitor {
+    width: calc(100% - 1rem);
+  }
+
+  .qikr-visitor__list .ocs__menu-name {
+    font-size: 0.875rem;
+    line-height: 1.25;
+  }
+}
+
 // The smallest phones (an older iPhone SE with the browser bars showing): slimmer rows and padding, and while
 // the list is open the choices come first: Skip steps aside until it closes (Esc, a tap outside and "Just
 // looking" still dismiss).

@@ -95,19 +95,17 @@ export function startVisitor(root, { contentReady, win = window } = {}) {
     bar.hidden = false;
   }
 
-  // The brief "loading" step: the page dims while it is rearranged, then fades back once that work is done,
-  // two frames later. There is no added wait; with reduced motion the CSS drops the fade.
+  // The brief "loading" step: the page is rearranged at once and drawn dimmed, then fades back from the next
+  // frame. There is no added wait; with reduced motion the CSS drops the fade.
   function tune(audience) {
     if ((audience && audience.order ? audience : null) === current) return showBar(audience);
     root.classList.add('qikr-home--tuning');
     root.setAttribute('aria-busy', 'true');
-    win.requestAnimationFrame(() => {
-      apply(audience);
-      win.requestAnimationFrame(() => {
-        root.classList.remove('qikr-home--tuning');
-        root.removeAttribute('aria-busy');
-      });
-    });
+    apply(audience);
+    win.requestAnimationFrame(() => win.requestAnimationFrame(() => {
+      root.classList.remove('qikr-home--tuning');
+      root.removeAttribute('aria-busy');
+    }));
   }
 
   function ask() {
