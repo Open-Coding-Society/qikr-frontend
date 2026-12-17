@@ -60,21 +60,24 @@ roles:
   title: One Platform. Every Role.
   subtitle: One course-grounded platform — purpose-built for how each role actually works.
   items:
-    - kicker: Student AI Tutor
+    - key: student
+      kicker: Student AI Tutor
       title: Guides thinking, not shortcuts
       text: A 24/7 tutor that helps students learn — grounded in their actual course materials.
       points:
         - Socratic, step-by-step guidance instead of just answers
         - Stays inside approved course content
         - Provides citations back to the source material
-    - kicker: Teacher Co-Pilot
+    - key: teacher
+      kicker: Teacher Co-Pilot
       title: Practical support for instructors
       text: Help teachers create and assess faster, using their own course materials.
       points:
         - Draft lesson plans, quizzes, and rubrics
         - Speed up grading and student feedback
         - See where students are struggling
-    - kicker: Admin Co-Pilot
+    - key: admin
+      kicker: Admin Co-Pilot
       title: Visibility for academic leaders
       text: Understand and guide AI adoption across courses and programs.
       points:
@@ -268,3 +271,65 @@ footer:
     - name: YouTube
       href: https://www.youtube.com/@Qikr-AI
       icon: youtube
+
+# "Who's visiting?" on the home page (_includes/qikr/visitor.html, assets/js/qikr/visitor.js). A choice only
+# reorders and highlights the sections above: `order` lists section keys (data-qikr-section in home.html),
+# `highlight` a role card key, and sections it leaves out keep their usual order after it. The order for each
+# visitor comes from research on what that visitor looks for first (see the PR).
+visitor:
+  title: Who's visiting?
+  text: Choose the closest fit and we'll put what's most useful to you first. You can change it anytime.
+  choose: Choose one
+  keys: ↑ ↓ to move · Enter to pick · Esc to close
+  skip: Skip for now
+  viewing_as: Viewing as
+  everyone: Everyone
+  change: Change
+  start_with: Start with
+  audiences:
+    - id: teacher
+      label: A teacher
+      short: Teacher
+      icon: fa-chalkboard-user
+      highlight: teacher
+      order: [roles, privacy, learners, testimonials, how, use_cases, contact, partners, workspace]
+    - id: college
+      label: A college instructor
+      short: College instructor
+      icon: fa-building-columns
+      highlight: student
+      order: [how, roles, testimonials, privacy, partners, use_cases, contact, learners, workspace]
+    - id: cte
+      label: A CTE teacher or coordinator
+      short: CTE educator
+      icon: fa-screwdriver-wrench
+      highlight: teacher
+      order: [roles, use_cases, how, privacy, testimonials, partners, contact, learners, workspace]
+    - id: leader
+      label: A school or district leader
+      short: School or district leader
+      icon: fa-school
+      highlight: admin
+      order: [privacy, roles, use_cases, testimonials, contact, learners, how, partners, workspace]
+    - id: tech
+      label: District technology or privacy staff
+      short: Technology or privacy staff
+      icon: fa-shield-halved
+      highlight: admin
+      order: [privacy, how, use_cases, roles, contact, testimonials, workspace, learners, partners]
+    - id: student
+      label: A student
+      short: Student
+      icon: fa-user-graduate
+      highlight: student
+      order: [roles, how, privacy, use_cases, learners, workspace, testimonials, partners, contact]
+    - id: parent
+      label: A parent or family member
+      short: Parent or family
+      icon: fa-people-roof
+      highlight: student
+      order: [privacy, roles, how, learners, contact, use_cases, testimonials, workspace, partners]
+    - id: looking
+      label: Just looking
+      short: Everyone
+      icon: fa-eye
