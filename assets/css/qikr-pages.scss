@@ -92,8 +92,18 @@ $qikr-prose-width: 46rem;
     }
   }
 
+  // a closed <details>' hidden part still counts as a grid item in Chrome, so the card's grid gap left empty
+  // space under every question; as a block it closes tight
+  details.qikr-home__card {
+    display: block;
+  }
+
   details[open] summary {
     margin-bottom: 0.5rem;
+  }
+
+  details p + p {
+    margin-top: 0.5rem;
   }
 }
 

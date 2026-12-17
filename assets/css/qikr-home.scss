@@ -38,6 +38,7 @@ body:has(.qikr-home) #masterFooter {
   display: block;
   margin: 0;
   color: var(--pref-text-color);
+  text-shadow: none; // the site's style.css gives every h1 a green glow
 }
 
 .qikr-home ul {
