@@ -631,6 +631,11 @@ html.user-theme-active .qikr-home .qikr-home__dark :is(p, li, div, small, strong
   font-weight: 400;
 }
 
+// Where a pick or a "Start with" link scrolls to: a little room above the section, as the hero opens with.
+.qikr-home > [data-qikr-section] {
+  scroll-margin-top: 2rem;
+}
+
 // The page dims at once while it is rearranged, then fades back in when that is done.
 .qikr-home {
   transition: opacity 240ms ease-out;
