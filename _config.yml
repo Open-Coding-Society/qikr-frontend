@@ -53,12 +53,15 @@ minima:
     user_url: https://x.com/Open_Coding
   - platform: youtube
     user_url: https://www.youtube.com/@OpenCodingSociety
+  # Qikr's top nav: Product, then qikr.ai's own pages in its order, then Workspace, the hub for Topics, Events,
+  # Calendar, Messages and the other tools (navigation/qikr/workspace.html). The logo goes home, as on qikr.ai.
   nav_pages:
-  - index.md
-  - navigation/projects/topics/topics.md
-  - navigation/projects/events/index.md
-  - navigation/projects/calendar/index.md
-  - navigation/projects/messages/dm.md
+  - navigation/qikr/product.html
+  - navigation/qikr/about.html
+  - navigation/qikr/blogs.html
+  - navigation/qikr/faq.html
+  - navigation/qikr/contact.html
+  - navigation/qikr/workspace.html
 landing:
   cards:
   - title: Onboarding

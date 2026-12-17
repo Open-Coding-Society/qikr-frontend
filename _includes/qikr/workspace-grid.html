@@ -1,0 +1,9 @@
+{%- comment -%}
+  The site's own tools as OCS nav cards, one per destination: on the home page and on the Workspace hub (/workspace).
+  The list is _data/qikr.yml under workspace.links.
+{%- endcomment -%}
+    <div class="ocs__hub-grid">
+      {%- for link in site.data.qikr.workspace.links %}
+      <a class="ocs__nav-card" href="{{ link.href | relative_url }}"><strong class="ocs__nav-card-title">{{ link.title | escape }}</strong><p>{{ link.text | escape }}</p></a>
+      {%- endfor %}
+    </div>

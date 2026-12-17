@@ -1,0 +1,23 @@
+---
+layout: opencs
+title: Workspace
+permalink: /workspace
+---
+{%- comment -%}
+  Workspace: one hub for the site's own tools (Events, Calendar, Messages, Topics, GameBuilder, UI Builder, Gamify,
+  Scraper), so the top nav keeps only Product and qikr.ai's own pages. Named after the home page's workspace section,
+  whose line and links it shows (_data/qikr.yml under workspace). Each card opens its tool's own page; no URL moved.
+{%- endcomment -%}
+{%- assign q = site.data.qikr -%}
+<link rel="stylesheet" href="{{ '/assets/css/qikr-home.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/qikr-pages.css' | relative_url }}">
+<div class="ocs__container qikr-home qikr-page">
+  <section class="qikr-home__section" aria-labelledby="qikr-workspace-page-title">
+    <header class="qikr-home__head">
+      <h1 class="qikr-home__title" id="qikr-workspace-page-title">{{ page.title | escape }}</h1>
+      <p class="ocs__text" data-qikr-content="workspace.title">{{ q.workspace.title | escape }}</p>
+    </header>
+    {% include qikr/workspace-grid.html %}
+  </section>
+{% include qikr/footer.html %}
+</div>
