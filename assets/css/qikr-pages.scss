@@ -30,6 +30,12 @@ $qikr-prose-width: 46rem;
   height: auto;
 }
 
+// ...except the logo tile's logo, which takes its size from its height (qikr-home.scss); an SVG with width and
+// height both auto has no size of its own and shrank to a dot.
+.qikr-page .qikr-home__logos img {
+  height: 2.75rem;
+}
+
 // About: the two journey photos side by side, then on their own row on phones.
 .qikr-page__photos {
   display: grid;
@@ -178,6 +184,12 @@ $qikr-prose-width: 46rem;
   .qikr-page__prose p {
     overflow-wrap: anywhere;
   }
+}
+
+// Contact: the picture from qikr.ai's form box, at a modest size above the button.
+.qikr-page__form-picture {
+  width: min(100%, 20rem);
+  border-radius: $radius-lg;
 }
 
 // Contact: the four points as a checked list.
