@@ -29,7 +29,7 @@ office:
   src: /images/qikr/about/office.jpg
   width: 1600
   height: 1064
-  alt: Main office
+  alt: Two people working on laptops at a small table with coffee and a plant
 stats:
 - value: 15+
   label: Schools Onboarded
