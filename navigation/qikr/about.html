@@ -1,0 +1,74 @@
+---
+layout: opencs
+title: About
+permalink: /about
+---
+{%- comment -%}
+  About, rebuilt from qikr.ai/about-us word for word and in the same order; the words and images are in
+  _data/qikr_pages/about.yml. A hand-written page outside navigation/projects/, so a Business sync from pages leaves
+  it alone. OCS grammar plus the qikr-home classes the home page uses (assets/css/qikr-home.scss) and a few page
+  classes in assets/css/qikr-pages.scss.
+{%- endcomment -%}
+{%- assign a = site.data.qikr_pages.about -%}
+<link rel="stylesheet" href="{{ '/assets/css/qikr-home.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/qikr-pages.css' | relative_url }}">
+<div class="ocs__container qikr-home qikr-page">
+  <section class="qikr-home__hero" aria-labelledby="qikr-about-title">
+    <h1 class="qikr-home__display" id="qikr-about-title">{{ a.title | escape }}</h1>
+  </section>
+
+  <section class="qikr-home__section" aria-labelledby="qikr-about-journey">
+    <header class="qikr-home__head">
+      <p class="qikr-home__eyebrow"><strong>{{ a.journey.kicker | escape }}</strong></p>
+      <h2 class="qikr-home__title" id="qikr-about-journey">{{ a.journey.title | escape }}</h2>
+    </header>
+    <div class="ocs__stack qikr-page__prose">
+      {%- for line in a.journey.text %}
+      <p class="ocs__text">{{ line | escape }}</p>
+      {%- endfor %}
+    </div>
+    <div class="qikr-page__photos">
+      {%- for photo in a.photos %}
+      <img src="{{ photo.src | relative_url }}" alt="{{ photo.alt | escape }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy" decoding="async">
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="qikr-home__section">
+    <div class="ocs__split">
+      <article class="qikr-home__card">
+        <h3>{{ a.values.title | escape }}</h3>
+        <p class="ocs__text">{{ a.values.text | escape }}</p>
+      </article>
+      <article class="qikr-home__card">
+        <h3>{{ a.approach.title | escape }}</h3>
+        <p class="ocs__text">{{ a.approach.text | escape }}</p>
+      </article>
+    </div>
+    <img class="qikr-page__wide-photo" src="{{ a.office.src | relative_url }}" alt="{{ a.office.alt | escape }}" width="{{ a.office.width }}" height="{{ a.office.height }}" loading="lazy" decoding="async">
+    <div class="ocs__stats">
+      {%- for stat in a.stats %}
+      <div class="ocs__stat"><strong class="ocs__stat-value">{{ stat.value | escape }}</strong> <span class="ocs__stat-label">{{ stat.label | escape }}</span></div>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="qikr-home__section" aria-labelledby="qikr-about-team">
+    <header class="qikr-home__head">
+      <p class="qikr-home__eyebrow"><strong>{{ a.team.kicker | escape }}</strong></p>
+      <h2 class="qikr-home__title" id="qikr-about-team">{{ a.team.title | escape }}</h2>
+      <p class="ocs__text">{{ a.team.text | escape }}</p>
+    </header>
+    <ul class="qikr-page__team">
+      {%- for person in a.team.people %}
+      <li class="qikr-home__card">
+        <img class="qikr-page__portrait" src="{{ person.photo.src | relative_url }}" alt="{{ person.photo.alt | escape }}" width="{{ person.photo.width }}" height="{{ person.photo.height }}" loading="lazy" decoding="async">
+        <h3>{{ person.name | escape }}</h3>
+        <p class="ocs__text">{{ person.role | escape }}</p>
+        <a class="qikr-page__icon-link" href="{{ person.linkedin | escape }}" rel="noopener"><img src="{{ a.team.linkedin_icon.src | relative_url }}" alt="{{ person.name | escape }} on LinkedIn" width="28" height="28" loading="lazy"></a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+{% include qikr/footer.html %}
+</div>

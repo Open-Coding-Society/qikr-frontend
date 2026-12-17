@@ -1,0 +1,29 @@
+---
+layout: opencs
+title: Contact
+permalink: /contact
+---
+{%- comment -%}
+  Contact, rebuilt from go.qikr.ai/contact word for word; the words are in _data/qikr_pages/contact.yml. The form
+  there is HubSpot's and sends to Qikr's own HubSpot account, which this site can't reach and must not copy, so the
+  button opens that same form instead of a look-alike that would send nowhere.
+{%- endcomment -%}
+{%- assign c = site.data.qikr_pages.contact -%}
+{%- assign q = site.data.qikr -%}
+<link rel="stylesheet" href="{{ '/assets/css/qikr-home.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/qikr-pages.css' | relative_url }}">
+<div class="ocs__container qikr-home qikr-page">
+  <section class="qikr-home__section qikr-home__cta" aria-labelledby="qikr-contact-page-title">
+    <ul class="qikr-home__logos"><li><img src="{{ c.logo.src | relative_url }}" alt="{{ c.logo.alt | escape }}" width="{{ c.logo.width }}" height="{{ c.logo.height }}"></li></ul>
+    <h1 class="qikr-home__title" id="qikr-contact-page-title">{{ c.title | escape }}</h1>
+    <p class="ocs__text qikr-page__prose">{{ c.text | escape }}</p>
+    <ul class="qikr-page__checks">
+      {%- for point in c.points %}
+      <li><i class="fa-solid fa-check" aria-hidden="true"></i> {{ point | escape }}</li>
+      {%- endfor %}
+    </ul>
+    <img class="qikr-page__form-picture" src="{{ c.picture.src | relative_url }}" alt="{{ c.picture.alt }}" width="{{ c.picture.width }}" height="{{ c.picture.height }}" loading="lazy" decoding="async">
+    <a class="ocs__btn large qikr-home__btn" href="{{ q.links.contact_form | escape }}">{{ c.button | escape }}</a>
+  </section>
+{% include qikr/footer.html %}
+</div>

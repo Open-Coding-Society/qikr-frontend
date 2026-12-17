@@ -1,0 +1,65 @@
+# The Product page (/product): the Qikr-AI VR heart lesson, from the game itself. Every sentence is the game's own:
+# data/lessons.json in Open-Coding-Society/Qikr-AI (the lesson's title and description, the Heart view and Heart rate
+# controls' words, the intro, a part's "explore" text, and the steps' own titles, reasons and questions); the app's
+# name is from its docs/DEMO.md. The pictures are stills from the real recording of the game (main, 9690c4b), cut out
+# like the home page's clip; the clip itself is site.data.qikr.lessons. The last three examples have no footage yet.
+# The image alt text describes each still. The credit is docs/CREDITS.md's own, required by BodyParts3D's license.
+title: Qikr VR Lessons
+lesson:
+  title: Inside the heart
+  text: Walk around a beating heart, name its parts, follow the blood through it and fix a leaky valve.
+lead:
+  title: Explode heart
+  text: 'The heart is pulled apart so you can see each part work. Point at a part to read what it does. The cards you have not placed yet wait until you put the heart back together. Watch the valves: the two between the chambers open while the ventricles fill, and the two at the exits open while they squeeze. They are never open together.'
+examples:
+- title: Label the chambers and valves
+  text:
+  - 'First, name its parts: grab a label and put it in the empty slot whose line points to that part.'
+  image:
+    src: /images/qikr/product/heart-name-the-parts.webp
+    width: 640
+    height: 480
+    alt: 'The heart lesson at the start: the whole heart, the tutor panel, and the label cards on a shelf in front of it, waiting to be placed.'
+- title: Point at a part
+  text:
+  - 'Right atrium: Collects oxygen-poor blood from the body. It squeezes first, a moment before the ventricles, to top up the right ventricle.'
+  image:
+    src: /images/qikr/product/heart-explore.webp
+    width: 640
+    height: 480
+    alt: The heart pulled apart, each part labelled with its name, with the tutor panel and its list of steps beside it.
+- title: Heart rate
+  text:
+  - 'At rest, a healthy heart beats about 60 to 100 times a minute; this one is at 72. Each beat is the same two steps: the atria squeeze, then the ventricles.'
+  - When you exercise, your muscles use oxygen faster. The heart beats faster to send them more blood, but the route stays the same.
+  image:
+    src: /images/qikr/product/heart-heart-rate.webp
+    width: 640
+    height: 480
+    alt: The whole heart beating at the exercise pace, with the tutor panel explaining why it beats faster.
+- title: Whole
+  text:
+  - The heart is back in one piece. Every part is where it sits in your chest.
+  image:
+    src: /images/qikr/product/heart-whole.webp
+    width: 640
+    height: 480
+    alt: The heart back in one piece, with the placed labels and the replacement valve in front of it.
+- title: Follow one drop of blood
+  text:
+  - This blood has given up much of its oxygen to the body, so it is drawn blue. Two big veins, the superior and inferior vena cava, bring it back to the heart.
+  - In the lungs the blood drops off carbon dioxide and picks up oxygen. Watch the drop turn red.
+- title: Fix the leaky valve
+  text:
+  - A leaky mitral valve (mitral regurgitation) lets blood slip backward, so less reaches the body and the heart works harder. Surgeons can repair a badly leaking valve or replace it.
+- title: Check
+  text:
+  - Which side of the heart pumps blood to the lungs?
+  - Where does blood pick up oxygen?
+  - What does a heart valve do?
+  list: true
+credit:
+  text: BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan
+  intro: The detailed heart is built on anatomy from
+  source: https://lifesciencedb.jp/bp3d/?lng=en
+  license: https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en

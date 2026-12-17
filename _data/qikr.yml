@@ -4,10 +4,13 @@
 
 links:
   get_started: https://chat.prod.qikr.ai/
-  contact: https://go.qikr.ai/contact
+  # About, Blog and Contact are this site's own pages (navigation/qikr/); the contact form itself stays on qikr.ai's
+  # HubSpot (contact_form), which the Contact page's button opens.
+  contact: /contact
+  contact_form: https://go.qikr.ai/contact
   privacy_profile: https://ikeepsafe.org/content/uploads/2026/06/QikrAI-Product-Profile.pdf
-  about: https://www.qikr.ai/about-us
-  blog: https://www.qikr.ai/blogs
+  about: /about
+  blog: /blogs/
   privacy_policy: https://www.qikr.ai/legal/privacy-policy
   terms: https://www.qikr.ai/legal/terms-and-conditions
   email: info@qikr.ai
@@ -53,8 +56,19 @@ certified:
       alt: W3C WCAG 2.1 AA
 
 workspace:
-  # The original home page's own line, above its eight links.
+  # The original home page's own line, above its eight links. The links are the site's own tools; the home page and
+  # the Workspace page (/workspace, the hub that replaces Topics, Events, Calendar and Messages in the top nav) show
+  # them through _includes/qikr/workspace-grid.html.
   title: Build, communicate, and organize your work.
+  links:
+    - { title: Events, text: Explore upcoming events., href: /events/ }
+    - { title: Calendar, text: View and manage events., href: /calendar }
+    - { title: Messages, text: Chat with your groups., href: /dm }
+    - { title: Topics, text: Explore shared documents., href: /topics/ }
+    - { title: GameBuilder, text: Build a game., href: /gamebuilder/v2/ }
+    - { title: UI Builder, text: Design a page., href: /ui-builder/ }
+    - { title: Gamify, text: Explore game development., href: /gamify }
+    - { title: Scraper, text: Collect and explore data., href: /scraper/ }
 
 roles:
   title: One Platform. Every Role.

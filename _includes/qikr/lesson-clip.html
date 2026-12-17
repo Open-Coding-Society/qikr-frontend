@@ -1,0 +1,20 @@
+{%- comment -%}
+  The VR heart lesson clip with its VR badge, note, pause button and the BodyParts3D credit its license asks for.
+  On the home page ("See our lessons in action") and leading the Product page. Words: _data/qikr.yml under lessons;
+  the credit: _data/qikr_pages/product.yml. assets/js/qikr/lesson-clip.js runs the button.
+{%- endcomment -%}
+{%- assign q = site.data.qikr -%}
+{%- assign c = site.data.qikr_pages.product.credit -%}
+    <figure class="qikr-home__lesson" data-qikr-lesson>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="{{ q.lessons.still | relative_url }}">
+        <img src="{{ q.lessons.clip | relative_url }}" alt="{{ q.lessons.alt | escape }}" width="{{ q.lessons.width }}" height="{{ q.lessons.height }}" loading="lazy" decoding="async"
+             data-clip="{{ q.lessons.clip | relative_url }}" data-still="{{ q.lessons.still | relative_url }}">
+      </picture>
+      <figcaption>
+        <strong class="ocs__badge"><i class="fa-solid fa-vr-cardboard" aria-hidden="true"></i> <span data-qikr-content="lessons.badge">{{ q.lessons.badge | escape }}</span></strong>
+        <span class="ocs__text" data-qikr-content="lessons.note">{{ q.lessons.note | escape }}</span>
+        <button class="ocs__btn small" type="button" data-lesson-toggle data-pause="{{ q.lessons.pause | escape }}" data-play="{{ q.lessons.play | escape }}" hidden>{{ q.lessons.pause | escape }}</button>
+        <em class="qikr-home__credit">{{ c.intro | escape }} <a href="{{ c.source | escape }}" rel="noopener">{{ c.text | escape }}</a> (<a href="{{ c.license | escape }}" rel="noopener">CC BY-SA 2.1 JP</a>).</em>
+      </figcaption>
+    </figure>

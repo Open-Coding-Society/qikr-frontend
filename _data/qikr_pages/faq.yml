@@ -1,0 +1,101 @@
+# The FAQ page (/faq), copied word for word from qikr.ai/faq. Its answers only appear there when a question is
+# opened, so they were read by opening each question in a browser.
+groups:
+- title: General FAQs
+  items:
+  - q: How many messages can I send in a single conversation?
+    a:
+    - There are no limits on how many messages you can send in a single conversation.
+  - q: How many files can I upload in a single conversation?
+    a:
+    - You can upload up to 5 files in a single conversation, OR up to 4.5 MB of files in a single conversation.
+  - q: What file types can I upload to the knowledge base?
+    a:
+    - 'Qikr AI supports the following file types for knowledge base uploads: .txt, .md, .html, .doc, .docx, .csv, .xls, .xlsx, .pdf, .vtt, .adoc, .pptx, .png, .jpg, .jpeg. These files will be processed and made available to your assistant for generating responses.'
+  - q: How many files can I upload to an assistant?
+    a:
+    - You can upload up to 2000 file via the UI. Backend can support 25,000 files to an assistant. If you are looking to upload more than 2000 files please reach out to support for upload options.
+  - q: How big of a file can I upload to an assistant?
+    a:
+    - You can upload a file that is up to 200 MB to an assistant.
+  - q: How many URLs can I add to an assistant?
+    a:
+    - You can add up to 100 URLs to an assistant.
+  - q: What kind of URLs can I add to my assistant?
+    a:
+    - You add any publicly accessible URL. The URL must not require authentication and use the http:// or https:// scheme.
+  - q: Can I upload a .vtt (Web Video Text Tracks) or .srt (SubRip) file directly to the knowledge base?
+    a:
+    - You can upload a .vtt file directly to your assistant’s knowledge base. If you have an .srt file, open it in a text editor, save it as a UTF-8 .txt file, and upload that file. You can keep the timestamps in the transcript.
+  - q: Can students open the sources cited in Qikr’s answers?
+    a:
+    - Yes. When citations are enabled, students can preview the cited passage and open the original source. Supported files open at the cited page through a short-lived secure link. Web sources open at the original page. Course assistants cite materials approved by the instructor.
+  - q: Can I customize the URL for citation footnotes within the knowledge base?
+    a:
+    - Yes. Instructors can point a citation to a related resource, such as a Canvas page, website, or video. Instructors can also turn citations off for an assistant.
+- title: EdTech FAQs
+  items:
+  - q: Can I build an assistant without providing any documents of my own?
+    a:
+    - Yes, you can create an assistant without giving it any additional documents. However, this assistant will not be specifically tuned to help students with your course material.
+  - q: How do students access assistants, quizzes, and other materials in Canvas?
+    a:
+    - Students open Qikr from the Canvas course menu using their existing Canvas login. The LTI 1.3 integration gives them access to assistants their instructor has published to the course, with no separate Qikr login.
+    - Instructors can publish a quiz as a Canvas assignment that students open and complete in Qikr, or export it as a native Canvas quiz. Instructors can also download materials such as lesson plans, handouts, and slides and post them to the course.
+  - q: Can Qikr index materials from a Canvas course?
+    a:
+    - Yes. Instructors can export their Canvas course as a Common Cartridge (.imscc) package and import it into Qikr. Qikr organizes course content such as modules, pages, files, the syllabus, assignments, and quizzes so assistants can answer questions using that material and cite their sources.
+    - Re-importing updates the previously imported material and keeps manually added files. Instructors can also upload files, add web links, or import from Google Drive. Reading live course content through the Canvas API is on the roadmap.
+  - q: What does Student Insights show instructors?
+    a:
+    - Student Insights gives authorized instructors and administrators daily AI-generated summaries of students’ conversations with an assistant. The summaries can show activity, time spent, topics covered, trends in mastery and independence, misconceptions, and knowledge gaps. They can also flag students who may need support or be ready for a challenge and suggest next steps.
+    - Instructors can also view class-level patterns, such as common misconceptions and topics that may need more instruction.
+  - q: Can I see what students are talking about with my assistants?
+    a:
+    - Instructors can see class-level usage and summaries. Ordinary student chats are private by default. An instructor can open a full conversation when a student shares it with them. Authorized course instructors and administrators can also review a full conversation when a safety rule triggers an alert.
+    - Instructors can review full transcripts and summaries for Conversation Practice sessions.
+  - q: How does Conversation Practice work?
+    a:
+    - Students speak or type with an AI role-play partner that responds aloud. Instructors can set the language, proficiency level, scenario, vocabulary, AI voice, session length, and whether translation help is available.
+    - Each session generates a summary of the student’s strengths, areas to practice, and use of the target language. Instructors can review session transcripts and summaries and see patterns across the class.
+  - q: How does Qikr handle homework questions and course logistics?
+    a:
+    - Learning and Practice assistants use guiding questions and hints to help students work through problems. Office Hours assistants can answer logistics questions directly, such as when office hours are held or where a policy is listed, and provide hints for homework questions.
+    - Qikr uses the assistant’s role, instructor instructions, and approved course materials to guide its responses. The same rules apply across the conversation, including when a student uploads a photo or file containing a question.
+  - q: Can Qikr look up Canvas assignments and due dates?
+    a:
+    - Qikr manages due dates, availability, points, and attempt settings for quizzes it publishes as Canvas assignments. For other assignments, assistants can answer from an uploaded syllabus or course schedule. Direct lookup of assignments created outside Qikr is on the roadmap.
+  - q: What can Teacher Co-Pilot send to Canvas?
+    a:
+    - After connecting Canvas, instructors can publish Qikr quizzes as Canvas assignments or export them as native Canvas quizzes or question banks. They can also send accessible documents as Canvas pages. Instructors can choose to post scores from Qikr quizzes to the Canvas gradebook.
+    - Qikr uses the instructor’s Canvas permissions. Instructors can download lesson plans, rubrics, slides, and other materials to post separately.
+  - q: What student data privacy and security documentation can institutions request?
+    a:
+    - Institutions can request Qikr’s Student Data Privacy & Security Brief, iKeepSafe FERPA and COPPA product profile, AWS architecture diagram, Higher Education Community Vendor Assessment Toolkit (HECVAT), and data privacy agreement.
+    - Qikr encrypts student data at rest and in transit, uses role-based access, and does not use student data to train AI models, sell it, or use it for advertising. Institutions can discuss Qikr-hosted deployment on U.S.-based AWS infrastructure or deployment in their own AWS account.
+  - q: What does Qikr cost after a pilot?
+    a:
+    - Institutional pricing depends on the hosting model and expected AI usage. Qikr-hosted pricing includes infrastructure, AI usage, licensing, support, and maintenance. With institution-hosted deployment, the institution covers AWS and AI usage costs, and Qikr provides licensing, support, and maintenance.
+    - Contact Qikr for an institutional quote.
+  - q: What administrative controls does Qikr offer?
+    a:
+    - Qikr supports four levels of access. Super Admins manage campus-wide settings, District Admins manage groups of colleges or departments, Admins manage a department, and teachers manage a subset of settings for their own courses.
+    - Authorized admins can control AI tools and features, manage course-level overrides, approve Canvas installations and self-signups, configure content filters and blocked topics, review safety alerts, and view usage analytics across courses.
+  - q: Can I share my assistants with other professors/courses?
+    a:
+    - Yes, an Assistant can be shared across multiple courses. You can add or delete additional courses to an Assistant in the Assistant Course configuration.
+  - q: How do I integrate Qikr AI with multiple Canvas instances?
+    a:
+    - You'll need to complete the integration process separately for each Canvas instance. A single Qikr AI instance can connect to multiple Canvas instances, but each requires its own developer key, client ID, and deployment ID. Follow the integration steps outlined in this guide for each Canvas instance.
+  - q: Can students access their conversation history after a course ends?
+    a:
+    - By default, students lose access to their conversation history when they lose access to the course. However, administrators can enable an option to allow students to export their conversation history before the course ends.
+  - q: How do I find the Course ID for a specific course?
+    a:
+    - The Course ID is part of the URL when you're viewing a course in Canvas. It's typically a numeric value that appears in the URL path. For example, in the URL "https://canvas.example.edu/courses/12345", the Course ID is 12345.
+  - q: How can I update assistant placement or other configurations?
+    a:
+    - After the initial JSON configuration is pasted, you can switch to manual entry mode and override specific configurations as needed. Navigate to the Developer Key settings, edit the key, and make your changes.
+  - q: Can different educators share assistants with each other?
+    a:
+    - Yes, DE Coordinators and School Admins can share assistants between educators within their institution. This functionality helps promote collaboration and ensures consistent educational experiences across multiple courses.

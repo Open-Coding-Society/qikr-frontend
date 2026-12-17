@@ -1,0 +1,33 @@
+---
+layout: opencs
+title: Blogs
+permalink: /blogs/
+---
+{%- comment -%}
+  Blogs, rebuilt from qikr.ai/blogs word for word, newest first as there; the list is in _data/qikr_pages/blogs.yml
+  and each post is its own page under /blogs/<slug> (navigation/qikr/blogs/). The cards are the OCS nav card. A
+  cover sits beside its title, so its alt text is empty unless qikr.ai gave one.
+{%- endcomment -%}
+{%- assign b = site.data.qikr_pages.blogs -%}
+<link rel="stylesheet" href="{{ '/assets/css/qikr-home.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/qikr-pages.css' | relative_url }}">
+<div class="ocs__container qikr-home qikr-page">
+  <section class="qikr-home__section" aria-labelledby="qikr-blogs-title">
+    <header class="qikr-home__head">
+      <h1 class="qikr-home__title" id="qikr-blogs-title">{{ b.title | escape }}</h1>
+      <p class="ocs__text">{{ b.intro | escape }}</p>
+    </header>
+    <ul class="ocs__hub-grid qikr-page__posts">
+      {%- for post in b.posts %}
+      <li>
+        <a class="ocs__nav-card qikr-page__post-card" href="{{ '/blogs/' | append: post.slug | relative_url }}">
+          <img src="{{ post.cover.src | relative_url }}" alt="{{ post.cover.alt | escape }}" width="{{ post.cover.width }}" height="{{ post.cover.height }}" loading="lazy" decoding="async">
+          <strong class="ocs__nav-card-title">{{ post.title | escape }}</strong>
+          <span class="ocs__nav-card-kicker">{{ post.date | escape }}</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+{% include qikr/footer.html %}
+</div>

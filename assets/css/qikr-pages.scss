@@ -1,0 +1,230 @@
+---
+---
+// The Qikr pages rebuilt from qikr.ai (About, Blogs and its posts, FAQ, Contact) and the Product and Workspace
+// pages. They share the home page's classes (assets/css/qikr-home.scss); this file only adds what those pages need
+// and the grammar has no class for: a photo pair, the team grid, readable long text, the FAQ's summaries and the
+// post cards. A new file, so a Business sync from pages leaves it alone. Colors come only from the preference tokens.
+@import "open-coding/mixins/variables";
+
+$qikr-prose-width: 46rem;
+
+// A page's own words at a line length that reads well, centered like the home page's sections.
+.qikr-page__prose {
+  max-width: $qikr-prose-width;
+  margin-inline: auto;
+  text-align: left;
+}
+
+// A heading for screen readers on pages whose original shows none (FAQ).
+.qikr-page__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.qikr-page img {
+  max-width: 100%;
+  height: auto;
+}
+
+// ...except the logo tile's logo, which takes its size from its height (qikr-home.scss); an SVG with width and
+// height both auto has no size of its own and shrank to a dot.
+.qikr-page .qikr-home__logos img {
+  height: 2.75rem;
+}
+
+// About: the two journey photos side by side, then on their own row on phones.
+.qikr-page__photos {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 1rem;
+  align-items: start;
+  margin-top: 1.25rem;
+
+  img {
+    width: 100%;
+    border-radius: $radius-lg;
+  }
+}
+
+.qikr-page__wide-photo {
+  display: block;
+  width: 100%;
+  margin-top: 1.25rem;
+  border-radius: $radius-lg;
+}
+
+// About: one card per person, photo on top, then name, role and their LinkedIn.
+.qikr-page__team {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    text-align: center;
+  }
+}
+
+.qikr-page__portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: $radius-md;
+}
+
+.qikr-page__icon-link img {
+  display: inline-block;
+  width: 1.75rem;
+}
+
+// FAQ: each question is a native <details>; its summary keeps the browser's own marker and keyboard behavior.
+.qikr-page__faq {
+  max-width: $qikr-prose-width + 8rem;
+  margin-inline: auto;
+
+  summary {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--pref-text-color);
+    cursor: pointer;
+  }
+
+  // a closed <details>' hidden part still counts as a grid item in Chrome, so the card's grid gap left empty
+  // space under every question; as a block it closes tight
+  details.qikr-home__card {
+    display: block;
+  }
+
+  details[open] summary {
+    margin-bottom: 0.5rem;
+  }
+
+  details p + p {
+    margin-top: 0.5rem;
+  }
+}
+
+// Blogs: the posts as OCS nav cards with their cover on top.
+.qikr-page__posts {
+  padding: 0;
+  list-style: none;
+}
+
+.ocs__nav-card.qikr-page__post-card {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  height: 100%;
+
+  img {
+    width: 100%;
+    aspect-ratio: 1.875;
+    object-fit: cover;
+    border-radius: $radius-md;
+  }
+}
+
+// A post: its body is the original's own rich text, so headings, lists and links get the page's spacing here.
+.qikr-page__post {
+  max-width: $qikr-prose-width;
+  margin-inline: auto;
+
+  .qikr-page__prose {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .qikr-page__prose :is(h2, h3, h4, h5, h6) {
+    display: block;
+    margin: 1rem 0 0;
+    color: var(--pref-text-color);
+    line-height: 1.3;
+  }
+
+  // the body's headings sit under the post's title, each level a step smaller, none below the text size
+  .qikr-page__prose h2 { font-size: 1.4rem; }
+  .qikr-page__prose h3 { font-size: 1.2rem; }
+  .qikr-page__prose h4 { font-size: 1.08rem; }
+  .qikr-page__prose :is(h5, h6) { font-size: 1rem; }
+
+  .qikr-page__prose :is(ul, ol) {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding-left: 1.5rem;
+  }
+
+  .qikr-page__prose ul {
+    list-style: disc;
+  }
+
+  .qikr-page__prose ol {
+    list-style: decimal;
+  }
+
+  .qikr-page__prose li p {
+    margin: 0;
+  }
+
+  .qikr-page__prose img {
+    display: block;
+    width: 100%;
+    border-radius: $radius-md;
+  }
+
+  // long links in a resource list break instead of widening the page on a phone
+  .qikr-page__prose p {
+    overflow-wrap: anywhere;
+  }
+}
+
+// Contact: the picture from qikr.ai's form box, at a modest size above the button.
+.qikr-page__form-picture {
+  width: min(100%, 20rem);
+  border-radius: $radius-lg;
+}
+
+// Contact: the four points as a checked list.
+.qikr-page__checks {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+
+  i {
+    color: var(--pref-accent-color);
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .qikr-page__photos {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Product: the lesson's examples, a still above each; the ones without footage yet are plain text cards.
+.qikr-page__examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+
+  img {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+
+  ul {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+}

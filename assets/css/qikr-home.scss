@@ -38,6 +38,7 @@ body:has(.qikr-home) #masterFooter {
   display: block;
   margin: 0;
   color: var(--pref-text-color);
+  text-shadow: none; // the site's style.css gives every h1 a green glow
 }
 
 .qikr-home ul {
@@ -653,6 +654,14 @@ html.user-theme-active .qikr-home .qikr-home__dark :is(p, li, div, small, strong
     justify-content: center;
     gap: 0.5rem 0.75rem;
     text-align: center;
+  }
+
+  // the credit BodyParts3D's license asks for, on its own line under the badge, note and button
+  .qikr-home__credit {
+    flex-basis: 100%;
+    font-size: 0.8rem;
+    font-style: normal; // <em>, not <small>: preset themes recolor small (README)
+    color: var(--text-muted);
   }
 
   // the button stays hidden until the script runs, as the visitor bar does

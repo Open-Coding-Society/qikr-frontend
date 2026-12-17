@@ -1,0 +1,20 @@
+---
+layout: null
+permalink: /sitemap.xml
+sitemap: false
+---
+{%- comment -%}
+  Every page and post of the site for search engines, written in plain Liquid (no plugin). It leaves out pages marked
+  sitemap: false, the 404 page, the admin page and the sign-in pages, and files that are not pages.
+{%- endcomment -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign skip = "/404.html,/admin,/login,/logout,/signup,/guestlogin" | split: "," -%}
+{%- assign pages = site.pages | concat: site.posts | sort: "url" -%}
+{%- for p in pages -%}
+{%- if p.sitemap == false or skip contains p.url -%}{%- continue -%}{%- endif -%}
+{%- assign ext = p.url | split: "." | last -%}
+{%- if p.url contains "." and ext != "html" -%}{%- continue -%}{%- endif %}
+  <url><loc>{{ site.url }}{{ p.url | relative_url | xml_escape }}</loc></url>
+{%- endfor %}
+</urlset>

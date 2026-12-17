@@ -1,0 +1,51 @@
+# The Blogs page (/blogs) and its five posts (/blogs/<slug>), copied word for word from qikr.ai/blogs, newest
+# first as there. Each post's body is in _includes/qikr/blogs/<slug>.html; images are in images/qikr/blogs/.
+title: Blogs
+intro: The Qikr AI blog covers topics and conversations around our company's story and artificial intelligence topics including future predictions, current use cases, and ethics.
+back: All blogs
+posts:
+- slug: reflecting-on-3c-media-qikr-ai-pilot-fall-2025
+  title: Reflecting on 3C Media Qikr AI Pilot Fall 2025
+  date: Jan 13, 2026
+  date_iso: '2026-01-13'
+  cover:
+    src: /images/qikr/blogs/reflecting-on-3c-media-qikr-ai-pilot-fall-2025/cover.jpg
+    width: 1200
+    height: 696
+    alt: ''
+- slug: generative-ai-in-education
+  title: Balancing Innovation and Academic Integrity
+  date: Sep 26, 2025
+  date_iso: '2025-09-26'
+  cover:
+    src: /images/qikr/blogs/generative-ai-in-education/cover.png
+    width: 1024
+    height: 961
+    alt: Generative AI in Education
+- slug: qikr-context-engineering-education-ai-innovation
+  title: 'Qikr Context Engineering: Education AI Innovation'
+  date: Sep 26, 2025
+  date_iso: '2025-09-26'
+  cover:
+    src: /images/qikr/blogs/qikr-context-engineering-education-ai-innovation/cover.png
+    width: 1200
+    height: 800
+    alt: ''
+- slug: transforming-edtech
+  title: Transforming EdTech with Qikr AI & 3C Media
+  date: Jul 16, 2025
+  date_iso: '2025-07-16'
+  cover:
+    src: /images/qikr/blogs/transforming-edtech/cover.jpg
+    width: 871
+    height: 581
+    alt: ''
+- slug: intro-to-rag
+  title: Introduction to RAG (Retrieval-Augmented Generation)
+  date: Jul 15, 2025
+  date_iso: '2025-07-15'
+  cover:
+    src: /images/qikr/blogs/intro-to-rag/cover.jpg
+    width: 1200
+    height: 640
+    alt: ''

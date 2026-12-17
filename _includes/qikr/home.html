@@ -60,18 +60,7 @@
       <h2 class="qikr-home__title" id="qikr-lessons-title" data-qikr-content="lessons.title">{{ q.lessons.title | escape }}</h2>
       <p class="ocs__text" data-qikr-content="lessons.subtitle">{{ q.lessons.subtitle | escape }}</p>
     </header>
-    <figure class="qikr-home__lesson" data-qikr-lesson>
-      <picture>
-        <source media="(prefers-reduced-motion: reduce)" srcset="{{ q.lessons.still | relative_url }}">
-        <img src="{{ q.lessons.clip | relative_url }}" alt="{{ q.lessons.alt | escape }}" width="{{ q.lessons.width }}" height="{{ q.lessons.height }}" loading="lazy" decoding="async"
-             data-clip="{{ q.lessons.clip | relative_url }}" data-still="{{ q.lessons.still | relative_url }}">
-      </picture>
-      <figcaption>
-        <strong class="ocs__badge"><i class="fa-solid fa-vr-cardboard" aria-hidden="true"></i> <span data-qikr-content="lessons.badge">{{ q.lessons.badge | escape }}</span></strong>
-        <span class="ocs__text" data-qikr-content="lessons.note">{{ q.lessons.note | escape }}</span>
-        <button class="ocs__btn small" type="button" data-lesson-toggle data-pause="{{ q.lessons.pause | escape }}" data-play="{{ q.lessons.play | escape }}" hidden>{{ q.lessons.pause | escape }}</button>
-      </figcaption>
-    </figure>
+    {% include qikr/lesson-clip.html %}
   </section>
 
   <section class="qikr-home__section" aria-labelledby="qikr-partners-title" data-qikr-section="partners">
@@ -186,16 +175,7 @@
     <header class="qikr-home__head">
       <h2 class="qikr-home__title" id="qikr-workspace-title" data-qikr-content="workspace.title">{{ q.workspace.title | escape }}</h2>
     </header>
-    <div class="ocs__hub-grid">
-      <a class="ocs__nav-card" href="{{ '/events/' | relative_url }}"><strong class="ocs__nav-card-title">Events</strong><p>Explore upcoming events.</p></a>
-      <a class="ocs__nav-card" href="{{ '/calendar' | relative_url }}"><strong class="ocs__nav-card-title">Calendar</strong><p>View and manage events.</p></a>
-      <a class="ocs__nav-card" href="{{ '/dm' | relative_url }}"><strong class="ocs__nav-card-title">Messages</strong><p>Chat with your groups.</p></a>
-      <a class="ocs__nav-card" href="{{ '/topics/' | relative_url }}"><strong class="ocs__nav-card-title">Topics</strong><p>Explore shared documents.</p></a>
-      <a class="ocs__nav-card" href="{{ '/gamebuilder/v2/' | relative_url }}"><strong class="ocs__nav-card-title">GameBuilder</strong><p>Build a game.</p></a>
-      <a class="ocs__nav-card" href="{{ '/ui-builder/' | relative_url }}"><strong class="ocs__nav-card-title">UI Builder</strong><p>Design a page.</p></a>
-      <a class="ocs__nav-card" href="{{ '/gamify' | relative_url }}"><strong class="ocs__nav-card-title">Gamify</strong><p>Explore game development.</p></a>
-      <a class="ocs__nav-card" href="{{ '/scraper/' | relative_url }}"><strong class="ocs__nav-card-title">Scraper</strong><p>Collect and explore data.</p></a>
-    </div>
+    {% include qikr/workspace-grid.html %}
   </section>
 
   <section class="qikr-home__section qikr-home__cta" aria-labelledby="qikr-contact-title" data-qikr-section="contact">
@@ -204,39 +184,11 @@
     <p class="ocs__text qikr-home__lead" data-qikr-content="contact.lines.{{ forloop.index0 }}">{{ line | escape }}</p>
     {%- endfor %}
     <div class="ocs__links qikr-home__actions">
-      <a class="ocs__btn large qikr-home__btn" href="{{ q.links.contact | escape }}" data-qikr-content="contact.button">{{ q.contact.button | escape }}</a>
+      <a class="ocs__btn large qikr-home__btn" href="{{ q.links.contact | relative_url }}" data-qikr-content="contact.button">{{ q.contact.button | escape }}</a>
     </div>
   </section>
 
-  <footer class="qikr-home__footer qikr-home__dark">
-    <div class="qikr-home__footer-grid">
-      <div class="ocs__stack">
-        <b class="qikr-home__footer-logo" role="img" aria-label="Qikr AI">
-          <i class="qikr-home__mask qikr-home__mask--mark"></i>
-          <i class="qikr-home__mask qikr-home__mask--wordmark"></i>
-        </b>
-        <p data-qikr-content="footer.tagline">{{ q.footer.tagline | escape }}</p>
-      </div>
-      <nav class="ocs__stack" aria-label="{{ q.footer.company | escape }}">
-        <b>{{ q.footer.company | escape }}</b>
-        <a href="{{ q.links.about | escape }}">{{ q.footer.about | escape }}</a>
-        <a href="{{ q.links.blog | escape }}">{{ q.footer.blog | escape }}</a>
-        <a href="{{ q.links.contact | escape }}">{{ q.footer.contact | escape }}</a>
-      </nav>
-      <div class="ocs__stack">
-        <a href="{{ q.links.email_href | escape }}">{{ q.links.email | escape }}</a>
-      </div>
-    </div>
-    <div class="qikr-home__footer-bar">
-      <small>{{ q.footer.copyright | escape }}</small>
-      <ul class="qikr-home__social">
-        {%- for item in q.footer.social %}
-        <li><a href="{{ item.href | escape }}" aria-label="{{ item.name | escape }}"><i class="qikr-home__mask qikr-home__mask--{{ item.icon | escape }}"></i></a></li>
-        {%- endfor %}
-      </ul>
-      <small><a href="{{ q.links.privacy_policy | escape }}">{{ q.footer.privacy_policy | escape }}</a> | <a href="{{ q.links.terms | escape }}">{{ q.footer.terms | escape }}</a></small>
-    </div>
-  </footer>
+{% include qikr/footer.html %}
 
 </div>
 {:/}
