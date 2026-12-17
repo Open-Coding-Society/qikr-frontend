@@ -515,6 +515,10 @@ html.user-theme-active .qikr-home .qikr-home__dark :is(p, li, div, small, strong
   max-height: none;
   margin-top: 0.4rem;
   overflow: visible;
+
+  &[hidden] {
+    display: none;
+  }
 }
 
 .qikr-visitor__list .ocs__menu-item {
@@ -536,19 +540,31 @@ html.user-theme-active .qikr-home .qikr-home__dark :is(p, li, div, small, strong
   }
 }
 
-// Short screens (most phones): while the list is open, the keyboard help and the Skip row step aside too, so
-// every choice fits. Esc, a tap outside and "Just looking" still dismiss, and Skip returns when the list closes.
+// Short screens (most phones): while the list is open the keyboard help steps aside too, so every choice and
+// "Skip for now" fit.
 @media (max-height: 44rem) {
-  .qikr-visitor:has([aria-expanded="true"]) {
-    .ocs__menu-foot,
-    .ocs__modal-actions {
-      display: none;
-    }
+  .qikr-visitor:has([aria-expanded="true"]) .ocs__menu-foot {
+    display: none;
+  }
+
+  .qikr-visitor__list .ocs__menu-item {
+    min-height: 2.375rem;
+  }
+
+  .qikr-visitor .ocs__modal-actions {
+    margin-top: 6px;
+    padding-top: 6px;
   }
 }
 
-// The smallest phones (an older iPhone SE with the browser bars showing): slimmer rows and padding.
+// The smallest phones (an older iPhone SE with the browser bars showing): slimmer rows and padding, and while
+// the list is open the choices come first: Skip steps aside until it closes (Esc, a tap outside and "Just
+// looking" still dismiss).
 @media (max-height: 32rem) {
+  .qikr-visitor:has([aria-expanded="true"]) .ocs__modal-actions {
+    display: none;
+  }
+
   .qikr-visitor {
     padding: 0.75rem;
   }
@@ -565,22 +581,6 @@ html.user-theme-active .qikr-home .qikr-home__dark :is(p, li, div, small, strong
   .qikr-visitor__list .ocs__menu-item {
     min-height: 2.25rem;
     padding-block: 0.15rem;
-  }
-}
-
-// Wider screens: two columns, so the list stays short in a low browser window too.
-@media (min-width: 40rem) {
-  .qikr-visitor {
-    max-width: 36rem;
-  }
-
-  .qikr-visitor__list.ocs__menu {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-
-    > li[role="presentation"] {
-      grid-column: 1 / -1;
-    }
   }
 }
 
@@ -601,7 +601,16 @@ html.user-theme-active .qikr-home .qikr-home__dark :is(p, li, div, small, strong
   justify-content: center;
   gap: 0.35rem 0.75rem;
   margin: 0 auto 0.5rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
+
+  > em {
+    font-style: normal; // <em>, not <small>: preset themes recolor small (README)
+  }
+}
+
+.qikr-visitor__links {
+  font-weight: 400;
 }
 
 // The page dims at once while it is rearranged, then fades back in when that is done.
@@ -633,8 +642,7 @@ html.user-theme-active .qikr-home .qikr-home__dark :is(p, li, div, small, strong
     animation: none;
   }
 
-  .qikr-home,
-  .qikr-visitor__combo i {
+  .qikr-home {
     transition: none;
   }
 }

@@ -5,9 +5,9 @@
 {%- endcomment -%}
 {%- assign v = site.data.qikr.visitor -%}
 <div class="qikr-visitor__bar" id="qikr-visitor-bar" hidden>
-  <small role="status"><b>{{ v.viewing_as | escape }}</b> <strong data-visitor-label>{{ v.everyone | escape }}</strong></small>
+  <em role="status"><b>{{ v.viewing_as | escape }}</b> <strong data-visitor-label>{{ v.everyone | escape }}</strong></em>
   <button class="ocs__btn small" type="button" data-visitor-change aria-haspopup="dialog">{{ v.change | escape }}</button>
-  <small data-visitor-start hidden><b>{{ v.start_with | escape }}</b> <span data-visitor-links></span></small>
+  <em data-visitor-start hidden><b>{{ v.start_with | escape }}</b> <b class="qikr-visitor__links" data-visitor-links></b></em>
 </div>
 <template id="qikr-visitor-template">
   <dialog class="ocs__modal-card qikr-visitor" aria-labelledby="qikr-visitor-title" aria-describedby="qikr-visitor-text">

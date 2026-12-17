@@ -82,6 +82,13 @@ export function startVisitor(root, { contentReady, win = window } = {}) {
       const link = doc.createElement('a');
       link.href = `#${heading.id}`;
       link.textContent = heading.textContent.trim();
+      // scroll there without adding a #link, which on a reload would show the usual page instead
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView(); // like the #link itself would, with the site's own scroll behavior
+      });
       links.append(link);
     }
     start.hidden = !links.childElementCount;
@@ -91,6 +98,7 @@ export function startVisitor(root, { contentReady, win = window } = {}) {
   // The brief "loading" step: the page dims while it is rearranged, then fades back once that work is done,
   // two frames later. There is no added wait; with reduced motion the CSS drops the fade.
   function tune(audience) {
+    if ((audience && audience.order ? audience : null) === current) return showBar(audience);
     root.classList.add('qikr-home--tuning');
     root.setAttribute('aria-busy', 'true');
     win.requestAnimationFrame(() => {
@@ -125,17 +133,16 @@ export function startVisitor(root, { contentReady, win = window } = {}) {
       combo.setAttribute('aria-expanded', 'false');
       combo.removeAttribute('aria-activedescendant');
     }
-    // A pick is saved and shown. Skipping only closes the dialog, and is remembered only when there is no
-    // choice yet, so dismissing "Change" keeps the page as it was.
+    // A pick is saved and shown. Dismissing keeps the page as it was (see done).
+    let picked = false;
     function finish(id) {
       const audience = id === SKIPPED ? null : findAudience(config, id);
+      picked = Boolean(audience);
       dialog.close();
       done();
       if (audience) {
         storage.save(audience.id);
         tune(audience);
-      } else if (!storage.read()) {
-        storage.save(SKIPPED);
       }
     }
 
@@ -156,14 +163,20 @@ export function startVisitor(root, { contentReady, win = window } = {}) {
       } else if (event.key === 'Tab' && open) {
         closeList();
       } else if (open && event.key.length === 1) {
-        // type a letter to jump to the next choice that starts with it
+        // type a letter to jump to the next choice that starts with it ("s" for "A student")
         const letter = event.key.toLowerCase();
-        const next = options.findIndex((o, i) => i > active && o.textContent.trim().toLowerCase().startsWith(letter));
-        const first = options.findIndex((o) => o.textContent.trim().toLowerCase().startsWith(letter));
+        const starts = (o) => o.textContent.trim().toLowerCase().replace(/^an? /, '').startsWith(letter);
+        const next = options.findIndex((o, i) => i > active && starts(o));
+        const first = options.findIndex(starts);
         if (next >= 0 || first >= 0) mark(next >= 0 ? next : first);
       }
     });
-    options.forEach((option) => option.addEventListener('click', () => finish(option.dataset.visitorId)));
+    // a button also clicks on Space's keyup; the keydown above already acted
+    combo.addEventListener('keyup', (event) => { if (event.key === ' ') event.preventDefault(); });
+    options.forEach((option, i) => {
+      option.addEventListener('click', () => finish(option.dataset.visitorId));
+      option.addEventListener('pointermove', () => i !== active && mark(i)); // one highlighted row, not two
+    });
     dialog.querySelector('[data-visitor-skip]').addEventListener('click', () => finish(SKIPPED));
     // Esc closes the list first, then the dialog (as a skip)
     dialog.addEventListener('cancel', (event) => {
@@ -179,8 +192,11 @@ export function startVisitor(root, { contentReady, win = window } = {}) {
       if (!inside) finish(SKIPPED);
     });
     // Remove the dialog and hand focus back to whatever opened it (the "Change" button), once.
+    // A close without a pick (Skip, Esc, a click outside, a phone's back gesture) is remembered as a skip, but
+    // only when there is no choice yet.
     function done() {
       if (!dialog.isConnected) return;
+      if (!picked && !storage.read()) storage.save(SKIPPED);
       dialog.remove();
       if (opener && opener !== doc.body && opener.isConnected) opener.focus();
     }
@@ -199,8 +215,15 @@ export function startVisitor(root, { contentReady, win = window } = {}) {
   const stored = storage.read();
   const hash = win.location.hash;
   const audience = stored && stored !== SKIPPED ? findAudience(config, stored) : null;
-  if (audience && !hash) apply(audience);
-  else showBar(null);
+  if (audience && !hash) {
+    // a reload part way down: keep the section that was at the top in view after the reorder
+    const anchor = win.scrollY > 0 ? [...root.children].find((el) => el.getBoundingClientRect().bottom > 0) : null;
+    const before = anchor && anchor.getBoundingClientRect().top;
+    apply(audience);
+    if (anchor) win.scrollBy(0, anchor.getBoundingClientRect().top - before);
+  } else {
+    showBar(null);
+  }
   if (shouldAsk({ stored, storageWorks: storage.works, hash })) ask();
   return { apply, ask, get current() { return current; } };
 }
