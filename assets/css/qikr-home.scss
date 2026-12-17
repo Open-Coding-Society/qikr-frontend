@@ -620,6 +620,11 @@ html.user-theme-active .qikr-home .qikr-home__dark :is(p, li, div, small, strong
   > em {
     font-style: normal; // <em>, not <small>: preset themes recolor small (README)
   }
+
+  // the line stays hidden until the script runs, so visitors without JavaScript never see a dead button
+  &[hidden] {
+    display: none;
+  }
 }
 
 .qikr-visitor__links {

@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { visitorStorage, sectionOrder, findAudience, shouldAsk, STORAGE_KEY, SKIPPED } from '../assets/js/qikr/visitor.js';
+import { visitorStorage, sectionOrder, findAudience, shouldAsk, ROBOT, STORAGE_KEY, SKIPPED } from '../assets/js/qikr/visitor.js';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -64,6 +64,19 @@ test('the dialog opens only on a first visit that can be remembered, without a #
   assert.equal(shouldAsk({ stored: SKIPPED, storageWorks: true, hash: '' }), false, 'skipped before');
   assert.equal(shouldAsk({ stored: null, storageWorks: false, hash: '' }), false, 'storage blocked: never nag');
   assert.equal(shouldAsk({ stored: null, storageWorks: true, hash: '#qikr-privacy-title' }), false, 'deep link');
+  assert.equal(shouldAsk({ stored: null, storageWorks: true, hash: '', robot: true }), false, 'crawler');
+});
+
+test('crawlers are recognised and people are not', () => {
+  for (const ua of ['Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)', 'Mozilla/5.0 (compatible; bingbot/2.0)',
+    'Mozilla/5.0 (compatible; Google-InspectionTool/1.0)', 'facebookexternalhit/1.1', 'Mozilla/5.0 Chrome-Lighthouse']) {
+    assert.ok(ROBOT.test(ua), ua);
+  }
+  for (const ua of ['Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1',
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36',
+    'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36']) {
+    assert.ok(!ROBOT.test(ua), ua);
+  }
 });
 
 test('findAudience finds a choice by id and nothing else', () => {
@@ -95,6 +108,7 @@ test('5 to 7 visitors plus "Just looking", each naming only real sections and ro
 test('the dialog stays out of the page without JavaScript', () => {
   const include = read('_includes/qikr/visitor.html');
   assert.match(include, /<div class="qikr-visitor__bar" id="qikr-visitor-bar" hidden>/);
+  assert.match(read('assets/css/qikr-home.scss'), /\.qikr-visitor__bar \{[\s\S]*?&\[hidden\] \{\s*display: none;/, 'its display: flex must not beat [hidden]');
   assert.match(include, /<template id="qikr-visitor-template">\s*<dialog/);
   assert.match(include, /role="combobox"[^>]*aria-controls="qikr-visitor-list"/);
   assert.match(include, /role="listbox"/);

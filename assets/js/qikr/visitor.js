@@ -35,9 +35,13 @@ export function findAudience(config, id) {
   return (config.audiences || []).find((audience) => audience.id === id) || null;
 }
 
-// Ask only on a first visit that storage can remember, and not when a #link points into the page.
-export function shouldAsk({ stored, storageWorks, hash }) {
-  return storageWorks && !stored && !hash;
+// Crawlers and automated browsers start every visit with empty storage; asking them would put a dialog over
+// the page they are reading.
+export const ROBOT = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|lighthouse|inspectiontool/i;
+
+// Ask only a person, on a first visit that storage can remember, and not when a #link points into the page.
+export function shouldAsk({ stored, storageWorks, hash, robot = false }) {
+  return storageWorks && !stored && !hash && !robot;
 }
 
 export function startVisitor(root, { contentReady, win = window } = {}) {
@@ -223,6 +227,8 @@ export function startVisitor(root, { contentReady, win = window } = {}) {
   } else {
     showBar(null);
   }
-  if (shouldAsk({ stored, storageWorks: storage.works, hash })) ask();
+  const nav = win.navigator || {};
+  const robot = Boolean(nav.webdriver) || ROBOT.test(nav.userAgent || '');
+  if (shouldAsk({ stored, storageWorks: storage.works, hash, robot })) ask();
   return { apply, ask, get current() { return current; } };
 }
