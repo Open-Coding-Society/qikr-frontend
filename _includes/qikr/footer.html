@@ -1,0 +1,34 @@
+{%- comment -%}
+  The Qikr AI footer, on the home page and every Qikr page (About, Blogs, FAQ, Contact, Product, Workspace). Words and
+  links are in _data/qikr.yml; About, Blog and Contact are this site's own pages.
+{%- endcomment -%}
+{%- assign q = site.data.qikr -%}
+  <footer class="qikr-home__footer qikr-home__dark">
+    <div class="qikr-home__footer-grid">
+      <div class="ocs__stack">
+        <b class="qikr-home__footer-logo" role="img" aria-label="Qikr AI">
+          <i class="qikr-home__mask qikr-home__mask--mark"></i>
+          <i class="qikr-home__mask qikr-home__mask--wordmark"></i>
+        </b>
+        <p data-qikr-content="footer.tagline">{{ q.footer.tagline | escape }}</p>
+      </div>
+      <nav class="ocs__stack" aria-label="{{ q.footer.company | escape }}">
+        <b>{{ q.footer.company | escape }}</b>
+        <a href="{{ q.links.about | relative_url }}">{{ q.footer.about | escape }}</a>
+        <a href="{{ q.links.blog | relative_url }}">{{ q.footer.blog | escape }}</a>
+        <a href="{{ q.links.contact | relative_url }}">{{ q.footer.contact | escape }}</a>
+      </nav>
+      <div class="ocs__stack">
+        <a href="{{ q.links.email_href | escape }}">{{ q.links.email | escape }}</a>
+      </div>
+    </div>
+    <div class="qikr-home__footer-bar">
+      <small>{{ q.footer.copyright | escape }}</small>
+      <ul class="qikr-home__social">
+        {%- for item in q.footer.social %}
+        <li><a href="{{ item.href | escape }}" aria-label="{{ item.name | escape }}"><i class="qikr-home__mask qikr-home__mask--{{ item.icon | escape }}"></i></a></li>
+        {%- endfor %}
+      </ul>
+      <small><a href="{{ q.links.privacy_policy | escape }}">{{ q.footer.privacy_policy | escape }}</a> | <a href="{{ q.links.terms | escape }}">{{ q.footer.terms | escape }}</a></small>
+    </div>
+  </footer>

@@ -1,0 +1,15 @@
+# The Contact page (/contact), word for word from go.qikr.ai/contact (HubSpot). Its form is HubSpot's and sends to
+# Qikr's HubSpot account, which this site can't reach, so the page shows the same words and its button opens that
+# same form.
+title: Ready to bring safer AI into every classroom?
+text: Qikr AI helps schools provide guided, course-aligned support for students while giving teachers time-saving tools and leaders visibility across classrooms.
+points:
+- Built for Canvas and LMS
+- Course-grounded responses with citations
+- Designed for MTSS, EL/ESOL, and differentiated learning
+- Student privacy and guardrails built in
+email_label: Email
+button: Schedule a Demo
+form: https://go.qikr.ai/contact
+# the logo at the top of go.qikr.ai/contact's card. Its alt text there is its file name; this one is the SVG's own title
+logo: {src: /images/qikr/contact/qikr-logo-header-black.svg, alt: Qikr AI logo, width: 300, height: 113}

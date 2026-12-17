@@ -4,10 +4,13 @@
 
 links:
   get_started: https://chat.prod.qikr.ai/
-  contact: https://go.qikr.ai/contact
+  # About, Blog and Contact are this site's own pages (navigation/qikr/); the contact form itself stays on qikr.ai's
+  # HubSpot (contact_form), which the Contact page's button opens.
+  contact: /contact
+  contact_form: https://go.qikr.ai/contact
   privacy_profile: https://ikeepsafe.org/content/uploads/2026/06/QikrAI-Product-Profile.pdf
-  about: https://www.qikr.ai/about-us
-  blog: https://www.qikr.ai/blogs
+  about: /about
+  blog: /blogs
   privacy_policy: https://www.qikr.ai/legal/privacy-policy
   terms: https://www.qikr.ai/legal/terms-and-conditions
   email: info@qikr.ai

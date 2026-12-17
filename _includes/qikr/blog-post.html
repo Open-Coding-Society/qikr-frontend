@@ -1,0 +1,20 @@
+{%- comment -%}
+  One qikr.ai blog post, word for word: the page that includes this sets post_slug in its front matter. The title,
+  date and cover are in _data/qikr_pages/blogs.yml; the body is _includes/qikr/blogs/<slug>.html.
+{%- endcomment -%}
+{%- assign b = site.data.qikr_pages.blogs -%}
+{%- assign post = b.posts | where: "slug", page.post_slug | first -%}
+<link rel="stylesheet" href="{{ '/assets/css/qikr-home.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/qikr-pages.css' | relative_url }}">
+<div class="ocs__container qikr-home qikr-page">
+  <article class="qikr-home__section qikr-page__post" aria-labelledby="qikr-post-title">
+    <p><a class="ocs__pager-link" href="{{ '/blogs' | relative_url }}">{{ b.back | escape }}</a></p>
+    <h1 class="qikr-home__title" id="qikr-post-title">{{ post.title | escape }}</h1>
+    <p class="ocs__text"><time>{{ post.date | escape }}</time></p>
+    <img class="qikr-page__wide-photo" src="{{ post.cover.src | relative_url }}" alt="{{ post.cover.alt | escape }}" width="{{ post.cover.width }}" height="{{ post.cover.height }}" decoding="async">
+    <div class="qikr-page__prose">
+      {% include qikr/blogs/{{ page.post_slug }}.html %}
+    </div>
+  </article>
+{% include qikr/footer.html %}
+</div>

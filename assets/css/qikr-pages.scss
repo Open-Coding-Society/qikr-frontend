@@ -1,0 +1,185 @@
+---
+---
+// The Qikr pages rebuilt from qikr.ai (About, Blogs and its posts, FAQ, Contact) and the Product and Workspace
+// pages. They share the home page's classes (assets/css/qikr-home.scss); this file only adds what those pages need
+// and the grammar has no class for: a photo pair, the team grid, readable long text, the FAQ's summaries and the
+// post cards. A new file, so a Business sync from pages leaves it alone. Colors come only from the preference tokens.
+@import "open-coding/mixins/variables";
+
+$qikr-prose-width: 46rem;
+
+// A page's own words at a line length that reads well, centered like the home page's sections.
+.qikr-page__prose {
+  max-width: $qikr-prose-width;
+  margin-inline: auto;
+  text-align: left;
+}
+
+// A heading for screen readers on pages whose original shows none (FAQ).
+.qikr-page__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.qikr-page img {
+  max-width: 100%;
+  height: auto;
+}
+
+// About: the two journey photos side by side, then on their own row on phones.
+.qikr-page__photos {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 1rem;
+  align-items: start;
+  margin-top: 1.25rem;
+
+  img {
+    width: 100%;
+    border-radius: $radius-lg;
+  }
+}
+
+.qikr-page__wide-photo {
+  display: block;
+  width: 100%;
+  margin-top: 1.25rem;
+  border-radius: $radius-lg;
+}
+
+// About: one card per person, photo on top, then name, role and their LinkedIn.
+.qikr-page__team {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    text-align: center;
+  }
+}
+
+.qikr-page__portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: $radius-md;
+}
+
+.qikr-page__icon-link img {
+  display: inline-block;
+  width: 1.75rem;
+}
+
+// FAQ: each question is a native <details>; its summary keeps the browser's own marker and keyboard behavior.
+.qikr-page__faq {
+  max-width: $qikr-prose-width + 8rem;
+  margin-inline: auto;
+
+  summary {
+    cursor: pointer;
+
+    h3 {
+      display: inline;
+      font-size: 1.05rem;
+    }
+  }
+
+  details[open] summary {
+    margin-bottom: 0.5rem;
+  }
+}
+
+// Blogs: the posts as OCS nav cards with their cover on top.
+.qikr-page__posts {
+  padding: 0;
+  list-style: none;
+}
+
+.ocs__nav-card.qikr-page__post-card {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  height: 100%;
+
+  img {
+    width: 100%;
+    aspect-ratio: 1.875;
+    object-fit: cover;
+    border-radius: $radius-md;
+  }
+}
+
+// A post: its body is the original's own rich text, so headings, lists and links get the page's spacing here.
+.qikr-page__post {
+  max-width: $qikr-prose-width;
+  margin-inline: auto;
+
+  .qikr-page__prose {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .qikr-page__prose :is(h2, h3, h4, h5, h6) {
+    display: block;
+    margin: 1rem 0 0;
+    color: var(--pref-text-color);
+  }
+
+  .qikr-page__prose :is(ul, ol) {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding-left: 1.5rem;
+  }
+
+  .qikr-page__prose ul {
+    list-style: disc;
+  }
+
+  .qikr-page__prose ol {
+    list-style: decimal;
+  }
+
+  .qikr-page__prose li p {
+    margin: 0;
+  }
+
+  .qikr-page__prose img {
+    display: block;
+    width: 100%;
+    border-radius: $radius-md;
+  }
+
+  // long links in a resource list break instead of widening the page on a phone
+  .qikr-page__prose p {
+    overflow-wrap: anywhere;
+  }
+}
+
+// Contact: the four points as a checked list.
+.qikr-page__checks {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+
+  i {
+    color: var(--pref-accent-color);
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .qikr-page__photos {
+    grid-template-columns: 1fr;
+  }
+}

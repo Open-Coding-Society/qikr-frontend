@@ -1,0 +1,34 @@
+---
+layout: opencs
+title: FAQ
+permalink: /faq
+---
+{%- comment -%}
+  FAQ, rebuilt from qikr.ai/faq word for word and in the same order; the questions and answers are in
+  _data/qikr_pages/faq.yml. Each question is a native <details>, as the calendar's filter is: it opens with a click,
+  Enter or Space, and the answer stays in the page for search and for people without JavaScript.
+{%- endcomment -%}
+{%- assign f = site.data.qikr_pages.faq -%}
+<link rel="stylesheet" href="{{ '/assets/css/qikr-home.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/qikr-pages.css' | relative_url }}">
+<div class="ocs__container qikr-home qikr-page">
+  <h1 class="qikr-page__sr-only">{{ page.title | escape }}</h1>
+  {%- for group in f.groups %}
+  <section class="qikr-home__section" aria-labelledby="qikr-faq-{{ forloop.index }}">
+    <header class="qikr-home__head">
+      <h2 class="qikr-home__title" id="qikr-faq-{{ forloop.index }}">{{ group.title | escape }}</h2>
+    </header>
+    <div class="ocs__stack qikr-page__faq">
+      {%- for item in group.items %}
+      <details class="qikr-home__card">
+        <summary><h3>{{ item.q | escape }}</h3></summary>
+        {%- for line in item.a %}
+        <p class="ocs__text">{{ line | escape }}</p>
+        {%- endfor %}
+      </details>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endfor %}
+{% include qikr/footer.html %}
+</div>
