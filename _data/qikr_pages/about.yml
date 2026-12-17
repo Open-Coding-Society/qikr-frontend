@@ -1,7 +1,7 @@
 # The About page (/about), copied word for word from qikr.ai/about-us (Framer), in the same order. Images are in
-# images/qikr/about/. third_party: true marks the two journey photos, which look like stock photos (their alt text
-# reads like a photo library caption); qikr.ai shows no credit for them. The team photos' alt text is each person's
-# name: qikr.ai's own alt text there is a template's placeholder ("John Smith" and so on).
+# images/qikr/about/. qikr.ai's alt text on the two journey photos and the team photos is a template's leftover
+# ("person sitting in a chair in front of a man", "John Smith"), so the journey photos say what they show, and the
+# team photos are decorative: each person's name follows as a heading.
 title: The Qikr AI Story
 journey:
   kicker: Our journey
@@ -14,13 +14,11 @@ photos:
 - src: /images/qikr/about/journey-1.jpg
   width: 1169
   height: 792
-  alt: person sitting in a chair in front of a man
-  third_party: true
+  alt: Six people standing together outdoors under string lights
 - src: /images/qikr/about/journey-2.jpg
   width: 519
   height: 360
-  alt: photography of people inside room during daytime
-  third_party: true
+  alt: Two people working at a laptop in a hands-on pilot workshop, with a 3C Media Qikr AI Assistant slide behind them
 values:
   title: Our values
   text: At the heart of Qikr AI, we are driven to maximize learning through personalized, accessible education for every student. This mission guides everything we do, from the tools we build for teachers to the experiences we create for learners.
@@ -55,7 +53,7 @@ team:
       src: /images/qikr/about/team-mohan-umapathy.jpg
       width: 549
       height: 640
-      alt: Mohan Umapathy
+      alt: ''
   - name: Rohit Sauhta
     role: CTO & Founder
     linkedin: https://www.linkedin.com/in/rohit-sauhta-8a15841/
@@ -63,7 +61,7 @@ team:
       src: /images/qikr/about/team-rohit-sauhta.jpg
       width: 640
       height: 427
-      alt: Rohit Sauhta
+      alt: ''
   - name: Sam Vedernikoff
     role: Chief Architect & Founder
     linkedin: https://www.linkedin.com/in/vsam
@@ -71,7 +69,7 @@ team:
       src: /images/qikr/about/team-sam-vedernikoff.jpg
       width: 640
       height: 638
-      alt: Sam Vedernikoff
+      alt: ''
   - name: Srikanth Uppala
     role: CPO & Founder
     linkedin: https://www.linkedin.com/in/srikanthuppala/
@@ -79,7 +77,7 @@ team:
       src: /images/qikr/about/team-srikanth-uppala.jpg
       width: 512
       height: 640
-      alt: Srikanth Uppala
+      alt: ''
   - name: Supprethaa Shankar
     role: AI Engineer
     linkedin: https://www.linkedin.com/in/supprethaa-shankar-040466214/
@@ -87,4 +85,4 @@ team:
       src: /images/qikr/about/team-supprethaa-shankar.jpg
       width: 480
       height: 640
-      alt: Supprethaa Shankar
+      alt: ''

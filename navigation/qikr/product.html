@@ -29,7 +29,7 @@ permalink: /product
     <h2 class="qikr-page__sr-only" id="qikr-product-more">{{ p.lesson.title | escape }}</h2>
     <div class="qikr-page__examples">
       {%- for ex in p.examples %}
-      <article class="qikr-home__card{% unless ex.image %} qikr-page__example--text{% endunless %}">
+      <article class="qikr-home__card">
         {%- if ex.image %}
         <img src="{{ ex.image.src | relative_url }}" alt="{{ ex.image.alt | escape }}" width="{{ ex.image.width }}" height="{{ ex.image.height }}" loading="lazy" decoding="async">
         {%- endif %}

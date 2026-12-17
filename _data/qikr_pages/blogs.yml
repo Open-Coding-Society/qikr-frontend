@@ -7,6 +7,7 @@ posts:
 - slug: reflecting-on-3c-media-qikr-ai-pilot-fall-2025
   title: Reflecting on 3C Media Qikr AI Pilot Fall 2025
   date: Jan 13, 2026
+  date_iso: '2026-01-13'
   cover:
     src: /images/qikr/blogs/reflecting-on-3c-media-qikr-ai-pilot-fall-2025/cover.jpg
     width: 1200
@@ -15,6 +16,7 @@ posts:
 - slug: generative-ai-in-education
   title: Balancing Innovation and Academic Integrity
   date: Sep 26, 2025
+  date_iso: '2025-09-26'
   cover:
     src: /images/qikr/blogs/generative-ai-in-education/cover.png
     width: 1024
@@ -23,6 +25,7 @@ posts:
 - slug: qikr-context-engineering-education-ai-innovation
   title: 'Qikr Context Engineering: Education AI Innovation'
   date: Sep 26, 2025
+  date_iso: '2025-09-26'
   cover:
     src: /images/qikr/blogs/qikr-context-engineering-education-ai-innovation/cover.png
     width: 1200
@@ -31,6 +34,7 @@ posts:
 - slug: transforming-edtech
   title: Transforming EdTech with Qikr AI & 3C Media
   date: Jul 16, 2025
+  date_iso: '2025-07-16'
   cover:
     src: /images/qikr/blogs/transforming-edtech/cover.jpg
     width: 871
@@ -39,6 +43,7 @@ posts:
 - slug: intro-to-rag
   title: Introduction to RAG (Retrieval-Augmented Generation)
   date: Jul 15, 2025
+  date_iso: '2025-07-15'
   cover:
     src: /images/qikr/blogs/intro-to-rag/cover.jpg
     width: 1200
