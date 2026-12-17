@@ -235,8 +235,8 @@ test('user changes use the existing routes, with the uid encoded into paths', as
 
 test('the admin page and the home page name the same site text keys', () => {
   const admin = readFileSync(new URL('../navigation/admin.html', import.meta.url), 'utf8');
-  // the home page and the footer include it shares with the other Qikr pages
-  const home = ['home', 'footer'].map((name) => readFileSync(new URL(`../_includes/qikr/${name}.html`, import.meta.url), 'utf8')).join('\n');
+  // the home page and the includes it shares with the other Qikr pages (the footer and the lesson clip)
+  const home = ['home', 'footer', 'lesson-clip'].map((name) => readFileSync(new URL(`../_includes/qikr/${name}.html`, import.meta.url), 'utf8')).join('\n');
   const adminKeys = [...admin.matchAll(/"key": "([a-z_.0-9]+)"/g)].map((m) => m[1]).sort();
   // The home page marks keys literally, and in two loops (the headline's parts and the contact lines).
   const homeKeys = new Set([...home.matchAll(/data-qikr-content="([a-z_.0-9]+)"/g)].map((m) => m[1]));

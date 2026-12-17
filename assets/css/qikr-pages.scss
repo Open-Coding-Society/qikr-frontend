@@ -183,3 +183,21 @@ $qikr-prose-width: 46rem;
     grid-template-columns: 1fr;
   }
 }
+
+// Product: the lesson's examples, a still above each; the ones without footage yet are plain text cards.
+.qikr-page__examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+
+  img {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+
+  ul {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+}

@@ -24,8 +24,10 @@ test('the clip and its still frame are real files, and the words say it runs in 
 });
 
 test('the home page has one lessons section, still for reduced motion even without JavaScript', () => {
-  const home = read('_includes/qikr/home.html');
+  const home = read('_includes/qikr/home.html') + read('_includes/qikr/lesson-clip.html');
   assert.equal(home.match(/data-qikr-section="lessons"/g)?.length, 1);
+  assert.match(home, /\{% include qikr\/lesson-clip\.html %\}/);
+  assert.match(home, /BodyParts3D|c\.text/, 'the clip carries its anatomy credit');
   assert.match(home, /<source media="\(prefers-reduced-motion: reduce\)" srcset="\{\{ q\.lessons\.still/);
   assert.match(home, /data-lesson-toggle[^>]*hidden>/, 'the button waits for the script');
   for (const key of ['title', 'subtitle', 'badge', 'note']) assert.match(home, new RegExp(`data-qikr-content="lessons\\.${key}"`));

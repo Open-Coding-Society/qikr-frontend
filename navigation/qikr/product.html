@@ -1,0 +1,57 @@
+---
+layout: opencs
+title: Product
+permalink: /product
+---
+{%- comment -%}
+  Product: the Qikr-AI VR heart lesson, led by the heart that comes apart, then more of the same lesson. Only what
+  the game already has: its words (_data/qikr_pages/product.yml says where each comes from), the real recording and
+  stills cut from it. The last examples have no footage yet, so they show the game's words alone.
+{%- endcomment -%}
+{%- assign p = site.data.qikr_pages.product -%}
+<link rel="stylesheet" href="{{ '/assets/css/qikr-home.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/qikr-pages.css' | relative_url }}">
+<div class="ocs__container qikr-home qikr-page">
+  <section class="qikr-home__hero" aria-labelledby="qikr-product-title">
+    <h1 class="qikr-home__display" id="qikr-product-title">{{ p.title | escape }}</h1>
+    <p class="qikr-home__lead"><strong>{{ p.lesson.title | escape }}</strong>. {{ p.lesson.text | escape }}</p>
+  </section>
+
+  <section class="qikr-home__section" aria-labelledby="qikr-product-lead">
+    <header class="qikr-home__head">
+      <h2 class="qikr-home__title" id="qikr-product-lead">{{ p.lead.title | escape }}</h2>
+      <p class="ocs__text qikr-page__prose">{{ p.lead.text | escape }}</p>
+    </header>
+    {% include qikr/lesson-clip.html %}
+  </section>
+
+  <section class="qikr-home__section" aria-labelledby="qikr-product-more">
+    <h2 class="qikr-page__sr-only" id="qikr-product-more">{{ p.lesson.title | escape }}</h2>
+    <div class="qikr-page__examples">
+      {%- for ex in p.examples %}
+      <article class="qikr-home__card{% unless ex.image %} qikr-page__example--text{% endunless %}">
+        {%- if ex.image %}
+        <img src="{{ ex.image.src | relative_url }}" alt="{{ ex.image.alt | escape }}" width="{{ ex.image.width }}" height="{{ ex.image.height }}" loading="lazy" decoding="async">
+        {%- endif %}
+        <h3>{{ ex.title | escape }}</h3>
+        {%- if ex.list %}
+        <ul>
+          {%- for line in ex.text %}
+          <li>{{ line | escape }}</li>
+          {%- endfor %}
+        </ul>
+        {%- else %}
+        {%- for line in ex.text %}
+        <p class="ocs__text">{{ line | escape }}</p>
+        {%- endfor %}
+        {%- endif %}
+      </article>
+      {%- endfor %}
+    </div>
+  </section>
+{% include qikr/footer.html %}
+</div>
+<script type="module">
+  import { startLessonClip } from '{{ "/assets/js/qikr/lesson-clip.js" | relative_url }}';
+  startLessonClip(document.querySelector('[data-qikr-lesson]'));
+</script>
