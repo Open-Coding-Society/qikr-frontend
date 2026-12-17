@@ -2,9 +2,9 @@
 // ticker starts showing it, kept as a description line the way the linked doc is.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import { CalendarAlerts } from '../js/CalendarAlerts.js';
 import { joinLinkedDoc, splitLinkedDoc } from '../js/CalendarDocLinks.js';
+import { describeEvent } from '../js/CalendarViews.js';
 
 const origin = 'https://pages.opencodingsociety.com';
 const doc = `${origin}/csa/frq-practice`;
@@ -120,70 +120,13 @@ test('the event window shows the alert in words', () => {
 
 /* ── The calendar page's Ticker alert field ──────────────────────────────── */
 
-// The page's script is inline in index.md, so Node can't run it. These checks read it as text;
-// the browser check in the PR opens, edits and saves an event on the real page.
-const page = await readFile(new URL('../index.md', import.meta.url), 'utf8');
+// The event window (CalendarViews.js describeEvent) shows a description with its alert line and linked doc line
+// taken out. Alerts are edited on the admin page now; the calendar page only shows events.
 
-// The source of a function: `opening` matches its first line up to the body's `{`, so a
-// destructured parameter's braces aren't taken for the body.
-function block(source, opening) {
-  const match = source.match(opening);
-  assert.ok(match, `index.md has no ${opening}`);
-  const start = match.index;
-  let depth = 0;
-  for (let i = start + match[0].length - 1; i < source.length; i += 1) {
-    if (source[i] === '{') depth += 1;
-    if (source[i] === '}') depth -= 1;
-    if (depth === 0) return source.slice(start, i + 1);
-  }
-  throw new Error(`index.md: ${opening} never closes`);
-}
-const count = (pattern) => (page.match(pattern) || []).length;
-
-test('the page imports CalendarAlerts', () => {
-  assert.match(page, /import \{ CalendarAlerts \} from '\{\{site\.baseurl\}\}\/assets\/js\/projects\/calendar\/CalendarAlerts\.js';/);
-});
-
-test('the event window has a Ticker alert field: the alert in words, and a box while editing', () => {
-  assert.match(page, /<label for="editAlertDays" id="editAlertLabel" class="calendar-event-modal-label">Ticker alert:<\/label>/);
-  assert.match(page, /<p id="editAlertDisplay" class="calendar-event-modal-field calendar-event-modal-display"><\/p>/);
-  assert.match(page, /<input type="text" id="editAlertDays" inputmode="numeric" class="calendar-event-modal-field issue-form-date-hidden"/);
-  // The ticker can't see an alert past calendar_ticker's alert_limit_days, so the box stops there.
-  assert.match(page, /id="editAlertDays"[^>]*data-max-days="\{\{ site\.calendar_ticker\.alert_limit_days \| default: 30 \}\}"/);
-  assert.match(block(page, /function showAlert\(days\) \{/), /textContent = CalendarAlerts\.describe\(days\)/);
-});
-
-test('every description shown in the window has its alert line taken out, like its doc line', () => {
-  const parts = block(page, /function descriptionParts\(description\) \{/);
-  assert.match(parts, /splitLinkedDoc\(description, window\.location\.origin\)/);
-  assert.match(parts, /CalendarAlerts\.split\(/);
-  assert.equal(count(/splitLinkedDoc\(/g), 1, 'opening an event and Edit read the description through descriptionParts');
-  assert.equal(count(/descriptionParts\(currentEvent\.extendedProps\.description\)/g), 2);
-});
-
-test('the alert box is editable exactly when the doc box is', () => {
-  // Wherever the doc box changes mode, the alert box changes to the same mode right after.
-  const calls = [...page.matchAll(/setDocFieldEditable\((true|false)\);/g)];
-  assert.equal(calls.length, 3, 'leaving edit mode, adding an event and Edit');
-  for (const call of calls) {
-    const next = page.slice(call.index, call.index + 200);
-    assert.match(next, new RegExp(`setAlertFieldEditable\\(${call[1]}\\);`), next);
-  }
-  assert.match(block(page, /function openAddEventModal\(.*\) \{/), /showAlert\(null\);\s*setAlertFieldShown\(true\);/);
-});
-
-test('a break\'s window leaves the alert field out, since breaks never show on the ticker', () => {
-  assert.equal(count(/setAlertFieldShown\(!isBreak\);/g), 1, 'opening an event or break sets it');
-  const shown = block(page, /function setAlertFieldShown\(shown\) \{/);
-  assert.match(shown, /editAlertLabel/);
-  const editable = block(page, /function setAlertFieldEditable\(editable\) \{/);
-  assert.match(editable, /alertFieldShown && !editable/);
-  assert.match(editable, /alertFieldShown && editable/);
-});
-
-test('saving reads the box and puts the alert line before the doc line', () => {
-  const form = block(page, /function readEventForm\(.*\) \{/);
-  // A break's field is hidden, so its stored line is kept as it is, never checked against the limit.
-  assert.match(form, /CalendarAlerts\.parse\(alertBox\.value, alertFieldShown \? Number\(alertBox\.dataset\.maxDays\) : CalendarAlerts\.MAX_DAYS\)/);
-  assert.match(form, /joinLinkedDoc\(CalendarAlerts\.join\(CalendarSafeHtml\.editorHtml\(document\.getElementById\("editDescription"\)\), alertDays\), docUrl\)/);
+test('the event window takes the alert line and the doc line out of what it shows', () => {
+  const description = joinLinkedDoc(CalendarAlerts.join('Bring a laptop', 3), 'https://site.example/doc');
+  const shown = describeEvent(description, 'https://site.example');
+  assert.equal(shown.docUrl, 'https://site.example/doc');
+  assert.equal(shown.html, 'Bring a laptop');
+  assert.doesNotMatch(shown.html, /alert/i);
 });
