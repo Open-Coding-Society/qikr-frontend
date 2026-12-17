@@ -73,6 +73,15 @@ export function startVisitor(root, { contentReady, win = window } = {}) {
     showBar(audience);
   }
 
+  // Scroll to a section (its own top padding keeps the heading off the screen's edge) and move focus to its
+  // heading, without adding a #link, which on a reload would show the usual page instead. scrollIntoView keeps
+  // the site's own scroll behavior, as the #link itself would.
+  function goTo(heading) {
+    heading.setAttribute('tabindex', '-1');
+    heading.focus({ preventScroll: true });
+    (heading.closest('[data-qikr-section]') || heading).scrollIntoView();
+  }
+
   // The line names the choice and links to the first two sections, by their own headings.
   function showBar(audience) {
     bar.querySelector('[data-visitor-label]').textContent = audience ? audience.short : config.everyone;
@@ -86,12 +95,9 @@ export function startVisitor(root, { contentReady, win = window } = {}) {
       const link = doc.createElement('a');
       link.href = `#${heading.id}`;
       link.textContent = heading.textContent.trim();
-      // scroll there without adding a #link, which on a reload would show the usual page instead
       link.addEventListener('click', (event) => {
         event.preventDefault();
-        heading.setAttribute('tabindex', '-1');
-        heading.focus({ preventScroll: true });
-        heading.scrollIntoView(); // like the #link itself would, with the site's own scroll behavior
+        goTo(heading);
       });
       links.append(link);
     }
@@ -101,16 +107,24 @@ export function startVisitor(root, { contentReady, win = window } = {}) {
 
   // The brief "loading" step: the page is rearranged at once and drawn dimmed, then fades back from the next
   // frame. There is no added wait; with reduced motion the CSS drops the fade.
+  // The rearranged sections all sit below the hero, which fills most screens, so after a pick the page also
+  // goes to the first of them: without that the pick looked like it did nothing until the page was scrolled.
   function tune(audience) {
     if ((audience && audience.order ? audience : null) === current) return showBar(audience);
-    if (doc.hidden) return apply(audience); // nobody sees a fade in a hidden tab, and its frames are paused
+    if (doc.hidden) return showPick(audience); // nobody sees a fade in a hidden tab, and its frames are paused
     root.classList.add('qikr-home--tuning');
     root.setAttribute('aria-busy', 'true');
-    apply(audience);
+    showPick(audience);
     win.requestAnimationFrame(() => win.requestAnimationFrame(() => {
       root.classList.remove('qikr-home--tuning');
       root.removeAttribute('aria-busy');
     }));
+  }
+
+  function showPick(audience) {
+    apply(audience);
+    const heading = current && sections.get(current.order[0])?.querySelector('h2[id]');
+    if (heading) goTo(heading);
   }
 
   function ask() {
