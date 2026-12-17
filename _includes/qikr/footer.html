@@ -32,3 +32,9 @@
       <small><a href="{{ q.links.privacy_policy | escape }}">{{ q.footer.privacy_policy | escape }}</a> | <a href="{{ q.links.terms | escape }}">{{ q.footer.terms | escape }}</a></small>
     </div>
   </footer>
+{%- comment -%} The home page loads the saved site text itself; on the other Qikr pages this does it for the footer. {%- endcomment -%}
+<script type="module">
+  import { showSiteContent } from '{{ "/assets/js/qikr/site-content.js" | relative_url }}';
+  const footer = document.querySelector('.qikr-page .qikr-home__footer');
+  if (footer) showSiteContent(footer);
+</script>
